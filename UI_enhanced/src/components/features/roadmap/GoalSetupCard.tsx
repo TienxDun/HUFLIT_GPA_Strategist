@@ -414,7 +414,7 @@ const TargetGPAStep = memo(({ targetGPA, onSelect, isExpanded, onToggle }: Targe
                   <button
                     key={val}
                     type="button"
-                    className={`h-full text-[10px] font-black transition-all rounded-md cursor-pointer ${targetGPA === val
+                    className={`h-full text-[10px] font-black active:scale-95 transition-all duration-150 rounded-md cursor-pointer ${targetGPA === val
                         ? "bg-white text-blue-600 shadow-sm"
                         : "text-slate-400 hover:text-slate-600 hover:bg-white/30"
                       }`}
@@ -529,7 +529,7 @@ const EffortPlanStep = memo(({ currentCredits, remainingCredits, onTotalChange, 
                 <button
                   type="button"
                   onClick={() => setMode("preset")}
-                  className={`text-[10px] font-bold rounded-lg transition-all cursor-pointer ${
+                  className={`text-[10px] font-bold rounded-lg active:scale-95 transition-all duration-150 cursor-pointer ${
                     mode === "preset"
                       ? "bg-blue-50 text-blue-700 font-black shadow-2xs border border-blue-200/50"
                       : "text-slate-500 hover:text-slate-800"
@@ -540,7 +540,7 @@ const EffortPlanStep = memo(({ currentCredits, remainingCredits, onTotalChange, 
                 <button
                   type="button"
                   onClick={() => setMode("custom")}
-                  className={`text-[10px] font-bold rounded-lg transition-all cursor-pointer ${
+                  className={`text-[10px] font-bold rounded-lg active:scale-95 transition-all duration-150 cursor-pointer ${
                     mode === "custom"
                       ? "bg-blue-50 text-blue-700 font-black shadow-2xs border border-blue-200/50"
                       : "text-slate-500 hover:text-slate-800"
@@ -602,7 +602,7 @@ const EffortPlanStep = memo(({ currentCredits, remainingCredits, onTotalChange, 
                             setTotalCustomStr(p.value.toString());
                             handleSelectPreset(p.value);
                           }}
-                          className={`h-full text-[10px] font-black transition-all rounded-md cursor-pointer ${
+                          className={`h-full text-[10px] font-black active:scale-95 transition-all duration-150 rounded-md cursor-pointer ${
                             isSelected
                               ? "bg-white text-blue-600 shadow-sm border border-blue-100"
                               : "text-slate-400 hover:text-slate-600 hover:bg-white/40"

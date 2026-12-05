@@ -1,6 +1,6 @@
 "use client";
 
-import { GraduationCap, Calculator, Target, BookOpen, Newspaper, BarChart3 } from "lucide-react";
+import { GraduationCap, Calculator, Target, BookOpen, Newspaper, BarChart3, LibraryBig } from "lucide-react";
 import { TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { memo } from "react";
 import { AuthorInfoDialog } from "./AuthorInfoDialog";
@@ -41,6 +41,7 @@ export const AppHeader = memo(({ activeTab, onTabChange }: AppHeaderProps) => {
               { value: "roadmap", icon: Target, label: "Lộ trình" },
               { value: "subject", icon: BookOpen, label: "Môn lẻ" },
               { value: "scale", icon: BarChart3, label: "Thang điểm" },
+              { value: "curriculum", icon: LibraryBig, label: "CTĐT" },
               { value: "news", icon: Newspaper, label: "Tin tức" },
             ].map((tab) => {
               const isActive = activeTab === tab.value;

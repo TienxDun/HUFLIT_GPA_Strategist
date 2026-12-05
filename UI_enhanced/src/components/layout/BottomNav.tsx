@@ -1,7 +1,7 @@
 "use client";
 
 import { memo } from "react";
-import { Calculator, Target, BookOpen, BarChart3, Newspaper } from "lucide-react";
+import { Calculator, Target, BookOpen, BarChart3, Newspaper, LibraryBig } from "lucide-react";
 import { motion } from "framer-motion";
 
 const tabs = [
@@ -9,6 +9,7 @@ const tabs = [
   { value: "roadmap", icon: Target, label: "Lộ trình" },
   { value: "subject", icon: BookOpen, label: "Môn lẻ" },
   { value: "scale", icon: BarChart3, label: "Thang điểm" },
+  { value: "curriculum", icon: LibraryBig, label: "CTĐT" },
   { value: "news", icon: Newspaper, label: "Tin tức" },
 ];
 

@@ -76,7 +76,7 @@ const SemesterCard = memo(({
               size="icon"
               disabled={isOnlySemester}
               onClick={() => onRemoveSemester(sIdx)}
-              className="h-8 w-8 text-slate-300 hover:text-red-500 hover:bg-red-50 transition-all rounded-lg opacity-0 group-hover/header:opacity-100"
+              className="h-8 w-8 text-slate-400 hover:text-red-500 hover:bg-red-50 transition-all rounded-lg opacity-70 sm:opacity-0 sm:group-hover/header:opacity-100"
               aria-label={`Xóa học kỳ ${sIdx + 1}`}
             >
               <Trash2 className="h-4 w-4" />

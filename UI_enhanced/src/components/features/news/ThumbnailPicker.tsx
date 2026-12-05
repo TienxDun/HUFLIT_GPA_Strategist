@@ -26,7 +26,7 @@ export function ThumbnailPicker({
             type="button"
             onClick={() => onSelect(thumbnail.id)}
             className={cn(
-              "relative h-14 cursor-pointer overflow-hidden rounded-xl border text-left shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30 sm:h-16",
+              "relative h-14 cursor-pointer overflow-hidden rounded-xl border text-left shadow-sm transition-all duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30 sm:h-16",
               selected === thumbnail.id
                 ? "border-blue-600 ring-2 ring-blue-600/80"
                 : "border-slate-200 opacity-75 hover:border-blue-200 hover:opacity-100"
@@ -43,7 +43,7 @@ export function ThumbnailPicker({
           type="button"
           onClick={() => onSelect("custom")}
           className={cn(
-            "flex h-14 cursor-pointer flex-col items-center justify-center rounded-xl border text-[10px] font-bold shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30 sm:h-16",
+            "flex h-14 cursor-pointer flex-col items-center justify-center rounded-xl border text-[10px] font-bold shadow-sm transition-all duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30 sm:h-16",
             selected === "custom"
               ? "border-blue-600 bg-blue-50 text-blue-600 ring-2 ring-blue-600"
               : "border-slate-200 bg-white text-slate-500 hover:border-blue-200 hover:bg-blue-50/50 hover:text-blue-700"

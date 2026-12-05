@@ -55,7 +55,7 @@ export function SubjectConfigCard({
                 <button
                   key={option.value}
                   onClick={() => setRatio(option.value)}
-                  className={`flex-1 py-1 text-[11px] font-bold rounded-lg transition-all duration-200 cursor-pointer ${
+                  className={`flex-1 py-1 text-[11px] font-bold rounded-lg active:scale-95 transition-all duration-150 cursor-pointer ${
                     ratio === option.value
                       ? "bg-white text-blue-700 shadow-sm scale-[1.02]"
                       : "text-slate-500 hover:text-blue-600 hover:bg-white/50"

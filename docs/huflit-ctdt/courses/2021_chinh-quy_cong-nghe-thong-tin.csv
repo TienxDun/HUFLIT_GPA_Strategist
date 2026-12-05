@@ -1,0 +1,89 @@
+﻿ma_hoc_phan,ten_vi,ten_en,tin_chi,hoc_phan_truoc
+1010443,Trit hc Mác ­ Lênin Khoa Lý lun Chính tr,Marxist-Leninist Philosophy,3,
+1010452,Kinh t chính tr Mác ­ Lênin Khoa Lý lun Chính tr,Marxist-Leninist Political Economy,2,
+1010462,Ch ngha xã hi khoa hc Khoa Lý lun Chính tr,Science Socialism,2,
+1010472,Lch s ng Cng sn Vit Nam,History of the Communist Party of Vietnam,2,Khoa Lý lun Chính tr
+1010092,T tng H Chí Minh Khoa Lý lun Chính tr,Ho Chi Minh Thought,2,
+1010052,i cng pháp lut Vit Nam,Introduction to Laws,2,Khoa Lut 26 Giáo dc th cht 2 Thnh ging
+1010484,Ting Anh c bn 1 Khoa Lý lun Chính tr,General English 1,4,
+1010494,Ting Anh c bn 2 Khoa Ngôn ng Anh,General English 2,4,
+1010504,Ting Anh c bn 3 Khoa Ngôn ng Anh,General English 3,4,
+1250013,Ting Anh chuyên ngành 1 Khoa Ngôn ng Anh,Technical Engish 1,3,
+1250023,Ting Anh chuyên ngành 2 Khoa Ngôn ng Anh,Technical Engish 2,3,Ting Anh chuyên ngành 1 Technical Engish 1
+1250033,Gii tích,Calculus,3 (3+0),ThS. Nguyn Th Trúc Phng Thnh ging Thnh ging
+1221193,i s tuyn tính,Linear Algebra,3 (3+0),ThS. Nguyn Th Trúc Phng
+1221163,Toán ri rc,Discrete Mathematics,3 (3+0),ThS. Tôn Quang Toi
+1210113,Xác sut thng kê,Probability and Statistics,3 (2+1),ThS. Phm Thanh Tùng
+1210122,Nhp môn công ngh thông tin,Introduction to Information Technology,2 (2+0),TS. Nguyn c Cng ThS. Thái Th Thanh Tho PGS TS. Dng Tun Anh
+1210134,Nhp môn lp trình,Introduction to Programming,4 (3+1),ThS. Lng Vn Minh ThS. Tng Th Xuân Thu ThS. Lý oàn Duy Khánh
+1250074,K thut lp trình,Programming Techniques,4 (3+1),Nhp môn lp trình
+1221123,Lý thuyt  th,Graph Theory,3 (2+1),Cu trúc d liu và thut gii
+1230172,K nng mm,Soft Skills,2 (2+0),ThS.  ình Thanh
+1010042,Giáo dc th cht 1 Thnh ging,Physical Training 1,60 tit,Chn 1 trong các hc phn: Giáo dc th cht 1
+1010602,Giáo dc th cht 2 (Th hình-Thm M NC),Physical Training 2 - Fitness,90 tit,
+1010612,Giáo dc th cht 2 (Aerobic),Physical Training 2 - (Aerobic,90 tit,
+1010622,Giáo dc th cht 2 (Vovinam),Physical Training 2 - (Vovinam,90 tit,
+1010632,Giáo dc th cht 2 (Yoga),Physical Training 2 - (Yoga,90 tit,
+1010642,Giáo dc th cht 2 (Khiêu v th thao),Physical Training 2 - (Dancesport,90 tit,
+1010652,Giáo dc th cht 2 (Bi li),Physical Training 2 - (Swimming,90 tit,
+1010034,Giáo dc quc phòng Thnh ging,Military Training,165 tit,
+1221024,C s d liu,Introduction to Database,4 (3+1),TS. Trn Minh Thái ThS. Trn Th Thanh Tho
+1221014,Cu trúc d liu và gii thut,Data Structures and Algorithms,4 (3+1),K thut lp trình
+1221084,H iu hành,Operation System,4 (3+1),K thut lp trình
+1230214,Lp trình web,Web Programming,4 (3+1),K thut lp trình
+1221134,Mng máy tính,Computer Network,4 (3+1),H iu hành
+1250084,Phân tích và thit k phn mm,Software Analysis and Design,4 (3+1),Lp trình web
+1230384,Lp trình trên thit b di ng,Mobile Application Programming,4 (3+1),K thut lp trình Chuyên ngành An ninh mng Hc phn bt buc 19
+1230194,Lp trình mng,Network Programming,4 (3+1),Mng máy tính
+1223014,H iu hành mng,Networking Operating Systems,4 (3+1),Mng máy tính
+1230274,Qun tr mng,Network Administration,4 (3+1),Mng máy tính
+1230454,Thit k h thng mng,Network Infrastructure,4 (3+1),Mng máy tính
+1230923,án Mng,Network Project,3 (2+1),Mng máy tính Hc phn t chn 26
+1250214,Trin khai h tng mng,Network Infrastructure,4 (3+1),Mng máy tính
+1230294,T chc và qun lý các dch v mng,Network service installing and Management,4 (3+1),Mng máy tính
+1230444,An ninh mng,Network Security,4 (3+1),Mng máy tính
+1250104,Lp trình an toàn,Programming Security,4 (3+1),Mng máy tính
+1250114,iu tra tn công,Computer Hacking Forensic Investigator,4 (3+1),An ninh mng
+1250124,K thut mt mã,Encryption,4 (3+1),An ninh mng
+1250254,Penetration testing,,4 (3+1),An ninh mng
+1250234,in toán ám mây,Cloud Computing,4 (3+1),Lp trình mng
+1223024,Lp trình H thng,System Programming,4 (3+1),Mng máy tính
+1250264,Qun tr h thng bo mt,Network Defense Management,4 (3+1),Mng máy tính
+1250274,Bo mt ngi dùng cui,End-User Secure,4 (3+1),An ninh mng
+1230504,Bo mt h thng thông tin,Information System Security,4 (3+1),Mng máy tính
+1250224,Lp trình mng nâng cao,Advance Network Programming,4 (3+1),Lp trình mng
+1250244,Mng không dây,Wireless Networking,4 (3+1),Lp trình mng
+1210112,Khi nghip,Entrepreneurship,2 (2+0),
+1210142,Lut S hu Trí tu,Intellectual Property Law,2 (2+0),Chuyên ngành Công ngh phn mm Hc phn bt buc 19
+1221064,Công ngh phn mm,Software Engineering,4 (3+1),Phân tích và thit k phn mm
+1222024,C s d liu nâng cao,Advanced Database Systems,4 (3+1),C s d liu
+1250134,Thit k giao din,User Interface Design,4 (3+1),Phân tích và thit k phn mm
+1230114,Kim nh cht lng phn mm,Software Testing,4 (3+1),Công ngh phn mm
+1230723,án Phn mm,Software Project,3 (2+1),Hc phn t chn (chn 7 môn trong các môn sau) 26
+1224024,Công ngh phn mm nâng cao,Advanced Software Engineering,4 (3+1),Công ngh phn mm
+1224034,Qun lý d án phn mm,Software Project Management,4 (3+1),Công ngh phn mm
+1230344,Lp trình trên web nâng cao,Advanced Web Programming,4 (3+1),Lp trình web
+1230524,Lp trình trên thit b di ng nâng cao,Advanced Mobile Application Programming,4 (3+1),Lp trình trên thit b di ng
+1230324,Lp trình Java,Java Programming,4 (3+1),K thut lp trình
+1250364,Thng mi in t,Electronic Commerce,4 (3+1),Lp trình web
+1230474,Mu thit k cho phn mm,Design Pattern,4 (3+1),K thut lp trình
+1230534,Bo m cht lng phn mm,Advanced Software Testing,4 (3+1),Kim nh cht lng phn mm
+1230494,H thng thông tin k toán,Accounting Information Systems,4 (3+1),C s d liu
+1222014,Các h qun tr c s d liu,Database Management Systems,4 (3+1),C s d liu
+1230314,H thng thông tin qun lý,Management Information System,4 (3+1),C s d liu
+1230544,Internet vn vt,Internet of Things,4 (3+1),K thut lp trình
+1250294,Bo mt h thng thông tin,Information System Security,4 (3+1),C s d liu
+1250174,Khai khoáng d liu,Data Mining,4 (3+1),C s d liu
+1222034,C s d liu phân tán,Distributed Database,4 (3+1),C s d liu
+1230184,Máy hc,Machine Learning,4 (3+1),Cu trúc d liu và gii thut
+1230404,Trí tu nhân to,Artificial Intelligence,4 (3+1),Cu trúc d liu và gii thut
+1250304,D liu ln,Big Data,4 (3+1),C s d liu
+1230554,X lý ngôn ng t nhiên,Natural Language Processing,4 (3+1),Trí tu nhân to
+1230564,Th giác máy tính,Computer Vision,4 (3+1),Trí tu nhân to
+1230574,H thng gi ý,Recommender System,4 (3+1),Trí tu nhân to
+1230584,Logic m và ng dng,Fuzzy Logics and Applications,4 (4+0),Trí tu nhân to
+1230594,Tin sinh hc,Bio-informatics,4 (3+1),Trí tu nhân to
+1230604,Hc sâu,Deep learning,4 (3+1),Hc máy
+1230624,Truy hi thông tin,Information Retrieval,4 (3+1),Trí tu nhân to
+1230633,Thc tp Công nghip Doanh nghip,Internship 3,,
+1230166,Khóa lun tt nghip,Graduation Thesis,6,Hoc Hc hai môn t chn úng chuyên ngành nu không làm khóa lun tt nghip K HOCH GING DY D KIN Sp xp chng trình theo k hoch 3.5 nm: Tng cng I Nhp môn công ngh thông tin 2 30 2 Nhp môn lp trình 4 (3+1) 45 30 3 Toán ri rc 3 30 15 4 Trit hc Mác ­ Lênin 3 45 5 Ting Anh c bn 1 4 60 6 Gii tích 3 30 15 7 K thut lp trình 4 (3+1) 45 30 8 C s d liu 4 (3+1) 45 30 9 Ting Anh c bn 2 4 60 10 i s tuyn tính 3 45 11 Kinh t chính tr Mác ­ Lênin 2 30 Hè 12 Giáo dc quc phòng II 13 Cu trúc d liu và gii thut 4 (3+1) 45 30 14 H iu hành 4 (3+1) 45 30 15 K nng mm 2 30 16 Lp trình Web 4 (3+1) 45 30 17 Ting Anh c bn 3 4 60 18 Ch ngha xã hi khoa hc 2 30 19 Giáo dc th cht 1 20 Mng máy tính 4 (3+1) 45 30 Phân tích và thit k phn mm 4 (3+1) 45 30 22 Lý thuyt  th 3 (2+1) 30 30 Lp trình trên thit b di ng 4 (3+1) 45 30 Lch s ng Cng sn Vit Nam 2 45 25 Pháp lut i cng 2 30 26 Giáo dc th cht 2 Công ngh phn mm 29 Công ngh phn mm 4 (3+1) 45 30 30 Xác sut thng kê 3 (2+1) 30 30 31 C s d liu nâng cao 4 (3+1) 45 30 32 Thit k giao din 4 (3+1) 45 30 33 T tng H Chí Minh 2 30 34 T chn chuyên ngành - PM 4 (3+1) 45 30 H thng thông tin 35 Công ngh phn mm 4 (3+1) 45 30 36 Xác sut thng kê 3 (2+1) 30 30 37 C s d liu nâng cao 4 (3+1) 45 30 38 Thit k giao din 4 (3+1) 45 30 39 T tng H Chí Minh 2 30 T chn chuyên ngành - HTTT 4 (3+1) 45 30 Khoa hc d liu 41 Công ngh phn mm 4 (3+1) 45 30 42 Xác sut thng kê 3 (2+1) 30 30 43 Trí tu nhân to 4 (3+1) 45 30 44 C s d liu nâng cao 4 (3+1) 45 30 45 T tng H Chí Minh 2 30 T chn chuyên ngành - KHDL 4 (3+1) 45 30 An ninh mng 47 Xác sut thng kê 3 (2+1) 30 30 48 Thit k h thng mng 4 (3+1) 45 30 49 Lp trình mng 4 (3+1) 45 30 50 H iu Hành Mng 4 (3+1) 45 30 51 T tng H Chí Minh 2 30 T chn chuyên ngành - ANM 4 (3+1) 45 30 III 6 Công ngh phn mm Kim nh cht lng phn mm 4 (3+1) 45 30 54 T chn chuyên ngành - PM 4 (3+1) 45 30 55 T chn chuyên ngành - PM 4 (3+1) 45 30 56 Ting Anh chuyên ngành 1 3 45 57  án PM 3 (2+1) 90 H thng thông tin 58 H thng thông tin qun lý 4 (3+1) 45 30 T chn chuyên ngành - HTTT 4 (3+1) 45 30 T chn chuyên ngành - HTTT 4 (3+1) 45 30 61 Ting Anh chuyên ngành 1 3 45 62  án PM 3 (2+1) 90 Khoa hc d liu 63 Máy hc 4 (3+1) 45 30 64 T chn chuyên ngành - DS 4 (3+1) 45 30 65 T chn chuyên ngành - DS 4 (3+1) 45 30 66 Ting Anh chuyên ngành 1 3 45 67  án PM 3 (2+1) 90 An ninh mng 68 Qun Tr Mng 4 (3+1) 45 30 T chn chuyên ngành - AN Mng 4 (3+1) 45 30 T chn chuyên ngành - AN Mng 4 (3+1) 45 30 71 Ting Anh chuyên ngành 1 3 45 72  án Mng 3 (2+1) 90 Công ngh phn mm 74 T chn chuyên ngành - PM 4 (3+1) 45 30 75 T chn chuyên ngành - PM 4 (3+1) 45 30 76 T chn chuyên ngành - PM 4 (3+1) 45 30 77 T chn chuyên ngành - PM 4 (3+1) 45 30 78 Ting Anh chuyên ngành 2 3 45 H thng thông tin T chn chuyên ngành - HTTT 4 (3+1) 45 30 T chn chuyên ngành - HTTT 4 (3+1) 45 30 T chn chuyên ngành - HTTT 4 (3+1) 45 30 T chn chuyên ngành - HTTT 4 (3+1) 45 30 83 Ting Anh chuyên ngành 2 3 45 84 T chn chuyên ngành - DS 4 (3+1) 45 30 Khoa hc d liu 85 T chn chuyên ngành - DS 4 (3+1) 45 30 86 T chn chuyên ngành - DS 4 (3+1) 45 30 87 T chn chuyên ngành - DS 4 (3+1) 45 30 88 Ting Anh chuyên ngành 2 3 45 An ninh mng T chn chuyên ngành - AN Mng 4 (3+1) 45 30 T chn chuyên ngành - AN Mng 4 (3+1) 45 30 T chn chuyên ngành - AN Mng 4 (3+1) 45 30 T chn chuyên ngành - AN Mng 4 (3+1) 45 30 93 Ting Anh chuyên ngành 2 3 45 8 Thc tp Công nghip 3 (0+3) 3 IV 9 94 Khóa lun tt nghip (6) 6 Hc hai môn t chn úng chuyên ngành nu không làm khóa lun tt nghip K HOCH PHÂN CÔNG GING VIÊN GING DY CÁC MÔN (D KIN) STT Mã hc phn

@@ -13,7 +13,7 @@ import { decodeRoadmapState } from "@/lib/share-utils";
 import { toast } from "sonner";
 import { type InitialRoadmapData } from "@/hooks/useRoadmapState";
 
-const VALID_TABS = ["manual", "roadmap", "subject", "scale", "news"] as const;
+const VALID_TABS = ["manual", "roadmap", "subject", "scale", "news", "curriculum"] as const;
 type TabValue = (typeof VALID_TABS)[number];
 
 const DEFAULT_TAB: TabValue = "manual";
@@ -56,6 +56,11 @@ const RoadmapTab = dynamic(() => import("@/components/features/RoadmapTab").then
 });
 
 const NewsTab = dynamic(() => import("@/components/features/NewsTab").then(mod => mod.NewsTab), {
+  loading: () => <TabSkeleton />,
+  ssr: false
+});
+
+const CurriculumTab = dynamic(() => import("@/components/features/CurriculumTab").then(mod => mod.CurriculumTab), {
   loading: () => <TabSkeleton />,
   ssr: false
 });
@@ -189,6 +194,10 @@ export default function Home() {
 
           <TabsContent value="news" className="focus-visible:outline-none focus-visible:ring-0 m-0 w-full">
             <NewsTab />
+          </TabsContent>
+
+          <TabsContent value="curriculum" className="focus-visible:outline-none focus-visible:ring-0 m-0 w-full">
+            <CurriculumTab />
           </TabsContent>
 
           {/* Footer chân trang */}

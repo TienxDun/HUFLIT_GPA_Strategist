@@ -48,46 +48,57 @@ const ManualTab = memo(({ onSwitchToRoadmap }: ManualTabProps) => {
   } = useManualGPA();
 
   const isFirstTime = semesters.length === 0;
+  const hasBaselineData = initialGPA > 0 || initialCredits > 0;
 
   if (!isLoaded) return null;
 
   return (
-    <div className={`grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-4 pb-10 ${isFirstTime ? "items-stretch" : "items-start"}`}>
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-4 pb-10 items-start">
       {/* SIDEBAR */}
       <motion.div 
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.5, delay: 0.1 }}
-        className={`lg:col-span-4 order-first z-20 ${
-          isFirstTime 
-            ? "flex flex-col space-y-2.5 h-full" 
-            : "static lg:sticky lg:top-20 space-y-2 h-fit self-start"
+        className={`lg:col-span-4 z-20 flex flex-col ${
+          isFirstTime
+            ? "order-2 lg:order-1 space-y-2.5"
+            : "order-1 static lg:sticky lg:top-20 space-y-2.5 h-fit self-start"
         }`}
       >
-        <InitialStatsCard
-          initialGPA={initialGPA}
-          initialCredits={initialCredits}
-          onUpdateGPA={updateInitialGPA}
-          onUpdateCredits={updateInitialCredits}
-          onReset={resetData}
-        >
-          <PortalImportDialog onImport={importFromPortal} />
-        </InitialStatsCard>
+        <div className="order-2 lg:order-1">
+          <InitialStatsCard
+            initialGPA={initialGPA}
+            initialCredits={initialCredits}
+            onUpdateGPA={updateInitialGPA}
+            onUpdateCredits={updateInitialCredits}
+            onReset={resetData}
+            defaultCollapsedOnMobile={isFirstTime || !hasBaselineData}
+            hideChildrenOnMobile={isFirstTime}
+          >
+            <PortalImportDialog onImport={importFromPortal} />
+          </InitialStatsCard>
+        </div>
 
-        <ManualStats 
-          result={result} 
-          semesters={semesters} 
-          onSwitchToRoadmap={onSwitchToRoadmap} 
-          className={isFirstTime ? "flex-1" : ""}
-        />
-
-        <GraduationGoalCard
+        <ManualStats
           result={result}
           semesters={semesters}
           onSwitchToRoadmap={onSwitchToRoadmap}
+          className={`${
+            isFirstTime && !hasBaselineData ? "hidden lg:flex" : "flex"
+          } order-1 lg:order-2`}
         />
 
-        <ManualChart semesterStats={result.semesterStats} />
+        <div className={`${isFirstTime && !hasBaselineData ? "hidden lg:block" : "block"} order-3`}>
+          <GraduationGoalCard
+            result={result}
+            semesters={semesters}
+            onSwitchToRoadmap={onSwitchToRoadmap}
+          />
+        </div>
+
+        <div className="order-4">
+          <ManualChart semesterStats={result.semesterStats} />
+        </div>
       </motion.div>
 
       {/* MAIN CONTENT */}
@@ -95,7 +106,9 @@ const ManualTab = memo(({ onSwitchToRoadmap }: ManualTabProps) => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.2 }}
-        className={`lg:col-span-8 ${isFirstTime ? "flex flex-col h-full" : "space-y-6"}`}
+        className={`lg:col-span-8 ${
+          isFirstTime ? "order-1 lg:order-2" : "order-2 space-y-6"
+        }`}
       >
         {isFirstTime ? (
           <WelcomeGuide onAddSemester={addSemester} onImportPortal={importFromPortal} />

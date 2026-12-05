@@ -1,98 +1,158 @@
 import React, { memo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { MapPin, Building2, Info, Compass, ExternalLink } from "lucide-react";
-import { ROOM_CODES } from "./scale-constants";
+import { MapPin, Building2, Info, ExternalLink, CalendarRange, Dumbbell } from "lucide-react";
+import { PE_FACILITY, ROOM_CODES } from "./scale-constants";
 
 export const RoomCodeTable = memo(() => {
   return (
     <Card className="border-slate-200 shadow-sm overflow-hidden bg-white gap-0 py-0">
       {/* Header */}
       <CardHeader className="pt-3.5 pb-2.5 px-3 sm:px-4 border-b border-slate-100 bg-slate-50/50">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
-            <div className="bg-blue-500/10 p-1 rounded-lg flex-shrink-0">
-              <Building2 className="h-3.5 w-3.5 text-blue-600" strokeWidth={2} />
-            </div>
-            <CardTitle className="text-[11px] sm:text-[12px] text-slate-800 font-bold uppercase tracking-wider truncate">
-              Ký hiệu Phòng học & Cơ sở
-            </CardTitle>
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="bg-blue-500/10 p-1 rounded-lg flex-shrink-0">
+            <Building2 className="h-3.5 w-3.5 text-blue-600" strokeWidth={2} aria-hidden="true" />
           </div>
-          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 flex items-center gap-1 flex-shrink-0">
-            <Compass className="h-3 w-3 text-slate-400" />
-            <span>4 cơ sở</span>
-            <span className="hidden sm:inline">HUFLIT</span>
-          </span>
+          <div className="min-w-0">
+            <CardTitle className="text-[11px] sm:text-[12px] text-slate-800 font-bold uppercase tracking-wider truncate">
+              Ký hiệu Phòng học &amp; Cơ sở
+            </CardTitle>
+            <p className="mt-0.5 flex items-center gap-1 text-[10px] font-medium text-slate-400">
+              <CalendarRange className="h-3 w-3" aria-hidden="true" />
+              Cập nhật 15/09/2025 · 4 cơ sở
+            </p>
+          </div>
         </div>
       </CardHeader>
 
-      {/* Danh sách cơ sở dạng List chuẩn cột cân xứng & responsive mobile */}
-      <CardContent className="p-2.5 sm:p-4">
-        <div className="space-y-2">
+      <CardContent className="p-0">
+        {/* Danh sách cơ sở: thẻ gọn có nút Maps trên mobile, bảng 3 cột trên desktop */}
+        <ul className="p-3 space-y-2.5 sm:p-0 sm:space-y-0 sm:divide-y sm:divide-slate-100">
           {ROOM_CODES.map((item) => (
-            <div
+            <li
               key={item.code}
-              className={`p-2.5 sm:p-3 rounded-xl border ${item.colorScheme.border} ${item.colorScheme.bg} transition-all duration-200 hover:shadow-xs group flex flex-col sm:grid sm:grid-cols-12 sm:items-center gap-2 sm:gap-3`}
+              className="group rounded-2xl border border-slate-200/80 bg-slate-50/40 p-3 space-y-2.5 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:space-y-0 sm:px-4 sm:py-2.5 sm:grid sm:grid-cols-[96px_minmax(0,1.05fr)_minmax(0,1.35fr)] sm:items-start sm:gap-3 sm:transition-colors sm:hover:bg-slate-50/70"
             >
-              {/* MOBILE: Hàng trên gom Badge + Tên cơ sở + Chip Quận | DESKTOP: Bung vào Grid */}
-              <div className="flex items-center justify-between sm:contents">
-                {/* Cột 1 (Desktop): Badge Ký hiệu mã phòng */}
-                <div className="sm:col-span-3 lg:col-span-2 flex items-center justify-start sm:justify-center flex-shrink-0">
-                  <span
-                    className={`inline-flex items-center justify-center w-[82px] sm:w-[92px] py-1.5 px-1.5 rounded-lg font-mono font-bold text-[11px] sm:text-[12px] tracking-wide border shadow-2xs text-center select-all ${item.colorScheme.badgeBg} ${item.colorScheme.badgeText} ${item.colorScheme.badgeBorder} group-hover:scale-105 transition-transform duration-200`}
-                  >
-                    {item.code}
-                  </span>
-                </div>
-
-                {/* Cột 2 (Desktop): Tên cơ sở & Phân khu */}
-                <div className="sm:col-span-4 lg:col-span-4 min-w-0 ml-2.5 sm:ml-0 flex-1">
-                  <h4 className="font-bold text-[12.5px] sm:text-[13px] text-slate-800 tracking-tight leading-tight">
+              <div className="flex items-start justify-between gap-2 sm:contents">
+                <div className="min-w-0">
+                  <p className="text-[13px] sm:text-[12.5px] font-bold leading-tight text-slate-800">
                     {item.campus}
-                  </h4>
+                  </p>
                   {item.note && (
-                    <div className="flex items-center gap-1.5 text-[10.5px] sm:text-[11px] text-slate-500 font-medium mt-0.5">
-                      <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${item.colorScheme.indicator}`}></span>
-                      <span className="truncate">{item.note}</span>
-                    </div>
+                    <p className="mt-0.5 text-[11px] sm:text-[10.5px] leading-snug text-slate-500">
+                      {item.note}
+                    </p>
                   )}
                 </div>
 
-                {/* Chip Quận trên Mobile: Nằm gọn ở góc phải hàng trên */}
-                <span className="sm:hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/95 border border-slate-200 text-slate-600 flex-shrink-0 shadow-2xs">
-                  {item.district}
+                <span
+                  className={`inline-flex h-7 px-2.5 flex-shrink-0 items-center justify-center rounded-lg border font-mono text-[11px] font-bold tracking-wide whitespace-nowrap select-all sm:order-first sm:h-8 sm:w-[96px] sm:px-0 ${item.colorScheme.badgeBg} ${item.colorScheme.badgeText} ${item.colorScheme.badgeBorder}`}
+                >
+                  {item.code}
                 </span>
               </div>
 
-              {/* MOBILE: Hàng dưới dành trọn 100% cho Địa chỉ & Link Google Maps | DESKTOP: Cột 3 */}
-              <div className="sm:col-span-5 lg:col-span-6 flex items-center justify-between gap-2 pt-1.5 sm:pt-0 border-t border-slate-200/50 sm:border-t-0">
-                <a
-                  href={item.mapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={`Mở Google Maps chỉ đường đến ${item.campus}`}
-                  className="group/map flex items-center gap-1.5 text-[11px] sm:text-[12px] text-slate-600 hover:text-blue-600 transition-colors py-0.5 rounded min-w-0 flex-1"
-                >
-                  <MapPin className="h-3.5 w-3.5 text-slate-400 group-hover/map:text-blue-600 group-hover/map:scale-110 transition-all flex-shrink-0" />
-                  <span className="leading-snug group-hover/map:underline decoration-blue-400 underline-offset-2 break-words sm:truncate">
+              <a
+                href={item.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`Mở Google Maps: ${item.address}`}
+                className="group/map flex items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-white px-2.5 py-2 text-[11.5px] font-medium leading-snug text-slate-600 transition-all duration-150 hover:border-blue-200 hover:text-blue-600 active:scale-[0.99] sm:justify-start sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:text-[11px] sm:font-normal sm:text-slate-500 sm:active:scale-100"
+              >
+                <span className="flex items-start gap-1.5 min-w-0">
+                  <MapPin
+                    className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-blue-500 sm:mt-0 sm:text-slate-400 sm:transition-colors sm:group-hover/map:text-blue-500"
+                    aria-hidden="true"
+                  />
+                  <span className="min-w-0 underline-offset-2 decoration-blue-400 group-hover/map:underline">
                     {item.address}
                   </span>
-                  <ExternalLink className="h-3 w-3 text-slate-400 opacity-60 group-hover/map:opacity-100 group-hover/map:text-blue-600 transition-all flex-shrink-0 ml-auto sm:ml-0" />
-                </a>
-
-                {/* Chip Quận trên Desktop */}
-                <span className="hidden sm:inline-flex text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/95 border border-slate-200 text-slate-600 flex-shrink-0 shadow-2xs">
-                  {item.district}
                 </span>
-              </div>
-            </div>
+                <ExternalLink
+                  className="h-3.5 w-3.5 flex-shrink-0 text-blue-500/70 transition-opacity group-hover/map:opacity-100 sm:ml-auto sm:h-3 sm:w-3 sm:text-slate-400 sm:opacity-40"
+                  aria-hidden="true"
+                />
+              </a>
+            </li>
           ))}
+        </ul>
+
+        {/* Cơ sở Giáo dục thể chất */}
+        <div className="border-t border-slate-100 bg-slate-50/60 px-3 py-3 sm:px-4 sm:py-2.5">
+          <div className="flex items-center gap-1.5">
+            <span className="grid h-5 w-5 flex-shrink-0 place-items-center rounded-md bg-emerald-500/10">
+              <Dumbbell className="h-3 w-3 text-emerald-600" strokeWidth={2} aria-hidden="true" />
+            </span>
+            <span className="text-[10.5px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-600">
+              Cơ sở học Giáo dục thể chất
+            </span>
+          </div>
+
+          <dl className="mt-2.5 space-y-3 text-[11px] leading-snug sm:mt-2 sm:space-y-2">
+            <div className="space-y-1.5 sm:space-y-0 sm:grid sm:grid-cols-[84px_minmax(0,1fr)] sm:items-start sm:gap-3">
+              <dt className="text-[11px] font-semibold text-slate-500">Phòng GDTC</dt>
+              <dd className="flex flex-wrap gap-1.5">
+                {PE_FACILITY.rooms.map((room) => (
+                  <span
+                    key={room}
+                    className="rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[10.5px] font-semibold text-slate-700"
+                  >
+                    {room}
+                  </span>
+                ))}
+              </dd>
+            </div>
+
+            <div className="space-y-1.5 sm:space-y-0 sm:grid sm:grid-cols-[84px_minmax(0,1fr)] sm:items-start sm:gap-3">
+              <dt className="text-[11px] font-semibold text-slate-500">Sân</dt>
+              <dd className="flex flex-wrap gap-1.5">
+                {PE_FACILITY.grounds.map((ground) => (
+                  <span
+                    key={ground.code}
+                    className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[10.5px] text-slate-600"
+                  >
+                    <span className="font-mono font-bold text-slate-800">{ground.code}</span>
+                    <span className="text-slate-300">·</span>
+                    <span>{ground.label}</span>
+                  </span>
+                ))}
+              </dd>
+            </div>
+
+            <div className="space-y-1.5 sm:space-y-0 sm:grid sm:grid-cols-[84px_minmax(0,1fr)] sm:items-center sm:gap-3">
+              <dt className="text-[11px] font-semibold text-slate-500">Hồ bơi</dt>
+              <dd>
+                <a
+                  href={PE_FACILITY.pool.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={`Mở Google Maps: ${PE_FACILITY.pool.label}, ${PE_FACILITY.pool.address}`}
+                  className="inline-flex w-full sm:w-auto items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-[11px] text-slate-600 transition-all duration-150 hover:border-blue-200 hover:text-blue-600 active:scale-[0.99] sm:border-0 sm:bg-transparent sm:p-0 sm:justify-start sm:active:scale-100"
+                >
+                  <span className="flex items-center gap-1.5 min-w-0">
+                    <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10.5px] font-bold text-slate-800 shrink-0">
+                      {PE_FACILITY.pool.code}
+                    </span>
+                    <span className="truncate font-semibold underline decoration-slate-300 underline-offset-2 hover:decoration-blue-400">
+                      {PE_FACILITY.pool.label}, {PE_FACILITY.pool.address}
+                    </span>
+                  </span>
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0 text-blue-500/70 sm:h-3 sm:w-3 sm:text-slate-400" aria-hidden="true" />
+                </a>
+              </dd>
+            </div>
+          </dl>
         </div>
 
-        {/* Tip thông minh phía dưới */}
-        <div className="mt-3 p-2.5 px-3.5 bg-slate-50 border border-slate-100 rounded-lg flex items-start sm:items-center gap-2.5 text-[11px] text-slate-500">
-          <Info className="h-4 w-4 text-blue-500 flex-shrink-0 mt-0.5 sm:mt-0" />
-          <span className="leading-relaxed">
-            <strong className="text-slate-700 font-semibold">Ghi nhớ nhanh:</strong> Chữ cái đầu của mã phòng trên TKB là ký hiệu cơ sở (ví dụ: phòng <code className="px-1 py-0.5 bg-white rounded border border-slate-200 text-emerald-600 font-mono font-bold text-[10px]">HA1006</code> tại CS Hóc Môn). Bạn có thể bấm vào địa chỉ để mở Google Maps dẫn đường.
+        {/* Tip */}
+        <div className="flex items-start gap-2 border-t border-blue-100/80 bg-blue-50/50 px-3.5 py-3 text-[10.5px] leading-relaxed text-slate-600 sm:px-4">
+          <Info className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-blue-500" aria-hidden="true" />
+          <span>
+            <strong className="font-semibold text-slate-800">Ghi nhớ nhanh:</strong> chữ cái đầu
+            của mã phòng trên TKB là ký hiệu cơ sở (ví dụ: phòng{" "}
+            <code className="rounded border border-slate-200 bg-white px-1 py-px font-mono text-[10px] font-bold text-emerald-600">
+              HA1006
+            </code>{" "}
+            tại CS Hóc Môn).
           </span>
         </div>
       </CardContent>

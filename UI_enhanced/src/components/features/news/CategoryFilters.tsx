@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { type CategoryMap } from "./news-types";
 
 const FILTER_BUTTON_BASE =
-  "shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500";
+  "shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-bold transition-all duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500";
 const FILTER_BUTTON_ACTIVE = "border-blue-600 bg-blue-600 text-white shadow-sm shadow-blue-100/50";
 const FILTER_BUTTON_IDLE =
   "border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100 hover:text-slate-700";

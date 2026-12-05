@@ -66,7 +66,6 @@ export const SCHEDULE = [
 export interface RoomCodeItem {
   code: string;
   campus: string;
-  district: string;
   address: string;
   note?: string;
   mapUrl: string;
@@ -83,12 +82,11 @@ export interface RoomCodeItem {
 
 export const ROOM_CODES: RoomCodeItem[] = [
   {
-    code: "A - B - PM",
+    code: "A · B · PM",
     campus: "CS Sư Vạn Hạnh",
-    district: "Quận 10",
-    address: "828 Sư Vạn Hạnh, P.12, Q.10",
-    note: "Khu A, B & Phòng máy",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=HUFLIT+828+S%C6%B0+V%E1%BA%A1n+H%E1%BA%A1nh+Qu%E1%BA%ADn+10",
+    address: "828 Sư Vạn Hạnh, P. Hòa Hưng",
+    note: "Khu A, B & Phòng máy · HT6, LAB, PM",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=HUFLIT+828+S%C6%B0+V%E1%BA%A1n+H%E1%BA%A1nh+H%C3%B2a+H%C6%B0ng",
     colorScheme: {
       bg: "bg-blue-50/30 hover:bg-blue-50/60",
       text: "text-blue-900",
@@ -100,12 +98,11 @@ export const ROOM_CODES: RoomCodeItem[] = [
     }
   },
   {
-    code: "HA - HB",
+    code: "HA · HB",
     campus: "CS Hóc Môn",
-    district: "Hóc Môn",
-    address: "Tân Hiệp, Huyện Hóc Môn",
-    note: "Khu Hóc Môn A & B",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=HUFLIT+C%C6%A1+s%E1%BB%9F+H%C3%B3c+M%C3%B4n",
+    address: "806 Lê Quang Đạo, Xã Hóc Môn",
+    note: "Khu Hóc Môn A & B · GDTC HB06xx, HB07xx",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=HUFLIT+806+L%C3%AA+Quang+%C4%90%E1%BA%A1o+H%C3%B3c+M%C3%B4n",
     colorScheme: {
       bg: "bg-emerald-50/30 hover:bg-emerald-50/60",
       text: "text-emerald-900",
@@ -119,10 +116,9 @@ export const ROOM_CODES: RoomCodeItem[] = [
   {
     code: "K",
     campus: "CS Trường Sơn",
-    district: "Tân Bình",
-    address: "140/30 Trường Sơn, P.2, Q. Tân Bình",
+    address: "32 Trường Sơn, P. Tân Sơn Hòa",
     note: "Khu giảng đường K",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=HUFLIT+140%2F30+Tr%C6%B0%E1%BB%9Dng+S%C6%A1n+T%C3%A2n+B%C3%ACnh",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=HUFLIT+32+Tr%C6%B0%E1%BB%9Dng+S%C6%A1n+T%C3%A2n+S%C6%A1n+H%C3%B2a",
     colorScheme: {
       bg: "bg-amber-50/30 hover:bg-amber-50/60",
       text: "text-amber-900",
@@ -136,10 +132,9 @@ export const ROOM_CODES: RoomCodeItem[] = [
   {
     code: "G",
     campus: "CS Ba Gia",
-    district: "Tân Bình",
-    address: "Đường Ba Gia, P.7, Q. Tân Bình",
+    address: "52-70 Ba Gia, P. Tân Sơn Nhất",
     note: "Khu giảng đường G",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=HUFLIT+Ba+Gia+T%C3%A2n+B%C3%ACnh",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=HUFLIT+52-70+Ba+Gia+T%C3%A2n+S%C6%A1n+Nh%E1%BA%A5t",
     colorScheme: {
       bg: "bg-purple-50/30 hover:bg-purple-50/60",
       text: "text-purple-900",
@@ -151,3 +146,31 @@ export const ROOM_CODES: RoomCodeItem[] = [
     }
   }
 ];
+
+/** Cơ sở học các môn Giáo dục thể chất — thông báo cập nhật 15/09/2025 */
+export const PE_FACILITY = {
+  rooms: [
+    "HB0601",
+    "HB0602-1",
+    "HB0602-2",
+    "HB0602-3",
+    "HB0604-2",
+    "HB0701",
+    "HB0702",
+    "HB0703",
+    "HB0704",
+  ],
+  grounds: [
+    { code: "HSSK1, HSSK2", label: "sân sự kiện" },
+    { code: "HSDN", label: "sân đa năng" },
+    { code: "HSBĐ", label: "sân bóng đá" },
+    { code: "HPKB1-3", label: "sân Pickleball" },
+  ],
+  pool: {
+    code: "HBL1",
+    label: "Hồ bơi 317",
+    address: "139 Lê Lợi, Xã Hóc Môn",
+    mapUrl:
+      "https://www.google.com/maps/search/?api=1&query=H%E1%BB%93+b%C6%A1i+317+139+L%C3%AA+L%E1%BB%A3i+H%C3%B3c+M%C3%B4n",
+  },
+};

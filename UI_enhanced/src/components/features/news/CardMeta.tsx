@@ -44,7 +44,7 @@ export function EditButton({ className, label, onClick }: { className?: string; 
         onClick={onClick}
         aria-label={label}
         title={label}
-        className="grid h-8 w-8 place-items-center rounded-xl border border-slate-200 bg-white text-blue-600 shadow-sm transition-colors hover:border-blue-600 hover:bg-blue-600 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        className="grid h-8 w-8 place-items-center rounded-xl border border-slate-200 bg-white text-blue-600 shadow-sm transition-all duration-150 hover:border-blue-600 hover:bg-blue-600 hover:text-white active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 cursor-pointer"
       >
         <Edit2 className="h-3.5 w-3.5" />
       </button>

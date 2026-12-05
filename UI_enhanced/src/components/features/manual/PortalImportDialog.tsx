@@ -1,7 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { CloudUpload, ExternalLink, Copy, ClipboardCheck } from "lucide-react";
+import {
+  ArrowRight,
+  ClipboardCheck,
+  ClipboardPaste,
+  CloudUpload,
+  Copy,
+  ExternalLink,
+  Trash2,
+} from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -22,8 +31,27 @@ const PortalImportDialog = ({ onImport, triggerVariant = "default" }: PortalImpo
   const [importText, setImportText] = useState("");
   const [isOpen, setIsOpen] = useState(false);
 
+  const trimmedText = importText.trim();
+  const lineCount = trimmedText ? trimmedText.split(/\r?\n/).length : 0;
+
+  const handlePasteFromClipboard = async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (!text.trim()) {
+        toast.info("Bộ nhớ tạm đang trống", {
+          description: "Hãy sao chép bảng điểm từ Portal trước rồi thử lại.",
+        });
+        return;
+      }
+      setImportText(text);
+      toast.success("Đã dán dữ liệu bảng điểm");
+    } catch {
+      toast.info("Hãy nhấn giữ vào ô bên dưới để dán");
+    }
+  };
+
   const handleImport = () => {
-    if (!importText.trim()) return;
+    if (!trimmedText) return;
     onImport(importText);
     setImportText("");
     setIsOpen(false);
@@ -43,18 +71,18 @@ const PortalImportDialog = ({ onImport, triggerVariant = "default" }: PortalImpo
         </DialogTrigger>
 
         <DialogContent className="w-[95vw] max-w-3xl bg-white border-slate-200 shadow-2xl p-0 overflow-hidden rounded-3xl">
-          <DialogHeader className="p-6 pb-2 border-b border-slate-50">
-            <div className="flex items-center gap-4">
-              <div className="h-10 w-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-500/15">
-                <CloudUpload className="h-5 w-5" />
+          <DialogHeader className="px-5 py-4 pr-12 border-b border-slate-100">
+            <div className="flex items-center gap-3">
+              <div className="h-9 w-9 shrink-0 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-sm shadow-blue-500/20">
+                <CloudUpload className="h-4 w-4" />
               </div>
-              <div>
-                <DialogTitle className="text-xl font-bold text-slate-800 tracking-tight">Nhập dữ liệu Portal</DialogTitle>
-                <DialogDescription className="text-slate-500 font-medium text-sm">
-                  Tự động hóa việc nhập điểm chỉ với vài giây.
-                </DialogDescription>
-              </div>
+              <DialogTitle className="text-base sm:text-lg font-extrabold text-slate-800 tracking-tight leading-none">
+                Nhập dữ liệu Portal
+              </DialogTitle>
             </div>
+            <DialogDescription className="sr-only">
+              Dán bảng điểm từ Portal HUFLIT để tự động nhập điểm.
+            </DialogDescription>
           </DialogHeader>
 
           <div className="px-6 py-5 space-y-5">
@@ -99,45 +127,79 @@ const PortalImportDialog = ({ onImport, triggerVariant = "default" }: PortalImpo
               </div>
             </div>
 
-            {/* Enhanced Textarea Area */}
-            <div className="relative">
+            {/* Enhanced Textarea Card */}
+            <div className="rounded-2xl border border-slate-200 bg-slate-50/70 overflow-hidden focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/15 transition-all">
+              {/* Toolbar */}
+              <div className="flex items-center justify-between gap-2 px-3.5 py-2 border-b border-slate-200/70 bg-white">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span
+                    className={`h-2 w-2 rounded-full shrink-0 ${
+                      trimmedText ? "bg-emerald-500" : "bg-slate-300"
+                    }`}
+                  />
+                  <span
+                    className={`text-[11px] font-bold uppercase tracking-wider truncate ${
+                      trimmedText ? "text-emerald-700" : "text-slate-500"
+                    }`}
+                  >
+                    {trimmedText ? `Sẵn sàng • ${lineCount} dòng` : "Chờ dữ liệu"}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={handlePasteFromClipboard}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50/80 px-2.5 py-1 text-[11px] font-bold text-blue-700 hover:bg-blue-100 active:scale-95 transition-all duration-150 cursor-pointer"
+                  >
+                    <ClipboardPaste className="h-3.5 w-3.5" />
+                    <span>Dán nhanh</span>
+                  </button>
+
+                  {importText.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setImportText("")}
+                      aria-label="Xóa dữ liệu đã dán"
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-bold text-slate-600 hover:bg-red-50 hover:border-red-200 hover:text-red-600 active:scale-95 transition-all duration-150 cursor-pointer"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                      <span>Xóa</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
               <textarea
-                className="w-full h-[200px] p-4 font-mono text-[11px] bg-slate-50/50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/10 focus:border-blue-500 outline-none resize-none transition-all placeholder:text-slate-400"
-                placeholder="Nhấp vào đây và nhấn Ctrl + V để dán bảng điểm..."
+                className="w-full h-[160px] sm:h-[200px] p-3.5 bg-transparent font-mono text-xs leading-relaxed text-slate-700 outline-none resize-none placeholder:text-slate-400"
+                placeholder="Dán toàn bộ nội dung bảng điểm từ Portal vào đây..."
                 value={importText}
                 onChange={(e) => setImportText(e.target.value)}
               />
-              <div className="absolute bottom-3 right-3 flex items-center gap-2 px-3 py-1.5 bg-white/90 backdrop-blur border border-slate-200 rounded-lg shadow-sm">
-                <div className={`h-2 w-2 rounded-full ${importText.length > 50 ? 'bg-emerald-500' : 'bg-slate-300'}`}></div>
-                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
-                  {importText.length > 0 ? "Sẵn sàng" : "Chờ dữ liệu"}
-                </span>
-              </div>
             </div>
           </div>
 
-          <DialogFooter className="m-0 p-4 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-3 rounded-b-3xl">
-            <Button 
-              variant="ghost" 
+          <DialogFooter className="m-0 p-4 bg-slate-50/80 border-t border-slate-100 flex flex-row items-center gap-2.5 sm:justify-end rounded-b-3xl">
+            <Button
+              type="button"
+              variant="outline"
               onClick={() => setIsOpen(false)}
-              className="h-10 px-6 rounded-xl font-bold text-sm text-slate-500 hover:bg-slate-100 transition-all"
+              className="h-11 rounded-xl border-slate-200 bg-white font-bold text-sm text-slate-600 hover:bg-slate-100 flex-1 sm:flex-none sm:px-6 transition-all"
             >
               Hủy
             </Button>
-            <Button 
-              onClick={handleImport} 
-              disabled={!importText.trim()}
-              className={`
-                h-10 px-8 rounded-xl
-                font-bold text-sm tracking-tight
-                transition-all duration-200
-                ${!importText.trim() 
-                  ? 'bg-slate-200 text-slate-400 cursor-not-allowed' 
-                  : 'bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/20 active:scale-95'
-                }
-              `}
+            <Button
+              type="button"
+              onClick={handleImport}
+              disabled={!trimmedText}
+              className={`h-11 rounded-xl font-bold text-sm tracking-tight flex-[2] sm:flex-none sm:px-7 inline-flex items-center justify-center gap-1.5 transition-all duration-200 ${
+                !trimmedText
+                  ? "bg-slate-200 text-slate-400 cursor-not-allowed"
+                  : "bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/20 active:scale-[0.98]"
+              }`}
             >
-              Bắt đầu phân tích
+              <span>Bắt đầu phân tích</span>
+              <ArrowRight className="h-4 w-4" />
             </Button>
           </DialogFooter>
         </DialogContent>

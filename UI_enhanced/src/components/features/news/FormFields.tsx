@@ -65,7 +65,7 @@ export function TextInputField({
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-50 hover:text-slate-600 focus-visible:outline-none transition-colors"
+            className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-50 hover:text-slate-600 active:scale-90 focus-visible:outline-none transition-all duration-150 cursor-pointer"
           >
             {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
@@ -156,7 +156,7 @@ export function ChoiceGrid<T extends string>({
             type="button"
             onClick={() => onSelect(key as T)}
             className={cn(
-              "min-h-9 cursor-pointer rounded-xl border px-3 py-1.5 text-center text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30",
+              "min-h-9 cursor-pointer rounded-xl border px-3 py-1.5 text-center text-xs font-semibold transition-all duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30",
               selected === key
                 ? "border-slate-900 bg-slate-900 text-white shadow-sm shadow-slate-200"
                 : "border-slate-200 bg-white text-slate-600 shadow-sm shadow-slate-100/70 hover:border-blue-200 hover:bg-blue-50/50 hover:text-blue-700",
@@ -210,7 +210,7 @@ export function MultiChoiceGrid<T extends string>({
               type="button"
               onClick={() => handleToggle(key as T)}
               className={cn(
-                "min-h-9 cursor-pointer rounded-xl border px-3 py-1.5 text-center text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30",
+                "min-h-9 cursor-pointer rounded-xl border px-3 py-1.5 text-center text-xs font-semibold transition-all duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30",
                 isSelected
                   ? "border-slate-900 bg-slate-900 text-white shadow-sm shadow-slate-200"
                   : "border-slate-200 bg-white text-slate-600 shadow-sm shadow-slate-100/70 hover:border-blue-200 hover:bg-blue-50/50 hover:text-blue-700",
