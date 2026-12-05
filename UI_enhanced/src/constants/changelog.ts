@@ -16,10 +16,42 @@ export interface ReleaseVersion {
 
 export const CHANGELOG_DATA: ReleaseVersion[] = [
   {
+    version: "v2.6.0",
+    date: "06/12/2026",
+    title: "Ra mắt Chương trình Đào tạo & Ứng dụng Android",
+    isLatest: true,
+    highlight: "Tra cứu CTĐT theo khóa ngay trong ứng dụng, đồng thời ra mắt bản Android chính thức với giao diện di động gọn và phản hồi chạm tốt hơn.",
+    changes: [
+      {
+        type: "feat",
+        description: "Thêm tab CTĐT: tra cứu chương trình đào tạo theo khóa (K25–K31), tìm kiếm ngành, tách riêng hệ Chính quy/Hệ từ xa và mở tài liệu gốc trên portal HUFLIT."
+      },
+      {
+        type: "feat",
+        description: "Ra mắt ứng dụng Android (Capacitor) với splash screen, biểu tượng riêng và trang Chính sách quyền riêng tư; ẩn banner khuyến mãi dịch vụ ngoài để app gọn hơn."
+      },
+      {
+        type: "feat",
+        description: "Tích hợp Cloudflare Web Analytics cho bản web và app (không dùng cookie), tự bỏ qua khi chạy thử trên máy cục bộ."
+      },
+      {
+        type: "improve",
+        description: "Tối ưu bố cục Nhập điểm trên điện thoại: ưu tiên Hướng dẫn nhập điểm khi chưa có dữ liệu, thu gọn thẻ GPA/tín chỉ đầu vào để nội dung chính hiện sớm hơn."
+      },
+      {
+        type: "improve",
+        description: "Thiết kế lại bảng Ký hiệu Phòng học & Cơ sở: bố cục danh sách gọn, bổ sung khối Cơ sở Giáo dục thể chất (phòng GDTC, sân) và liên kết Google Maps rõ ràng."
+      },
+      {
+        type: "improve",
+        description: "Thêm phản hồi chạm cho nút bấm (thu nhỏ nhẹ và giảm sáng khi nhấn), thao tác trên điện thoại rõ ràng hơn."
+      }
+    ]
+  },
+  {
     version: "v2.5.0",
     date: "22/09/2026",
     title: "Chuẩn hóa Quy chế Tốt nghiệp & Nâng cấp Trải nghiệm Nhập liệu Lộ trình",
-    isLatest: true,
     highlight: "Sửa thuật toán GPA dự kiến chuẩn quy chế tín chỉ và tối ưu hóa thao tác nhập liệu không còn lỗi giật số.",
     changes: [
       {
@@ -144,8 +176,8 @@ export const CHANGELOG_DATA: ReleaseVersion[] = [
 
 export const getLatestVersion = () => {
   return CHANGELOG_DATA[0] || {
-    version: "v2.5.0",
-    date: "22/09/2026",
+    version: "v2.6.0",
+    date: "06/12/2026",
     title: "Phiên bản hiện tại"
   };
 };

@@ -74,13 +74,14 @@ KEY FEATURES:
 
 ---
 
-## 3. Release Notes (`v2.5.0` — `versionCode 1`)
+## 3. Release Notes (`v2.6.0` — `versionCode 2`)
 
 ### Tiếng Việt (`vi-VN`)
 ```text
 Phiên bản phát hành đầu tiên trên Google Play:
 - Tính GPA học kỳ, GPA tích lũy và mô phỏng học lại thông minh.
 - Hỗ trợ dán bảng điểm trực tiếp từ Portal HUFLIT.
+- Tra cứu Chương trình Đào tạo theo khóa (K25–K31) ngay trong ứng dụng.
 - Lập lộ trình đạt GPA mục tiêu và tính điểm môn lẻ.
 - Hoạt động offline 100%, lưu dữ liệu an toàn trên thiết bị.
 ```
@@ -90,6 +91,7 @@ Phiên bản phát hành đầu tiên trên Google Play:
 Initial Google Play release:
 - Semester & cumulative GPA calculation with retake impact simulation.
 - Fast transcript paste import from HUFLIT Portal.
+- Browse the official curriculum by cohort (K25–K31) inside the app.
 - Target GPA roadmap planner and individual course grade calculator.
 - Works offline with local on-device storage.
 ```

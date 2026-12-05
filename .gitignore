@@ -70,3 +70,9 @@ UI_enhanced/android/local.properties
 UI_enhanced/android/.gradle/
 UI_enhanced/android/build/
 UI_enhanced/android/app/build/
+
+# Screenshot studio & temporary logs
+.agents/skills/app-store-screenshots/
+docs/play-store/screenshot-studio/
+dev-server.log
+dev-server.err.log

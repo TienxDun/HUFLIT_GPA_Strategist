@@ -75,8 +75,8 @@ File `.aab` sẽ được tạo tại: `UI_enhanced/android/app/build/outputs/bu
 ## 4. Deploy Web để kích hoạt trang Privacy Policy
 
 Google Play bắt buộc ứng dụng phải có **Privacy Policy URL** công khai và truy cập được trước khi gửi xét duyệt:
-1. Merge nhánh `feat/android-play-store` và deploy lên Vercel (`https://huflit-gpa.vercel.app`).
-2. Kiểm tra URL `https://huflit-gpa.vercel.app/privacy/` mở bình thường (HTTP 200).
+1. Push nhánh `main` để GitHub Actions tự động build & deploy lên GitHub Pages (`https://tienxdun.github.io/HUFLIT_GPA_Strategist/`).
+2. Kiểm tra URL `https://tienxdun.github.io/HUFLIT_GPA_Strategist/privacy/` mở bình thường (HTTP 200).
 3. Dán URL này vào mục **App content -> Privacy policy** trên Google Play Console.
 
 ---
@@ -90,7 +90,7 @@ Các file hình ảnh đã được tạo trong `docs/play-store/assets/`:
 - **Phone Screenshots (tối thiểu 2 ảnh, khuyên dùng 4–6 ảnh tỷ lệ 9:16 hoặc 9:19):** Chụp trực tiếp từ trình giả lập Android hoặc điện thoại khi chạy app (Tab Nhập điểm, Portal Import, Roadmap Planner, Tính điểm môn lẻ, Thang điểm).
 
 ### B. App Content (Nội dung ứng dụng)
-1. **Privacy Policy:** `https://huflit-gpa.vercel.app/privacy/`
+1. **Privacy Policy:** `https://tienxdun.github.io/HUFLIT_GPA_Strategist/privacy/`
 2. **App Access:** Chọn *"All functionality is available without special access"* (app không yêu cầu đăng nhập).
 3. **Ads (Quảng cáo):** Chọn *"No, my app does not contain ads"*.
 4. **Content Rating (IARC):** Trả lời bảng hỏi -> chọn nhóm **Reference, News, or Educational** (sẽ đạt nhãn `3+` / `Everyone`).
@@ -98,7 +98,7 @@ Các file hình ảnh đã được tạo trong `docs/play-store/assets/`:
 6. **Data Safety (An toàn dữ liệu):**
    - *Does your app collect or share any of the required user data types?*
      - Dữ liệu điểm số & môn học: lưu hoàn toàn trên thiết bị (`localStorage`), **không thu thập/gửi về server**.
-     - GoatCounter Analytics: nếu bản build production vẫn bật script GoatCounter (`https://gc.zgo.at/count.js`), lượt truy cập ẩn danh đi qua HTTPS. Bạn có thể khai báo *"App activity -> Page views (optional / ephemeral / not linked to user identity)"* hoặc tắt GoatCounter trong build native nếu muốn khai báo **"No data collected"** hoàn toàn.
+     - **Cloudflare Web Analytics & GoatCounter Analytics:** Vì bản build Android vẫn gửi lượt xem trang ẩn danh qua HTTPS (dưới host `android.huflitgpa.app` cho Cloudflare Web Analytics), hãy khai báo *"App activity -> Page views (ephemeral / not linked to user identity)"*.
    - *Is all of the user data collected by your app encrypted in transit?* -> **Yes** (HTTPS).
 7. **Government Apps / Financial / Health:** Chọn **No** tất cả.
 

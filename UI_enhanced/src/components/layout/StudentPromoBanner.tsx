@@ -3,6 +3,7 @@
 import { memo, useState, useEffect, useCallback, useRef } from "react";
 import { ExternalLink, X, Sparkles, ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { isNativePlatform } from "@/lib/capacitor";
 
 interface PromoItem {
   id: "google-ai" | "spotify";
@@ -139,6 +140,10 @@ export const StudentPromoBanner = memo(() => {
   const touchEndY = useRef<number | null>(null);
 
   useEffect(() => {
+    if (isNativePlatform()) {
+      return;
+    }
+
     // Kiểm tra nếu người dùng chưa đóng banner trong phiên
     const dismissed = sessionStorage.getItem(STORAGE_KEY);
     if (!dismissed) {

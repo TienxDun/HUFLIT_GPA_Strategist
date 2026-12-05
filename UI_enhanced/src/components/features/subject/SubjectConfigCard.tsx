@@ -92,7 +92,7 @@ export function SubjectConfigCard({
                   step="0.1"
                   value={processScore || ""}
                   onChange={handleScoreChange}
-                  className="text-center font-bold text-blue-700 text-lg h-10 bg-white border border-blue-50 shadow-sm rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all cursor-text group-hover:border-blue-200"
+                  className="text-center font-bold text-blue-700 text-lg h-10 bg-white border border-blue-50 shadow-sm rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all cursor-text group-hover:border-blue-200 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                 />
                 <div className="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-300 pointer-events-none group-focus-within:text-blue-200">
                   ĐIỂM

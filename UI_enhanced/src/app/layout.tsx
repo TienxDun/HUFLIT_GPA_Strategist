@@ -112,6 +112,7 @@ const jsonLd = {
 
 import { ServiceWorkerRegister } from "@/components/layout/ServiceWorkerRegister";
 import { AndroidBackHandler } from "@/components/layout/AndroidBackHandler";
+import { CloudflareAnalytics } from "@/components/layout/CloudflareAnalytics";
 
 export default function RootLayout({
   children,
@@ -151,14 +152,7 @@ export default function RootLayout({
               src="https://gc.zgo.at/count.js"
               strategy="lazyOnload"
             />
-            {cfBeaconToken && (
-              <Script
-                defer
-                src="https://static.cloudflareinsights.com/beacon.min.js"
-                data-cf-beacon={JSON.stringify({ token: cfBeaconToken })}
-                strategy="afterInteractive"
-              />
-            )}
+            {cfBeaconToken && <CloudflareAnalytics token={cfBeaconToken} />}
           </>
         )}
       </body>

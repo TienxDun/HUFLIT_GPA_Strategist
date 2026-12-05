@@ -179,7 +179,7 @@ const PortalImportDialog = ({ onImport, triggerVariant = "default" }: PortalImpo
             </div>
           </div>
 
-          <DialogFooter className="m-0 p-4 bg-slate-50/80 border-t border-slate-100 flex flex-row items-center gap-2.5 sm:justify-end rounded-b-3xl">
+          <DialogFooter className="mx-0 mb-0 p-4 bg-slate-50/80 border-t border-slate-100 flex flex-row items-center gap-2.5 sm:justify-end rounded-b-3xl">
             <Button
               type="button"
               variant="outline"

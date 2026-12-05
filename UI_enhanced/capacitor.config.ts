@@ -4,6 +4,10 @@ const config: CapacitorConfig = {
   appId: "com.tienxdun.huflitgpa",
   appName: "HUFLIT GPA Strategist",
   webDir: "out",
+  server: {
+    hostname: "android.huflitgpa.app",
+    androidScheme: "https",
+  },
   android: {
     allowMixedContent: false,
     backgroundColor: "#0f172a",
