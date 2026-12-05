@@ -21,6 +21,8 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "public/legacy/**",
+    "android/**",
+    "resources/**",
     "tsconfig.tsbuildinfo",
   ]),
 ]);

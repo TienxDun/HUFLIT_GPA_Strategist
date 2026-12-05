@@ -11,9 +11,11 @@ import {
   MessageCircle,
   Check,
   Sparkles,
-  ChevronRight
+  ChevronRight,
+  ShieldCheck,
 } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { memo, useState } from "react";
 import { FeedbackDialog } from "../features/community/FeedbackDialog";
 import { ChangelogDialog } from "./ChangelogDialog";
@@ -22,13 +24,14 @@ import { getLatestVersion } from "@/constants/changelog";
 export const AuthorInfoDialog = memo(({ children }: { children: React.ReactElement }) => {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   const avatarSrc = `${basePath}/ava.jpg`;
+  const [isOpen, setIsOpen] = useState(false);
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
   const [isChangelogOpen, setIsChangelogOpen] = useState(false);
   const latest = getLatestVersion();
 
   return (
     <>
-      <Dialog>
+      <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogTrigger render={children} />
         <DialogContent className="w-[92vw] sm:w-[95vw] max-w-[400px] p-0 overflow-hidden border-none bg-white rounded-[32px] shadow-2xl">
           {/* Header Background */}
@@ -119,6 +122,23 @@ export const AuthorInfoDialog = memo(({ children }: { children: React.ReactEleme
                 </div>
                 <ChevronRight className="h-4 w-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all" />
               </a>
+
+              {/* Item 4: Chính sách bảo mật */}
+              <Link
+                href="/privacy"
+                onClick={() => setIsOpen(false)}
+                className="group flex w-full items-center gap-3 px-3.5 py-3 text-left transition-colors hover:bg-white active:bg-slate-100/70 cursor-pointer"
+              >
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-sky-600 border border-sky-100/70 transition-transform group-hover:scale-105">
+                  <ShieldCheck className="h-4 w-4" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <span className="text-xs sm:text-sm font-semibold text-slate-700 group-hover:text-sky-600 transition-colors">
+                    Chính sách bảo mật
+                  </span>
+                </div>
+                <ChevronRight className="h-4 w-4 text-slate-400 group-hover:text-sky-600 group-hover:translate-x-0.5 transition-all" />
+              </Link>
             </div>
 
             {/* Primary CTA: Nhắn tin qua Facebook (Nổi bật độc lập) */}

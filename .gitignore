@@ -59,3 +59,14 @@ UI_enhanced/next-env.d.ts
 
 # agent
 .agent
+
+# Android / Google Play release artifacts & secrets
+*.jks
+*.keystore
+keystore.properties
+*.aab
+*.apk
+UI_enhanced/android/local.properties
+UI_enhanced/android/.gradle/
+UI_enhanced/android/build/
+UI_enhanced/android/app/build/

@@ -27,21 +27,27 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     icons: [
       {
-        src: withBasePath("/icon.svg"),
-        sizes: "any",
-        type: "image/svg+xml",
+        src: withBasePath("/icons/icon-192.png"),
+        sizes: "192x192",
+        type: "image/png",
+        purpose: "any",
       },
       {
-        src: withBasePath("/icon.svg"),
-        sizes: "192x192",
-        type: "image/svg+xml",
+        src: withBasePath("/icons/icon-512.png"),
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: withBasePath("/icons/icon-512.png"),
+        sizes: "512x512",
+        type: "image/png",
         purpose: "maskable",
       },
       {
-        src: withBasePath("/ava.jpg"),
-        sizes: "512x512",
-        type: "image/jpeg",
-        purpose: "any",
+        src: withBasePath("/icon.svg"),
+        sizes: "any",
+        type: "image/svg+xml",
       },
     ],
   };

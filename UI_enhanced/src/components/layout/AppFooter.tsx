@@ -1,7 +1,7 @@
 "use client";
 
 import React, { memo, useState } from "react";
-import { BookOpen, ExternalLink, Sparkles } from "lucide-react";
+import { BookOpen, ExternalLink } from "lucide-react";
 import { VisitorCount } from "./VisitorCount";
 import { ChangelogDialog } from "./ChangelogDialog";
 import { getLatestVersion } from "@/constants/changelog";
@@ -14,13 +14,15 @@ export const AppFooter = memo(() => {
 
   return (
     <>
-      <footer className="w-full mt-6 border-t border-slate-200/60 py-3 text-center px-4">
-        <div className="max-w-[1074px] mx-auto flex flex-col md:flex-row items-center justify-between gap-1.5 md:gap-3 text-[11px] text-slate-500 font-medium leading-relaxed">
+      <footer className="w-full mt-6 border-t border-slate-200/60 py-4 text-center px-4">
+        <div className="max-w-[1074px] mx-auto flex flex-col md:flex-row items-center justify-between gap-2.5 md:gap-3 text-[11px] text-slate-500 font-medium leading-relaxed">
           {/* Vế trái: Thông tin quy chế */}
-          <p className="text-slate-600 font-medium text-center md:text-left flex items-center justify-center md:justify-start gap-1 flex-wrap">
-            <BookOpen className="inline-block h-3.5 w-3.5 text-slate-400 shrink-0" />
-            <span>Nguồn: Quy chế đào tạo HUFLIT (QĐ 476)</span>
-            <span className="text-slate-300">•</span>
+          <p className="text-slate-600 font-medium text-center md:text-left flex flex-col md:flex-row items-center justify-center md:justify-start gap-1 md:gap-2">
+            <span className="inline-flex items-center gap-1">
+              <BookOpen className="inline-block h-3.5 w-3.5 text-slate-400 shrink-0" />
+              <span>Nguồn: Quy chế đào tạo HUFLIT (QĐ 476)</span>
+            </span>
+            <span className="hidden md:inline text-slate-300" aria-hidden="true">•</span>
             <a
               href={regulationUrl}
               target="_blank"
@@ -32,8 +34,8 @@ export const AppFooter = memo(() => {
             </a>
           </p>
 
-          {/* Vế phải: Phiên bản & Lượt truy cập (Đồng bộ phong cách typography & dấu phân cách) */}
-          <div className="text-slate-500 shrink-0 flex items-center justify-center md:justify-end gap-1.5 flex-wrap">
+          {/* Vế phải: Phiên bản & Lượt truy cập */}
+          <div className="text-slate-500 shrink-0 flex flex-col md:flex-row items-center justify-center md:justify-end gap-1.5 md:gap-2">
             <button
               onClick={() => setIsChangelogOpen(true)}
               title="Nhấn để xem nhật ký cập nhật phiên bản"
@@ -48,7 +50,7 @@ export const AppFooter = memo(() => {
               </span>
             </button>
 
-            <span className="text-slate-300">•</span>
+            <span className="hidden md:inline text-slate-300" aria-hidden="true">•</span>
 
             <VisitorCount />
           </div>

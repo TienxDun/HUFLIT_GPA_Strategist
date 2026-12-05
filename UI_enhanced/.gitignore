@@ -52,3 +52,14 @@ next-env.d.ts
 
 # agent
 .agent
+
+# Android / Google Play release artifacts & secrets
+*.jks
+*.keystore
+keystore.properties
+*.aab
+*.apk
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/

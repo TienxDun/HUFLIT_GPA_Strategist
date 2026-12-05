@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">HUFLIT GPA Strategist</string>
+    <string name="title_activity_main">HUFLIT GPA Strategist</string>
+    <string name="package_name">com.tienxdun.huflitgpa</string>
+    <string name="custom_url_scheme">com.tienxdun.huflitgpa</string>
+</resources>

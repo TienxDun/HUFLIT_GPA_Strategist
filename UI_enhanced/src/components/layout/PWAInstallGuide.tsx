@@ -11,6 +11,7 @@ import {
   X,
 } from "lucide-react";
 import { toast } from "sonner";
+import { isNativePlatform } from "@/lib/capacitor";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -71,7 +72,7 @@ export function PWAInstallGuide() {
       setInstallPrompt(null);
     };
 
-    if (!isMobileInstallPlatform(platform) || isStandalone()) {
+    if (isNativePlatform() || !isMobileInstallPlatform(platform) || isStandalone()) {
       hideInstallGuide();
       return;
     }
