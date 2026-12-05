@@ -111,12 +111,15 @@ const jsonLd = {
 };
 
 import { ServiceWorkerRegister } from "@/components/layout/ServiceWorkerRegister";
+import { AndroidBackHandler } from "@/components/layout/AndroidBackHandler";
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cfBeaconToken =
+    process.env.NEXT_PUBLIC_CF_BEACON_TOKEN || "fcadcda3465544dfa29eeeb46c80a563";
 
   return (
     <html
@@ -132,6 +135,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col font-sans overflow-x-hidden">
         <ServiceWorkerRegister basePath={basePath} />
+        <AndroidBackHandler />
         {children}
         <Toaster
           theme="dark"
@@ -140,12 +144,22 @@ export default function RootLayout({
           offset={24}
         />
         {process.env.NODE_ENV === "production" && (
-          <Script
-            data-goatcounter="https://tienxdun.goatcounter.com/count"
-            async
-            src="https://gc.zgo.at/count.js"
-            strategy="lazyOnload"
-          />
+          <>
+            <Script
+              data-goatcounter="https://tienxdun.goatcounter.com/count"
+              async
+              src="https://gc.zgo.at/count.js"
+              strategy="lazyOnload"
+            />
+            {cfBeaconToken && (
+              <Script
+                defer
+                src="https://static.cloudflareinsights.com/beacon.min.js"
+                data-cf-beacon={JSON.stringify({ token: cfBeaconToken })}
+                strategy="afterInteractive"
+              />
+            )}
+          </>
         )}
       </body>
     </html>
