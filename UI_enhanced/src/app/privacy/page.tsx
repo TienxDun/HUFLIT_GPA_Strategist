@@ -156,9 +156,9 @@ export default function PrivacyPolicyPage() {
               </div>
               <div className="rounded-xl bg-white/5 px-3.5 py-2.5 border border-white/10">
                 <dt className="text-slate-400 text-[11px] uppercase tracking-wider font-semibold">
-                  Đơn vị phát triển
+                  Nhà phát triển
                 </dt>
-                <dd className="font-bold text-white mt-0.5">TienxDun</dd>
+                <dd className="font-bold text-white mt-0.5">Lều Tiến Dũng</dd>
               </div>
             </dl>
           </header>
