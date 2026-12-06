@@ -147,18 +147,12 @@ export default function PrivacyPolicyPage() {
             </div>
 
             {/* Metadata Strip */}
-            <dl className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-white/10 text-xs sm:text-sm">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-white/10 text-xs sm:text-sm">
               <div className="rounded-xl bg-white/5 px-3.5 py-2.5 border border-white/10">
                 <dt className="text-slate-400 text-[11px] uppercase tracking-wider font-semibold">
                   Ngày hiệu lực
                 </dt>
                 <dd className="font-bold text-white mt-0.5">05/12/2026</dd>
-              </div>
-              <div className="rounded-xl bg-white/5 px-3.5 py-2.5 border border-white/10">
-                <dt className="text-slate-400 text-[11px] uppercase tracking-wider font-semibold">
-                  Phiên bản
-                </dt>
-                <dd className="font-bold text-white mt-0.5">v2.5.0</dd>
               </div>
               <div className="rounded-xl bg-white/5 px-3.5 py-2.5 border border-white/10">
                 <dt className="text-slate-400 text-[11px] uppercase tracking-wider font-semibold">
