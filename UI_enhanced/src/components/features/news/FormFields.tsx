@@ -11,9 +11,9 @@ import { cn } from "@/lib/utils";
 import { type CategoryMap } from "./news-types";
 
 const FIELD_SHELL_CLASS = "space-y-1.5";
-const FIELD_LABEL_CLASS = "text-xs font-bold text-slate-700";
+const FIELD_LABEL_CLASS = "text-xs font-bold text-slate-700 dark:text-slate-300";
 const FIELD_CONTROL_CLASS =
-  "min-h-10 rounded-xl border-slate-200 bg-white px-3 text-sm text-slate-800 shadow-sm shadow-slate-100/70 transition-colors placeholder:text-slate-400 hover:border-slate-300 focus-visible:border-blue-500 focus-visible:ring-2 focus-visible:ring-blue-500/20 focus-visible:ring-offset-0";
+  "min-h-10 rounded-xl border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/70 px-3 text-sm text-slate-800 dark:text-slate-100 shadow-sm shadow-slate-100/70 dark:shadow-none transition-colors placeholder:text-slate-400 dark:placeholder:text-slate-500 hover:border-slate-300 dark:hover:border-slate-600 focus-visible:border-blue-500 focus-visible:ring-2 focus-visible:ring-blue-500/20 focus-visible:ring-offset-0";
 
 export function TextInputField({
   className,
@@ -48,7 +48,7 @@ export function TextInputField({
       </Label>
       <div className="relative">
         {icon && (
-          <span className="pointer-events-none absolute left-3 top-1/2 flex h-4 w-4 -translate-y-1/2 items-center justify-center text-slate-400">
+          <span className="pointer-events-none absolute left-3 top-1/2 flex h-4 w-4 -translate-y-1/2 items-center justify-center text-slate-400 dark:text-slate-500">
             {icon}
           </span>
         )}
@@ -65,13 +65,13 @@ export function TextInputField({
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-50 hover:text-slate-600 active:scale-90 focus-visible:outline-none transition-all duration-150 cursor-pointer"
+            className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 dark:text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-600 dark:hover:text-slate-200 active:scale-90 focus-visible:outline-none transition-all duration-150 cursor-pointer"
           >
             {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
         )}
       </div>
-      {helpText && <p className="text-[10px] font-medium leading-snug text-slate-500">{helpText}</p>}
+      {helpText && <p className="text-[10px] font-medium leading-snug text-slate-500 dark:text-slate-400">{helpText}</p>}
     </div>
   );
 }
@@ -158,8 +158,8 @@ export function ChoiceGrid<T extends string>({
             className={cn(
               "min-h-9 cursor-pointer rounded-xl border px-3 py-1.5 text-center text-xs font-semibold transition-all duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30",
               selected === key
-                ? "border-slate-900 bg-slate-900 text-white shadow-sm shadow-slate-200"
-                : "border-slate-200 bg-white text-slate-600 shadow-sm shadow-slate-100/70 hover:border-blue-200 hover:bg-blue-50/50 hover:text-blue-700",
+                ? "border-slate-900 bg-slate-900 text-white shadow-sm shadow-slate-200 dark:border-blue-500 dark:bg-blue-600 dark:shadow-none"
+                : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 shadow-sm shadow-slate-100/70 dark:shadow-none hover:border-blue-200 dark:hover:border-blue-500/40 hover:bg-blue-50/50 dark:hover:bg-blue-500/15 hover:text-blue-700 dark:hover:text-blue-300",
               itemClassName
             )}
           >
@@ -212,8 +212,8 @@ export function MultiChoiceGrid<T extends string>({
               className={cn(
                 "min-h-9 cursor-pointer rounded-xl border px-3 py-1.5 text-center text-xs font-semibold transition-all duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30",
                 isSelected
-                  ? "border-slate-900 bg-slate-900 text-white shadow-sm shadow-slate-200"
-                  : "border-slate-200 bg-white text-slate-600 shadow-sm shadow-slate-100/70 hover:border-blue-200 hover:bg-blue-50/50 hover:text-blue-700",
+                  ? "border-slate-900 bg-slate-900 text-white shadow-sm shadow-slate-200 dark:border-blue-500 dark:bg-blue-600 dark:shadow-none"
+                  : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 shadow-sm shadow-slate-100/70 dark:shadow-none hover:border-blue-200 dark:hover:border-blue-500/40 hover:bg-blue-50/50 dark:hover:bg-blue-500/15 hover:text-blue-700 dark:hover:text-blue-300",
                 itemClassName
               )}
             >
@@ -242,7 +242,7 @@ export function SubmitButton({
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="flex h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-blue-600 py-2.5 text-sm font-bold text-white shadow-sm shadow-blue-100 hover:bg-blue-700"
+        className="flex h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-blue-600 py-2.5 text-sm font-bold text-white shadow-sm shadow-blue-100 dark:shadow-none hover:bg-blue-700"
       >
         {isSubmitting ? (
           <>

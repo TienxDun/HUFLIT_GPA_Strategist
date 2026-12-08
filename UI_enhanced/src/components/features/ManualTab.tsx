@@ -14,7 +14,7 @@ import GraduationGoalCard from "./manual/GraduationGoalCard";
 import dynamic from "next/dynamic";
 const ManualChart = dynamic(() => import("./manual/ManualChart"), {
   ssr: false,
-  loading: () => <div className="h-[145px] w-full animate-pulse bg-slate-50 rounded-2xl border border-slate-200" />
+  loading: () => <div className="h-[145px] w-full animate-pulse bg-slate-50 dark:bg-card rounded-2xl border border-slate-200 dark:border-slate-800" />
 });
 
 import SemesterCard from "./manual/SemesterCard";
@@ -115,15 +115,15 @@ const ManualTab = memo(({ onSwitchToRoadmap }: ManualTabProps) => {
         ) : (
           <>
             <div className="flex items-center justify-between px-2 mb-2 gap-2">
-              <h2 className="text-[12px] font-black text-slate-800 uppercase tracking-wider flex items-center gap-2 whitespace-nowrap">
-                <span className="h-2 w-2 rounded-full bg-blue-600 shrink-0"></span>
+              <h2 className="text-[12px] font-black text-slate-800 dark:text-slate-200 uppercase tracking-wider flex items-center gap-2 whitespace-nowrap">
+                <span className="h-2 w-2 rounded-full bg-blue-600 dark:bg-blue-400 shrink-0"></span>
                 Chi tiết các học kỳ
               </h2>
               <Button
                 onClick={addSemester}
                 variant="ghost"
                 size="sm"
-                className="text-blue-600 hover:text-blue-700 hover:bg-blue-50 font-bold text-xs gap-1.5 h-8 px-3 rounded-lg shrink-0"
+                className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-500/15 font-bold text-xs gap-1.5 h-8 px-3 rounded-lg shrink-0"
               >
                 <Plus className="h-3.5 w-3.5" /> 
                 <span className="hidden sm:inline">Thêm học kỳ mới</span>
@@ -167,9 +167,9 @@ const ManualTab = memo(({ onSwitchToRoadmap }: ManualTabProps) => {
               <Button
                 variant="outline"
                 onClick={addSemester}
-                className="group border-dashed border-2 border-slate-300 hover:border-blue-400 hover:bg-blue-50 text-slate-500 hover:text-blue-600 font-bold py-8 px-12 rounded-3xl transition-all w-full flex flex-col gap-2 cursor-pointer"
+                className="group border-dashed border-2 border-slate-300 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500/60 hover:bg-blue-50 dark:hover:bg-blue-500/10 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 font-bold py-8 px-12 rounded-3xl transition-all w-full flex flex-col gap-2 cursor-pointer"
               >
-                <div className="h-10 w-10 rounded-full bg-slate-100 group-hover:bg-blue-100 flex items-center justify-center transition-colors">
+                <div className="h-10 w-10 rounded-full bg-slate-100 dark:bg-slate-800 group-hover:bg-blue-100 dark:group-hover:bg-blue-500/20 flex items-center justify-center transition-colors">
                   <Plus className="h-6 w-6 group-hover:rotate-90 transition-transform duration-500" />
                 </div>
                 <span>Thêm học kỳ mới</span>

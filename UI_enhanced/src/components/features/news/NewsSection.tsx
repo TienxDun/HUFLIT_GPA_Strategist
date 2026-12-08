@@ -166,5 +166,5 @@ export function NewsSection({
 }
 
 function NewsEmptyIcon() {
-  return <Newspaper className="mb-3 h-10 w-10 text-slate-300 opacity-60" />;
+  return <Newspaper className="mb-3 h-10 w-10 text-slate-300 dark:text-slate-600 opacity-60" />;
 }

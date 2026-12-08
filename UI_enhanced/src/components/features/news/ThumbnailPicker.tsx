@@ -18,7 +18,7 @@ export function ThumbnailPicker({
 }) {
   return (
     <div className={cn("space-y-1.5", className)}>
-      <Label className="text-xs font-bold text-slate-700">Hình ảnh đại diện</Label>
+      <Label className="text-xs font-bold text-slate-700 dark:text-slate-300">Hình ảnh đại diện</Label>
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
         {PRESET_THUMBNAILS.map((thumbnail) => (
           <button
@@ -26,10 +26,10 @@ export function ThumbnailPicker({
             type="button"
             onClick={() => onSelect(thumbnail.id)}
             className={cn(
-              "relative h-14 cursor-pointer overflow-hidden rounded-xl border text-left shadow-sm transition-all duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30 sm:h-16",
+              "relative h-14 cursor-pointer overflow-hidden rounded-xl border text-left shadow-sm dark:shadow-none transition-all duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30 sm:h-16",
               selected === thumbnail.id
                 ? "border-blue-600 ring-2 ring-blue-600/80"
-                : "border-slate-200 opacity-75 hover:border-blue-200 hover:opacity-100"
+                : "border-slate-200 dark:border-slate-700 opacity-75 hover:border-blue-200 dark:hover:border-blue-500/50 hover:opacity-100"
             )}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -43,10 +43,10 @@ export function ThumbnailPicker({
           type="button"
           onClick={() => onSelect("custom")}
           className={cn(
-            "flex h-14 cursor-pointer flex-col items-center justify-center rounded-xl border text-[10px] font-bold shadow-sm transition-all duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30 sm:h-16",
+            "flex h-14 cursor-pointer flex-col items-center justify-center rounded-xl border text-[10px] font-bold shadow-sm dark:shadow-none transition-all duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30 sm:h-16",
             selected === "custom"
-              ? "border-blue-600 bg-blue-50 text-blue-600 ring-2 ring-blue-600"
-              : "border-slate-200 bg-white text-slate-500 hover:border-blue-200 hover:bg-blue-50/50 hover:text-blue-700"
+              ? "border-blue-600 bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-300 ring-2 ring-blue-600"
+              : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 text-slate-500 dark:text-slate-300 hover:border-blue-200 dark:hover:border-blue-500/40 hover:bg-blue-50/50 dark:hover:bg-blue-500/15 hover:text-blue-700 dark:hover:text-blue-300"
           )}
         >
           <Tag className="mb-1 h-4 w-4" />

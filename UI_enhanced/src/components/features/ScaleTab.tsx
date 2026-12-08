@@ -22,12 +22,12 @@ export const ScaleTab = memo(() => {
         <RankTable
           title="Xếp loại Học lực"
           data={[
-            { rank: "Xuất sắc", range: "3.6 - 4.0", color: "bg-emerald-100 text-emerald-700" },
-            { rank: "Giỏi", range: "3.2 - 3.59", color: "bg-blue-100 text-blue-700" },
-            { rank: "Khá", range: "2.5 - 3.19", color: "bg-cyan-100 text-cyan-700" },
-            { rank: "Trung bình", range: "2.0 - 2.49", color: "bg-amber-100 text-amber-700" },
-            { rank: "Yếu", range: "1.0 - 1.99", color: "bg-orange-100 text-orange-700" },
-            { rank: "Kém", range: "0.0 - 0.99", color: "bg-red-100 text-red-700" },
+            { rank: "Xuất sắc", range: "3.6 - 4.0", color: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300" },
+            { rank: "Giỏi", range: "3.2 - 3.59", color: "bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300" },
+            { rank: "Khá", range: "2.5 - 3.19", color: "bg-cyan-100 text-cyan-700 dark:bg-cyan-500/15 dark:text-cyan-300" },
+            { rank: "Trung bình", range: "2.0 - 2.49", color: "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300" },
+            { rank: "Yếu", range: "1.0 - 1.99", color: "bg-orange-100 text-orange-700 dark:bg-orange-500/15 dark:text-orange-300" },
+            { rank: "Kém", range: "0.0 - 0.99", color: "bg-red-100 text-red-700 dark:bg-rose-500/15 dark:text-rose-300" },
           ]}
         />
 
@@ -37,12 +37,12 @@ export const ScaleTab = memo(() => {
           labelColumnName="Xếp loại"
           valueColumnName="Khoảng điểm"
           data={[
-            { rank: "Xuất sắc", range: "90 - 100", color: "bg-emerald-100 text-emerald-700" },
-            { rank: "Tốt", range: "80 - 89", color: "bg-blue-100 text-blue-700" },
-            { rank: "Khá", range: "65 - 79", color: "bg-cyan-100 text-cyan-700" },
-            { rank: "Trung bình", range: "50 - 64", color: "bg-amber-100 text-amber-700" },
-            { rank: "Yếu", range: "35 - 49", color: "bg-orange-100 text-orange-700" },
-            { rank: "Kém", range: "0 - 34", color: "bg-red-100 text-red-700" },
+            { rank: "Xuất sắc", range: "90 - 100", color: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300" },
+            { rank: "Tốt", range: "80 - 89", color: "bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300" },
+            { rank: "Khá", range: "65 - 79", color: "bg-cyan-100 text-cyan-700 dark:bg-cyan-500/15 dark:text-cyan-300" },
+            { rank: "Trung bình", range: "50 - 64", color: "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300" },
+            { rank: "Yếu", range: "35 - 49", color: "bg-orange-100 text-orange-700 dark:bg-orange-500/15 dark:text-orange-300" },
+            { rank: "Kém", range: "0 - 34", color: "bg-red-100 text-red-700 dark:bg-rose-500/15 dark:text-rose-300" },
           ]}
         />
       </motion.div>

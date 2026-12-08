@@ -32,24 +32,24 @@ export function getResultStatus(
 
 export function getStatusTextColor(status: ResultStatus): string {
   const map: Record<ResultStatus, string> = {
-    "no-credits": "text-rose-500",
-    "impossible": "text-orange-600",
-    "very-hard": "text-amber-500",
-    "hard": "text-blue-500",
-    "achievable": "text-emerald-500",
-    "achieved": "text-emerald-500",
+    "no-credits": "text-rose-500 dark:text-rose-400",
+    "impossible": "text-orange-600 dark:text-orange-400",
+    "very-hard": "text-amber-500 dark:text-amber-400",
+    "hard": "text-blue-500 dark:text-blue-400",
+    "achievable": "text-emerald-500 dark:text-emerald-400",
+    "achieved": "text-emerald-500 dark:text-emerald-400",
   };
   return map[status];
 }
 
 export function getStatusBorderColor(status: ResultStatus): string {
   const map: Record<ResultStatus, string> = {
-    "no-credits": "border-rose-100",
-    "impossible": "border-orange-100",
-    "very-hard": "border-amber-100",
-    "hard": "border-blue-100",
-    "achievable": "border-emerald-100",
-    "achieved": "border-emerald-100",
+    "no-credits": "border-rose-100 dark:border-rose-500/25",
+    "impossible": "border-orange-100 dark:border-orange-500/25",
+    "very-hard": "border-amber-100 dark:border-amber-500/25",
+    "hard": "border-blue-100 dark:border-blue-500/25",
+    "achievable": "border-emerald-100 dark:border-emerald-500/25",
+    "achieved": "border-emerald-100 dark:border-emerald-500/25",
   };
   return map[status];
 }

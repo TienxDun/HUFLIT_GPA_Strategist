@@ -34,12 +34,12 @@ export function RetakeList({
   onToggleFromManual,
 }: RetakeListProps) {
   return (
-    <div className="pt-1 border-t border-slate-100 space-y-2">
+    <div className="pt-1 border-t border-slate-100 dark:border-slate-800 space-y-2">
       {/* Suggestions Section */}
       {manualImprovableCourses.length > 0 && (
-        <div className="bg-blue-50/30 p-2.5 rounded-2xl border border-blue-100/50 space-y-2">
+        <div className="bg-blue-50/30 dark:bg-blue-500/10 p-2.5 rounded-2xl border border-blue-100/50 dark:border-blue-500/20 space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <Label className="text-[9px] font-bold text-blue-600 uppercase tracking-tight">
+            <Label className="text-[9px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-tight">
               Gợi ý từ bảng điểm ({manualImprovableCourses.length})
             </Label>
             <GradeSuggestionDialog 
@@ -57,8 +57,8 @@ export function RetakeList({
                   onClick={() => onToggleFromManual(c)}
                   className={`flex items-center justify-between px-3 py-2 rounded-xl border text-[10px] font-bold transition-all w-full group/btn cursor-pointer ${
                     isAdded
-                      ? "bg-blue-600 border-blue-600 text-white shadow-md shadow-blue-200 -translate-y-0.5"
-                      : "bg-white border-slate-100 text-slate-600 hover:border-blue-200 hover:bg-blue-50/50 hover:shadow-sm"
+                      ? "bg-blue-600 border-blue-600 text-white shadow-md shadow-blue-200 dark:shadow-none -translate-y-0.5"
+                      : "bg-white dark:bg-slate-900/70 border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-blue-200 dark:hover:border-blue-500/40 hover:bg-blue-50/50 dark:hover:bg-blue-500/15 hover:shadow-sm"
                   }`}
                 >
                   <div className="flex items-center gap-2 truncate">
@@ -68,11 +68,11 @@ export function RetakeList({
                     <span className="truncate pr-2">{c.name}</span>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="text-[10px] text-slate-400 font-medium">{c.credits}TC</span>
+                    <span className={`text-[10px] font-medium ${isAdded ? "text-blue-100" : "text-slate-400 dark:text-slate-500"}`}>{c.credits}TC</span>
                     <span className={`px-1.5 py-0.5 rounded-lg text-[10px] font-bold shrink-0 ${
                       isAdded 
                         ? "bg-white/20 text-white" 
-                        : (c.grade === "F" ? "bg-rose-50 text-rose-500" : "bg-amber-50 text-amber-500")
+                        : (c.grade === "F" ? "bg-rose-50 text-rose-500 dark:bg-rose-500/15 dark:text-rose-300" : "bg-amber-50 text-amber-500 dark:bg-amber-500/15 dark:text-amber-300")
                     }`}>
                       {c.grade}
                     </span>
@@ -87,14 +87,14 @@ export function RetakeList({
       {/* Manual Retake List */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <Label className="text-[9px] font-bold text-slate-500 uppercase tracking-tight">
+          <Label className="text-[9px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-tight">
             Môn đã chọn ({retakes.length})
           </Label>
           <Button
             variant="outline"
             size="sm"
             onClick={onAdd}
-            className="h-7 text-[9px] font-black text-blue-600 uppercase tracking-tight bg-white border-blue-200 hover:bg-blue-50 hover:border-blue-300 rounded-xl px-2 gap-1 shadow-sm transition-all active:scale-95"
+            className="h-7 text-[9px] font-black text-blue-600 dark:text-blue-400 uppercase tracking-tight bg-white dark:bg-slate-800/80 border-blue-200 dark:border-blue-500/30 hover:bg-blue-50 dark:hover:bg-blue-500/15 hover:border-blue-300 dark:hover:border-blue-500/50 rounded-xl px-2 gap-1 shadow-sm dark:shadow-none transition-all active:scale-95"
           >
             <PlusCircle className="h-3 w-3" strokeWidth={3} /> Thêm môn
           </Button>
@@ -112,8 +112,8 @@ export function RetakeList({
               <RetakeTotalRow retakes={retakes} />
             </>
           ) : (
-            <div className="p-2 text-center border border-dashed border-slate-100 rounded-xl bg-slate-50/30">
-              <p className="text-[11px] text-slate-500 font-bold uppercase tracking-tighter italic opacity-70">
+            <div className="p-2 text-center border border-dashed border-slate-100 dark:border-slate-800 rounded-xl bg-slate-50/30 dark:bg-slate-900/40">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-tighter italic opacity-70">
                 Chưa có môn cải thiện
               </p>
             </div>
@@ -127,9 +127,9 @@ export function RetakeList({
 function RetakeTableHeader() {
   return (
     <div className="grid grid-cols-12 gap-1 px-1 mb-1">
-      <div className="col-span-3 text-[9px] font-black text-slate-400 uppercase tracking-widest text-center">Điểm cũ</div>
-      <div className="col-span-3 text-[9px] font-black text-slate-400 uppercase tracking-widest text-center">Tín chỉ</div>
-      <div className="col-span-5 text-[9px] font-black text-slate-400 uppercase tracking-widest text-center">Dự kiến</div>
+      <div className="col-span-3 text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest text-center">Điểm cũ</div>
+      <div className="col-span-3 text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest text-center">Tín chỉ</div>
+      <div className="col-span-5 text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest text-center">Dự kiến</div>
       <div className="col-span-1" />
     </div>
   );
@@ -145,7 +145,7 @@ function RetakeRow({ retake: r, onRemove, onUpdate }: RetakeRowProps) {
   const oldGradeLabel = GRADE_SCALE.find(g => g.gpa === r.oldGrade)?.grade ?? "D";
 
   return (
-    <div className="grid grid-cols-12 gap-1 items-center bg-white p-1 rounded-2xl border border-slate-100/70 group transition-all hover:border-blue-200 hover:shadow-sm relative overflow-hidden">
+    <div className="grid grid-cols-12 gap-1 items-center bg-white dark:bg-slate-900/70 p-1 rounded-2xl border border-slate-100/70 dark:border-slate-800 group transition-all hover:border-blue-200 dark:hover:border-blue-500/40 hover:shadow-sm relative overflow-hidden">
       <div className="col-span-3">
         <Select
           value={oldGradeLabel}
@@ -154,7 +154,7 @@ function RetakeRow({ retake: r, onRemove, onUpdate }: RetakeRowProps) {
             if (gInfo) onUpdate(r.id, "oldGrade", gInfo.gpa);
           }}
         >
-          <SelectTrigger className="h-7 w-full text-[10px] font-bold bg-white border-slate-100 text-rose-500 rounded-lg focus:ring-0 cursor-pointer">
+          <SelectTrigger className="h-7 w-full text-[10px] font-bold bg-white dark:bg-slate-800/80 border-slate-100 dark:border-slate-700 text-rose-500 dark:text-rose-400 rounded-lg focus:ring-0 cursor-pointer">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -170,7 +170,7 @@ function RetakeRow({ retake: r, onRemove, onUpdate }: RetakeRowProps) {
           type="number"
           value={r.credits}
           onChange={e => onUpdate(r.id, "credits", parseInt(e.target.value) || 0)}
-          className="h-7 w-full text-center text-[10px] font-bold bg-white border-slate-100 rounded-lg px-1 focus:ring-0"
+          className="h-7 w-full text-center text-[10px] font-bold bg-white dark:bg-slate-800/80 border-slate-100 dark:border-slate-700 dark:text-slate-100 rounded-lg px-1 focus:ring-0"
         />
       </div>
 
@@ -183,7 +183,7 @@ function RetakeRow({ retake: r, onRemove, onUpdate }: RetakeRowProps) {
             onUpdate(r.id, "targetGrade", targetGrade);
           }}
         >
-          <SelectTrigger className={`h-7 w-full text-[10px] font-bold border rounded-lg focus:ring-0 justify-center cursor-pointer ${r.targetGrade !== undefined ? "bg-blue-600 border-blue-600 text-white" : "bg-white border-slate-100 text-slate-500"}`}>
+          <SelectTrigger className={`h-7 w-full text-[10px] font-bold border rounded-lg focus:ring-0 justify-center cursor-pointer ${r.targetGrade !== undefined ? "bg-blue-600 border-blue-600 text-white" : "bg-white dark:bg-slate-800/80 border-slate-100 dark:border-slate-700 text-slate-500 dark:text-slate-300"}`}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -200,7 +200,7 @@ function RetakeRow({ retake: r, onRemove, onUpdate }: RetakeRowProps) {
           variant="ghost"
           size="icon"
           onClick={() => onRemove(r.id)}
-          className="h-6 w-6 text-slate-400 hover:text-rose-500 rounded-md transition-all active:scale-95"
+          className="h-6 w-6 text-slate-400 hover:text-rose-500 dark:hover:text-rose-400 rounded-md transition-all active:scale-95"
         >
           <X className="h-3 w-3" strokeWidth={2.5} />
         </Button>
@@ -212,9 +212,9 @@ function RetakeRow({ retake: r, onRemove, onUpdate }: RetakeRowProps) {
 function RetakeTotalRow({ retakes }: { retakes: RetakeItem[] }) {
   const total = retakes.reduce((acc, r) => acc + (r.credits || 0), 0);
   return (
-    <div className="flex justify-between items-center px-4 py-2 bg-blue-50/50 rounded-2xl border border-dashed border-blue-200 mt-2">
-      <span className="text-[10px] font-black text-blue-600/70 uppercase tracking-widest">Tổng tín chỉ cải thiện</span>
-      <span className="text-[11px] font-black text-blue-600 tabular-nums">{total} TC</span>
+    <div className="flex justify-between items-center px-4 py-2 bg-blue-50/50 dark:bg-blue-500/10 rounded-2xl border border-dashed border-blue-200 dark:border-blue-500/30 mt-2">
+      <span className="text-[10px] font-black text-blue-600/70 dark:text-blue-400/90 uppercase tracking-widest">Tổng tín chỉ cải thiện</span>
+      <span className="text-[11px] font-black text-blue-600 dark:text-blue-300 tabular-nums">{total} TC</span>
     </div>
   );
 }

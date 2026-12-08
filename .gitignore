@@ -76,3 +76,7 @@ UI_enhanced/android/app/build/
 docs/play-store/screenshot-studio/
 dev-server.log
 dev-server.err.log
+
+# Video demo (Remotion)
+video-demo/node_modules/
+video-demo/out/

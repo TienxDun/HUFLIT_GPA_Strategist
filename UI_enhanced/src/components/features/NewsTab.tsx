@@ -101,7 +101,7 @@ export const NewsTab = memo(() => {
         transition={{ duration: 0.35, ease: "easeOut" }}
         role="tablist"
         aria-label="Chuyển đổi giữa Sổ tay Sinh viên và Kênh thông tin HUFLIT"
-        className="grid w-full grid-cols-2 rounded-2xl border border-slate-200/80 bg-white/85 p-1 shadow-sm backdrop-blur-sm"
+        className="grid w-full grid-cols-2 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/85 dark:bg-card/90 p-1 shadow-sm dark:shadow-none backdrop-blur-sm"
       >
         {switcherItems.map((item) => {
           const isActive = activeSection === item.id;
@@ -115,24 +115,24 @@ export const NewsTab = memo(() => {
               onClick={() => setActiveSection(item.id)}
               className={cn(
                 "relative z-10 flex w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 cursor-pointer sm:px-4",
-                isActive ? "text-blue-700" : "text-slate-500 hover:text-slate-800"
+                isActive ? "text-blue-700 dark:text-blue-300" : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
               )}
             >
               {isActive && (
                 <motion.div
                   layoutId="news-subtab-active"
-                  className="absolute inset-0 rounded-xl bg-blue-50 shadow-sm ring-1 ring-blue-100 -z-10"
+                  className="absolute inset-0 rounded-xl bg-blue-50 dark:bg-blue-500/15 shadow-sm dark:shadow-none ring-1 ring-blue-100 dark:ring-blue-500/30 -z-10"
                   transition={{ type: "spring", bounce: 0.2, duration: 0.45 }}
                 />
               )}
-              <Icon className={cn("h-3.5 w-3.5 shrink-0", isActive ? "text-blue-600" : "text-slate-400")} />
+              <Icon className={cn("h-3.5 w-3.5 shrink-0", isActive ? "text-blue-600 dark:text-blue-400" : "text-slate-400 dark:text-slate-500")} />
               <span className="truncate sm:hidden">{item.mobileLabel}</span>
               <span className="hidden truncate sm:inline">{item.label}</span>
               {item.count !== null && (
                 <span
                   className={cn(
                     "shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none",
-                    isActive ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-500"
+                    isActive ? "bg-blue-600 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"
                   )}
                 >
                   {item.count}

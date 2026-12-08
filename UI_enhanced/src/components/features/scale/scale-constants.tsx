@@ -3,25 +3,25 @@ import { Sun, Sunset, Moon } from "lucide-react";
 
 export const SESSION_CONFIG: Record<string, { bg: string; text: string; border: string; iconBg: string; iconColor: string }> = {
   "Sáng": { 
-    bg: "bg-amber-50/30", 
-    text: "text-amber-700", 
-    border: "border-amber-100/50", 
-    iconBg: "bg-amber-100",
-    iconColor: "text-amber-600"
+    bg: "bg-amber-50/30 dark:bg-transparent", 
+    text: "text-amber-700 dark:text-amber-300", 
+    border: "border-amber-100/50 dark:border-amber-400/20", 
+    iconBg: "bg-amber-100 dark:bg-amber-400/12",
+    iconColor: "text-amber-600 dark:text-amber-300"
   },
   "Chiều": { 
-    bg: "bg-sky-50/30", 
-    text: "text-sky-700", 
-    border: "border-sky-100/50", 
-    iconBg: "bg-sky-100",
-    iconColor: "text-sky-600"
+    bg: "bg-sky-50/30 dark:bg-transparent", 
+    text: "text-sky-700 dark:text-sky-300", 
+    border: "border-sky-100/50 dark:border-sky-400/20", 
+    iconBg: "bg-sky-100 dark:bg-sky-400/12",
+    iconColor: "text-sky-600 dark:text-sky-300"
   },
   "Tối": { 
-    bg: "bg-indigo-50/30", 
-    text: "text-indigo-700", 
-    border: "border-indigo-100/50", 
-    iconBg: "bg-indigo-100",
-    iconColor: "text-indigo-600"
+    bg: "bg-indigo-50/30 dark:bg-transparent", 
+    text: "text-indigo-700 dark:text-indigo-300", 
+    border: "border-indigo-100/50 dark:border-indigo-400/20", 
+    iconBg: "bg-indigo-100 dark:bg-indigo-400/12",
+    iconColor: "text-indigo-600 dark:text-indigo-300"
   }
 };
 
@@ -88,13 +88,13 @@ export const ROOM_CODES: RoomCodeItem[] = [
     note: "Khu A, B & Phòng máy · HT6, LAB, PM",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=HUFLIT+828+S%C6%B0+V%E1%BA%A1n+H%E1%BA%A1nh+H%C3%B2a+H%C6%B0ng",
     colorScheme: {
-      bg: "bg-blue-50/30 hover:bg-blue-50/60",
-      text: "text-blue-900",
-      border: "border-blue-100",
-      badgeBg: "bg-blue-100/90",
-      badgeText: "text-blue-800",
-      badgeBorder: "border-blue-200/80",
-      indicator: "bg-blue-500"
+      bg: "bg-blue-50/30 hover:bg-blue-50/60 dark:bg-blue-500/10 dark:hover:bg-blue-500/15",
+      text: "text-blue-900 dark:text-blue-200",
+      border: "border-blue-100 dark:border-blue-500/20",
+      badgeBg: "bg-blue-100/90 dark:bg-blue-500/20",
+      badgeText: "text-blue-800 dark:text-blue-300",
+      badgeBorder: "border-blue-200/80 dark:border-blue-500/30",
+      indicator: "bg-blue-500 dark:bg-blue-400"
     }
   },
   {
@@ -104,13 +104,13 @@ export const ROOM_CODES: RoomCodeItem[] = [
     note: "Khu Hóc Môn A & B · GDTC HB06xx, HB07xx",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=HUFLIT+806+L%C3%AA+Quang+%C4%90%E1%BA%A1o+H%C3%B3c+M%C3%B4n",
     colorScheme: {
-      bg: "bg-emerald-50/30 hover:bg-emerald-50/60",
-      text: "text-emerald-900",
-      border: "border-emerald-100",
-      badgeBg: "bg-emerald-100/90",
-      badgeText: "text-emerald-800",
-      badgeBorder: "border-emerald-200/80",
-      indicator: "bg-emerald-500"
+      bg: "bg-emerald-50/30 hover:bg-emerald-50/60 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/15",
+      text: "text-emerald-900 dark:text-emerald-200",
+      border: "border-emerald-100 dark:border-emerald-500/20",
+      badgeBg: "bg-emerald-100/90 dark:bg-emerald-500/20",
+      badgeText: "text-emerald-800 dark:text-emerald-300",
+      badgeBorder: "border-emerald-200/80 dark:border-emerald-500/30",
+      indicator: "bg-emerald-500 dark:bg-emerald-400"
     }
   },
   {
@@ -120,13 +120,13 @@ export const ROOM_CODES: RoomCodeItem[] = [
     note: "Khu giảng đường K",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=HUFLIT+32+Tr%C6%B0%E1%BB%9Dng+S%C6%A1n+T%C3%A2n+S%C6%A1n+H%C3%B2a",
     colorScheme: {
-      bg: "bg-amber-50/30 hover:bg-amber-50/60",
-      text: "text-amber-900",
-      border: "border-amber-100",
-      badgeBg: "bg-amber-100/90",
-      badgeText: "text-amber-800",
-      badgeBorder: "border-amber-200/80",
-      indicator: "bg-amber-500"
+      bg: "bg-amber-50/30 hover:bg-amber-50/60 dark:bg-amber-500/10 dark:hover:bg-amber-500/15",
+      text: "text-amber-900 dark:text-amber-200",
+      border: "border-amber-100 dark:border-amber-500/20",
+      badgeBg: "bg-amber-100/90 dark:bg-amber-500/20",
+      badgeText: "text-amber-800 dark:text-amber-300",
+      badgeBorder: "border-amber-200/80 dark:border-amber-500/30",
+      indicator: "bg-amber-500 dark:bg-amber-400"
     }
   },
   {
@@ -136,13 +136,13 @@ export const ROOM_CODES: RoomCodeItem[] = [
     note: "Khu giảng đường G",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=HUFLIT+52-70+Ba+Gia+T%C3%A2n+S%C6%A1n+Nh%E1%BA%A5t",
     colorScheme: {
-      bg: "bg-purple-50/30 hover:bg-purple-50/60",
-      text: "text-purple-900",
-      border: "border-purple-100",
-      badgeBg: "bg-purple-100/90",
-      badgeText: "text-purple-800",
-      badgeBorder: "border-purple-200/80",
-      indicator: "bg-purple-500"
+      bg: "bg-purple-50/30 hover:bg-purple-50/60 dark:bg-purple-500/10 dark:hover:bg-purple-500/15",
+      text: "text-purple-900 dark:text-purple-200",
+      border: "border-purple-100 dark:border-purple-500/20",
+      badgeBg: "bg-purple-100/90 dark:bg-purple-500/20",
+      badgeText: "text-purple-800 dark:text-purple-300",
+      badgeBorder: "border-purple-200/80 dark:border-purple-500/30",
+      indicator: "bg-purple-500 dark:bg-purple-400"
     }
   }
 ];

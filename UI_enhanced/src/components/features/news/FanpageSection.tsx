@@ -136,7 +136,7 @@ export function FanpageSection({
     <section
       className={cn(
         "space-y-3",
-        !isGridLayout && "lg:sticky lg:top-24 lg:border-l lg:border-slate-200/80 lg:pl-5"
+        !isGridLayout && "lg:sticky lg:top-24 lg:border-l lg:border-slate-200/80 dark:lg:border-slate-800 lg:pl-5"
       )}
       aria-labelledby="fanpage-section-title"
     >
@@ -164,20 +164,20 @@ export function FanpageSection({
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-slate-50/95 via-slate-50/70 to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-slate-50/95 via-slate-50/70 dark:from-background dark:via-background/70 to-transparent"
         />
       </div>
 
       {isGridLayout && trimmedSearch && (
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/70 bg-white/80 px-3 py-1.5 text-[11px] text-slate-600">
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/70 dark:border-slate-800 bg-white/80 dark:bg-card/80 px-3 py-1.5 text-[11px] text-slate-600 dark:text-slate-300">
           <span>
-            Tìm thấy <strong className="text-slate-900">{filteredFanpages.length}</strong> kênh cho{" "}
-            <strong className="text-blue-700">&ldquo;{trimmedSearch}&rdquo;</strong>
+            Tìm thấy <strong className="text-slate-900 dark:text-slate-100">{filteredFanpages.length}</strong> kênh cho{" "}
+            <strong className="text-blue-700 dark:text-blue-400">&ldquo;{trimmedSearch}&rdquo;</strong>
           </span>
           <button
             type="button"
             onClick={() => onSearchChange("")}
-            className="inline-flex shrink-0 items-center gap-1 font-semibold text-slate-500 hover:text-blue-600 cursor-pointer"
+            className="inline-flex shrink-0 items-center gap-1 font-semibold text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer"
           >
             <X className="h-3 w-3" />
             Xóa tìm
@@ -210,9 +210,9 @@ export function FanpageSection({
               return (
                 <div
                   key={group.key}
-                  className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm"
+                  className="overflow-hidden rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card shadow-sm dark:shadow-none"
                 >
-                  <div className="flex items-center gap-2.5 border-b border-slate-100 bg-slate-50/75 px-3.5 py-2.5 sm:px-4">
+                  <div className="flex items-center gap-2.5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/75 dark:bg-slate-800/40 px-3.5 py-2.5 sm:px-4">
                     <div
                       className={cn(
                         "flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ring-1",
@@ -223,20 +223,20 @@ export function FanpageSection({
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
-                        <h4 className="truncate text-xs font-extrabold tracking-tight text-slate-800 sm:text-[13px]">
+                        <h4 className="truncate text-xs font-extrabold tracking-tight text-slate-800 dark:text-slate-100 sm:text-[13px]">
                           {ui.groupLabel}
                         </h4>
-                        <span className="rounded-full bg-white px-1.5 py-0.5 text-[10px] font-bold text-slate-500 ring-1 ring-slate-200/70">
+                        <span className="rounded-full bg-white dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-bold text-slate-500 dark:text-slate-400 ring-1 ring-slate-200/70 dark:ring-slate-700">
                           {group.pages.length}
                         </span>
                       </div>
-                      <p className="truncate text-[10px] font-medium text-slate-400">
+                      <p className="truncate text-[10px] font-medium text-slate-400 dark:text-slate-500">
                         {ui.subtitle}
                       </p>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 divide-y divide-slate-100 md:-mb-px md:grid-cols-2 md:divide-y-0 md:[&>*]:border-b md:[&>*]:border-slate-100 md:[&>*:nth-child(odd)]:border-r">
+                  <div className="grid grid-cols-1 divide-y divide-slate-100 dark:divide-slate-800 md:-mb-px md:grid-cols-2 md:divide-y-0 md:[&>*]:border-b md:[&>*]:border-slate-100 dark:md:[&>*]:border-slate-800 md:[&>*:nth-child(odd)]:border-r">
                     {group.pages.map((page) => (
                       <FanpageCard
                         key={page.id}
@@ -281,7 +281,7 @@ export function FanpageSection({
                 }, 50);
               }}
               onClickCapture={handleCaptureClick}
-              className="max-h-[560px] space-y-3 overflow-y-auto pr-1 scrollbar-thin scrollbar-thumb-slate-200 scrollbar-track-transparent cursor-grab active:cursor-grabbing touch-pan-y"
+              className="max-h-[560px] space-y-3 overflow-y-auto pr-1 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-slate-700 scrollbar-track-transparent cursor-grab active:cursor-grabbing touch-pan-y"
             >
               {filteredFanpages.map((page) => (
                 <FanpageCard key={page.id} page={page} variant="standalone" />

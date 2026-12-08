@@ -89,7 +89,8 @@ export const viewport: Viewport = {
   themeColor: "#2563eb",
 };
 
-import { Toaster } from "sonner";
+import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { getThemeInitScript } from "@/lib/theme";
 
 // JSON-LD Structured Data - Moved outside for performance
 const jsonLd = {
@@ -130,20 +131,19 @@ export default function RootLayout({
     >
       <head>
         <script
+          dangerouslySetInnerHTML={{ __html: getThemeInitScript() }}
+        />
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body className="min-h-full flex flex-col font-sans overflow-x-hidden">
-        <ServiceWorkerRegister basePath={basePath} />
-        <AndroidBackHandler />
-        {children}
-        <Toaster
-          theme="dark"
-          position="top-right"
-          duration={3000}
-          offset={24}
-        />
+        <ThemeProvider>
+          <ServiceWorkerRegister basePath={basePath} />
+          <AndroidBackHandler />
+          {children}
+        </ThemeProvider>
         {process.env.NODE_ENV === "production" && (
           <>
             <Script

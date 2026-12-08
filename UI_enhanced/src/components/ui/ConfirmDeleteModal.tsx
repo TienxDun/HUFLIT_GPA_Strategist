@@ -60,7 +60,7 @@ export const ConfirmDeleteModal = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 4 }}
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-[340px] rounded-2xl bg-[#12141a]/96 backdrop-blur-md border border-white/10 p-5 shadow-[0_20px_50px_rgba(0,0,0,0.8)] text-white select-none pointer-events-auto transform-gpu will-change-transform space-y-4"
+            className="relative z-10 w-full max-w-[340px] rounded-2xl bg-[#12141a]/96 dark:bg-[#172236]/96 backdrop-blur-md border border-white/10 dark:border-slate-700/60 p-5 shadow-[0_20px_50px_rgba(0,0,0,0.8)] text-white select-none pointer-events-auto transform-gpu will-change-transform space-y-4"
           >
             {/* Content */}
             <div className="space-y-1.5">

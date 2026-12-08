@@ -26,7 +26,7 @@ function HighlightedText({ text, query }: { text: string; query?: string }) {
         segment.match ? (
           <mark
             key={index}
-            className="rounded bg-amber-100/90 px-0.5 font-semibold text-amber-950"
+            className="rounded bg-amber-100/90 dark:bg-amber-500/25 px-0.5 font-semibold text-amber-950 dark:text-amber-200"
           >
             {segment.text}
           </mark>
@@ -77,25 +77,25 @@ export function HandbookAccordionItem({
         isGrouped
           ? cn(
               isSpotlight
-                ? "bg-blue-50/70 ring-1 ring-inset ring-blue-400/70"
+                ? "bg-blue-50/70 dark:bg-blue-500/15 ring-1 ring-inset ring-blue-400/70"
                 : isOpen
-                  ? "bg-blue-50/25"
+                  ? "bg-blue-50/50 dark:bg-blue-500/10"
                   : "bg-transparent"
             )
           : cn(
-              "overflow-hidden rounded-2xl border bg-white",
+              "overflow-hidden rounded-2xl border bg-white dark:bg-card",
               isSpotlight
                 ? "border-blue-400 ring-2 ring-blue-400/80 shadow-[0_0_0_4px_rgba(59,130,246,0.12)]"
                 : isOpen
                   ? categoryUi.openBorderClass
-                  : "border-slate-200/75 shadow-sm hover:border-blue-200/70 hover:shadow-md"
+                  : "border-slate-200/75 dark:border-slate-800 shadow-sm dark:shadow-none hover:border-blue-200/70 dark:hover:border-blue-500/40 hover:shadow-md dark:hover:shadow-none"
             )
       )}
     >
       <div
         className={cn(
-          "flex items-start gap-2 px-3.5 py-2.5 transition-colors hover:bg-slate-50/70 sm:px-4 sm:py-3",
-          isGrouped && isOpen && "hover:bg-blue-50/35"
+          "flex items-start gap-2 px-3.5 py-2.5 transition-colors hover:bg-slate-50/70 dark:hover:bg-slate-800/50 sm:px-4 sm:py-3",
+          isGrouped && isOpen && "hover:bg-blue-50/35 dark:hover:bg-blue-500/15"
         )}
       >
         <button
@@ -130,16 +130,16 @@ export function HandbookAccordionItem({
               </div>
             )}
 
-            <h4 className="text-[13.5px] font-bold leading-snug text-slate-900 sm:text-[14px]">
+            <h4 className="text-[13.5px] font-bold leading-snug text-slate-900 dark:text-slate-100 sm:text-[14px]">
               <HighlightedText text={entry.title} query={highlightQuery} />
               {entry.badge && (
-                <span className="ml-1.5 inline-flex align-middle rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-slate-600">
+                <span className="ml-1.5 inline-flex align-middle rounded-md bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-slate-600 dark:text-slate-300">
                   {entry.badge}
                 </span>
               )}
             </h4>
 
-            <p className="line-clamp-1 text-[11px] font-medium leading-relaxed text-slate-500">
+            <p className="line-clamp-1 text-[11px] font-medium leading-relaxed text-slate-500 dark:text-slate-400">
               <HighlightedText text={entry.summary} query={highlightQuery} />
             </p>
           </div>
@@ -155,8 +155,8 @@ export function HandbookAccordionItem({
             className={cn(
               "flex h-7 w-7 items-center justify-center rounded-lg border transition-colors cursor-pointer",
               isBookmarked
-                ? "border-amber-200 bg-amber-50 text-amber-500 hover:bg-amber-100/80"
-                : "border-transparent text-slate-300 hover:border-slate-200/80 hover:bg-slate-100/80 hover:text-slate-500"
+                ? "border-amber-200 bg-amber-50 text-amber-500 hover:bg-amber-100/80 dark:border-amber-500/35 dark:bg-amber-500/15 dark:text-amber-300 dark:hover:bg-amber-500/25"
+                : "border-transparent text-slate-300 dark:text-slate-500 hover:border-slate-200/80 dark:hover:border-slate-700 hover:bg-slate-100/80 dark:hover:bg-slate-800 hover:text-slate-500 dark:hover:text-slate-300"
             )}
           >
             <Bookmark className={cn("h-3.5 w-3.5", isBookmarked && "fill-amber-400")} />
@@ -169,8 +169,8 @@ export function HandbookAccordionItem({
             className={cn(
               "flex h-7 w-7 items-center justify-center rounded-lg border transition-all duration-200 cursor-pointer",
               isOpen
-                ? "rotate-180 border-blue-200/80 bg-blue-50 text-blue-600"
-                : "border-transparent bg-transparent text-slate-400 hover:bg-slate-100/80 hover:text-slate-600"
+                ? "rotate-180 border-blue-200/80 bg-blue-50 text-blue-600 dark:border-blue-500/35 dark:bg-blue-500/15 dark:text-blue-400"
+                : "border-transparent bg-transparent text-slate-400 dark:text-slate-500 hover:bg-slate-100/80 dark:hover:bg-slate-800 hover:text-slate-600 dark:hover:text-slate-200"
             )}
           >
             <ChevronDown className="h-4 w-4" />
@@ -190,17 +190,16 @@ export function HandbookAccordionItem({
           {shouldRenderBody && (
             <div
               className={cn(
-                "space-y-3 border-t border-slate-100 px-3.5 py-3 sm:px-4 sm:py-3.5",
-                isGrouped && "bg-white/95"
+                "space-y-3 border-t border-slate-100 dark:border-slate-800 bg-slate-100 dark:bg-slate-900/40 px-3.5 py-3 sm:px-4 sm:py-3.5"
               )}
             >
               <HandbookBlockRenderer blocks={entry.blocks} />
 
-              <div className="flex items-center justify-between gap-2 border-t border-slate-100/80 pt-2">
+              <div className="flex items-center justify-between gap-2 border-t border-slate-100/80 dark:border-slate-800 pt-2">
                 <button
                   type="button"
                   onClick={onCollapseFromBottom ?? onToggle}
-                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer"
                 >
                   <ChevronUp className="h-3.5 w-3.5" />
                   <span>Thu gọn</span>
@@ -210,7 +209,7 @@ export function HandbookAccordionItem({
                   <button
                     type="button"
                     onClick={() => openExternalUrl(`${HANDBOOK_SOURCE_URL}#${entry.sourceAnchor}`)}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400 transition-colors hover:text-blue-600 cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400 dark:text-slate-500 transition-colors hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer"
                   >
                     <span>Xem mục gốc trên website HUFLIT</span>
                     <ExternalLink className="h-3 w-3" />

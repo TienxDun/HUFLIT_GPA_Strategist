@@ -30,13 +30,13 @@ export const ResultHeroCard = memo(({ result, status, maxPossibleGPA, targetGPA,
   const isNegative = isStatusNegative(status);
 
   return (
-    <div className={`relative px-4 py-2.5 sm:px-5 sm:py-2.5 border shadow-sm overflow-hidden bg-white transition-all duration-700 rounded-[2rem] flex flex-col items-center text-center space-y-4 ${borderColor}`}>
+    <div className={`relative px-4 py-2.5 sm:px-5 sm:py-2.5 border shadow-sm dark:shadow-none overflow-hidden bg-white dark:bg-card transition-all duration-700 rounded-[2rem] flex flex-col items-center text-center space-y-4 ${borderColor}`}>
       {onShare && (
         <Button
           variant="ghost"
           size="sm"
           onClick={onShare}
-          className="hidden sm:flex absolute top-3 right-3 sm:top-4 sm:right-4 h-8 text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-blue-600 hover:bg-blue-50 hover:text-blue-700 rounded-xl px-2 sm:px-3 gap-1.5 border border-blue-100/50 shadow-sm transition-all active:scale-95 group"
+          className="hidden sm:flex absolute top-3 right-3 sm:top-4 sm:right-4 h-8 text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-500/15 hover:text-blue-700 dark:hover:text-blue-300 rounded-xl px-2 sm:px-3 gap-1.5 border border-blue-100/50 dark:border-blue-500/25 shadow-sm dark:shadow-none transition-all active:scale-95 group"
           title="Chia sẻ lộ trình này"
         >
           <Share2 className="h-3.5 w-3.5 group-hover:rotate-12 transition-transform" />
@@ -95,14 +95,14 @@ const GPADisplay = memo(({ status, requiredGPA, projectedGPA, textColor, hasReta
 
   return (
     <div className="space-y-1">
-      <div className="text-[10px] font-black text-slate-400 uppercase tracking-[0.25em]">
+      <div className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.25em]">
         {isAchieved ? getAchievedLabel() : getDisplayLabel(status)}
       </div>
       <div className={`${isNumeric ? "text-3xl sm:text-4xl" : "text-xl sm:text-2xl"} font-black tracking-tighter py-0.5 ${textColor}`}>
         {isAchieved ? (
           <div className="flex items-center justify-center gap-2">
             <AnimatedNumber value={projectedGPA ?? 0} precision={2} />
-            <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 tracking-normal border border-emerald-200 shadow-2xs">
+            <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 tracking-normal border border-emerald-200 dark:border-emerald-500/30 shadow-2xs">
               ĐẠT
             </span>
           </div>
@@ -169,7 +169,7 @@ const StatsRow = memo(({ result, status, maxPossibleGPA, targetGPA, currentCredi
 
   return (
     <div className="w-full space-y-3">
-      <div className="grid grid-cols-3 gap-1 sm:gap-4 w-full pt-4 border-t border-slate-100">
+      <div className="grid grid-cols-3 gap-1 sm:gap-4 w-full pt-4 border-t border-slate-100 dark:border-slate-800">
         <StatItem
           label="TC Hiện tại"
           value={currentCredits}
@@ -188,9 +188,9 @@ const StatsRow = memo(({ result, status, maxPossibleGPA, targetGPA, currentCredi
         />
       </div>
       
-      <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-50 rounded-full border border-slate-100">
-        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Tổng tín chỉ khi tốt nghiệp:</span>
-        <span className="text-[10px] font-black text-blue-600">
+      <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-50 dark:bg-slate-800/70 rounded-full border border-slate-100 dark:border-slate-700/70">
+        <span className="text-[10px] font-bold text-slate-400 dark:text-slate-400 uppercase tracking-widest">Tổng tín chỉ khi tốt nghiệp:</span>
+        <span className="text-[10px] font-black text-blue-600 dark:text-blue-400">
           <AnimatedNumber value={result.totalFutureCredits} suffix=" TC" />
         </span>
       </div>
@@ -210,11 +210,11 @@ interface StatItemProps {
 const StatItem = memo(({ label, value, precision = 0, subtitle }: StatItemProps) => {
   return (
     <div className="space-y-0">
-      <div className="text-[9px] text-slate-400 font-black uppercase tracking-[0.1em]">{label}</div>
-      <div className="text-2xl font-black text-slate-900 leading-none py-1">
+      <div className="text-[9px] text-slate-400 dark:text-slate-500 font-black uppercase tracking-[0.1em]">{label}</div>
+      <div className="text-2xl font-black text-slate-900 dark:text-slate-100 leading-none py-1">
         <AnimatedNumber value={value} precision={precision} />
       </div>
-      <div className="text-[10px] text-slate-400 font-bold leading-tight">{subtitle}</div>
+      <div className="text-[10px] text-slate-400 dark:text-slate-500 font-bold leading-tight">{subtitle}</div>
     </div>
   );
 });

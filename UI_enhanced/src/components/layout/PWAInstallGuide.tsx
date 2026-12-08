@@ -230,12 +230,12 @@ export function PWAInstallGuide() {
             exit={{ opacity: 0, y: -15, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 350, damping: 26 }}
           >
-            <div className="flex items-center gap-3 rounded-[20px] border border-slate-200 bg-white py-3 pl-5 pr-2.5 shadow-[0_12px_32px_-4px_rgba(59,130,246,0.08),0_4px_12px_-2px_rgba(0,0,0,0.02)] transition-all duration-300 hover:shadow-[0_16px_36px_-4px_rgba(59,130,246,0.12)] sm:py-3.5 sm:pl-6 sm:pr-3">
+            <div className="flex items-center gap-3 rounded-[20px] border border-slate-200 dark:border-slate-800 bg-white dark:bg-card py-3 pl-5 pr-2.5 shadow-[0_12px_32px_-4px_rgba(59,130,246,0.08),0_4px_12px_-2px_rgba(0,0,0,0.02)] dark:shadow-[0_12px_32px_-4px_rgba(0,0,0,0.45)] transition-all duration-300 hover:shadow-[0_16px_36px_-4px_rgba(59,130,246,0.12)] sm:py-3.5 sm:pl-6 sm:pr-3">
               
               {/* Title & Description */}
               <div className="min-w-0 flex-1">
-                <h2 className="text-xs sm:text-sm font-extrabold text-slate-800 tracking-tight leading-snug">{content.title}</h2>
-                <p className="mt-0.5 text-[10px] sm:text-xs font-semibold leading-relaxed text-slate-500">
+                <h2 className="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-100 tracking-tight leading-snug">{content.title}</h2>
+                <p className="mt-0.5 text-[10px] sm:text-xs font-semibold leading-relaxed text-slate-500 dark:text-slate-400">
                   {content.description}
                 </p>
               </div>
@@ -265,7 +265,7 @@ export function PWAInstallGuide() {
                 {/* Close button - always in the flex flow, vertically centered */}
                 <button
                   type="button"
-                  className="flex h-7.5 w-7.5 sm:h-8.5 sm:w-8.5 shrink-0 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors active:scale-90"
+                  className="flex h-7.5 w-7.5 sm:h-8.5 sm:w-8.5 shrink-0 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-600 dark:hover:text-slate-200 transition-colors active:scale-90"
                   onClick={handleDismiss}
                   aria-label="Ẩn hướng dẫn cài đặt"
                 >
@@ -280,7 +280,7 @@ export function PWAInstallGuide() {
       <Dialog open={guideOpen} onOpenChange={setGuideOpen}>
         <DialogContent className="w-[95vw] max-w-md rounded-[24px] p-5 sm:p-6">
           <DialogHeader className="pr-8">
-            <DialogTitle className="text-lg font-black text-slate-900">
+            <DialogTitle className="text-lg font-black text-slate-900 dark:text-slate-100">
               Cài GPA Strategist trên thiết bị
             </DialogTitle>
             <DialogDescription className="leading-6">
@@ -298,7 +298,7 @@ export function PWAInstallGuide() {
             />
           </div>
 
-          <div className="flex flex-col-reverse gap-2 border-t border-slate-100 pt-4 sm:flex-row sm:justify-end">
+          <div className="flex flex-col-reverse gap-2 border-t border-slate-100 dark:border-slate-800 pt-4 sm:flex-row sm:justify-end">
             <Button
               type="button"
               variant="outline"
@@ -338,8 +338,8 @@ function InstallSteps({
   note: string;
 }) {
   return (
-    <div className="rounded-xl border border-blue-200 bg-blue-50/70 p-3">
-      <div className="flex items-center gap-2 text-sm font-black text-slate-900">
+    <div className="rounded-xl border border-blue-200 dark:border-blue-500/25 bg-blue-50/70 dark:bg-blue-500/10 p-3">
+      <div className="flex items-center gap-2 text-sm font-black text-slate-900 dark:text-slate-100">
         <span
           className="flex size-7 items-center justify-center rounded-lg bg-blue-600 text-white"
           aria-hidden="true"
@@ -347,15 +347,15 @@ function InstallSteps({
           {icon}
         </span>
         {title}
-        <span className="ml-auto rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-black uppercase text-blue-700">
+        <span className="ml-auto rounded-full bg-blue-100 dark:bg-blue-500/20 px-2 py-0.5 text-[10px] font-black uppercase text-blue-700 dark:text-blue-300">
           {badge}
         </span>
       </div>
 
-      <ol className="mt-3 space-y-2 text-sm font-medium leading-5 text-slate-600">
+      <ol className="mt-3 space-y-2 text-sm font-medium leading-5 text-slate-600 dark:text-slate-300">
         {steps.map((step, index) => (
           <li key={step} className="flex gap-2">
-            <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-white text-[11px] font-black text-slate-500 ring-1 ring-slate-200">
+            <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-white dark:bg-slate-800 text-[11px] font-black text-slate-500 dark:text-slate-300 ring-1 ring-slate-200 dark:ring-slate-700">
               {index + 1}
             </span>
             <span>{step}</span>
@@ -363,7 +363,7 @@ function InstallSteps({
         ))}
       </ol>
 
-      <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+      <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
         <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
         {note}
       </p>

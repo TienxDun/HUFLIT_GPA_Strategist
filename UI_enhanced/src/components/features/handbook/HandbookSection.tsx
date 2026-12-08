@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Bookmark, BookOpenCheck, ChevronsDownUp, ChevronsUpDown, ExternalLink, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -25,6 +25,29 @@ import { HANDBOOK_CATEGORY_UI } from "./handbook-ui-config";
 const BOOKMARKS_STORAGE_KEY = "huflit_handbook_bookmarks";
 const CATEGORY_KEYS = Object.keys(HANDBOOK_CATEGORIES) as HandbookCategoryKey[];
 
+// Pin the toggled item's top edge while its panel height animates (~150ms).
+// The browser's scroll anchoring otherwise latches onto a node below the
+// panel and drags the viewport along with the growing height.
+const PIN_WINDOW_MS = 260;
+
+function pinItemTop(id: string, top: number) {
+  const startedAt = performance.now();
+  const step = () => {
+    const el = document.getElementById(`handbook-item-${id}`);
+    const scroller = document.scrollingElement;
+    if (el && scroller) {
+      const delta = el.getBoundingClientRect().top - top;
+      if (Math.abs(delta) > 0.5) {
+        scroller.scrollTop += delta;
+      }
+    }
+    if (performance.now() - startedAt < PIN_WINDOW_MS) {
+      window.requestAnimationFrame(step);
+    }
+  };
+  window.requestAnimationFrame(step);
+}
+
 export function HandbookSection() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [search, setSearch] = useState("");
@@ -32,7 +55,6 @@ export function HandbookSection() {
   const [openedOnceIds, setOpenedOnceIds] = useState<Set<string>>(() => new Set());
   const [bookmarkedIds, setBookmarkedIds] = useState<Set<string>>(() => new Set());
   const [showSavedOnly, setShowSavedOnly] = useState(false);
-  const pendingAnchorRef = useRef<{ id: string; top: number } | null>(null);
 
   useEffect(() => {
     try {
@@ -104,32 +126,10 @@ export function HandbookSection() {
     });
   };
 
-  useLayoutEffect(() => {
-    const anchor = pendingAnchorRef.current;
-    if (!anchor) return;
-    pendingAnchorRef.current = null;
-
-    const adjustScroll = () => {
-      const el = document.getElementById(`handbook-item-${anchor.id}`);
-      if (!el) return;
-      const delta = el.getBoundingClientRect().top - anchor.top;
-      if (Math.abs(delta) > 0.5) {
-        window.scrollBy(0, delta);
-      }
-    };
-
-    adjustScroll();
-    const rafId = window.requestAnimationFrame(adjustScroll);
-    return () => window.cancelAnimationFrame(rafId);
-  }, [openIds]);
-
   const toggleItem = (id: string) => {
     const el = document.getElementById(`handbook-item-${id}`);
     if (el) {
-      pendingAnchorRef.current = {
-        id,
-        top: el.getBoundingClientRect().top,
-      };
+      pinItemTop(id, el.getBoundingClientRect().top);
     }
 
     setOpenIds((prev) => {
@@ -146,7 +146,7 @@ export function HandbookSection() {
 
   const handleCollapseFromBottom = (id: string) => {
     const el = document.getElementById(`handbook-item-${id}`);
-    const isTitleAboveViewport = el ? el.getBoundingClientRect().top < 84 : false;
+    const top = el?.getBoundingClientRect().top ?? null;
 
     setOpenIds((prev) => {
       const next = new Set(prev);
@@ -154,10 +154,14 @@ export function HandbookSection() {
       return next;
     });
 
-    if (isTitleAboveViewport && el) {
+    if (!el || top === null) return;
+    if (top < 84) {
+      // Title already scrolled off above: glide back to it instead of pinning.
       window.requestAnimationFrame(() => {
         el.scrollIntoView({ behavior: "smooth", block: "start" });
       });
+    } else {
+      pinItemTop(id, top);
     }
   };
 
@@ -195,12 +199,12 @@ export function HandbookSection() {
 
   return (
     <section className="space-y-2.5" aria-labelledby="handbook-section-title">
-      <div className="flex items-start justify-between border-b border-slate-100/80 pb-2">
+      <div className="flex items-start justify-between border-b border-slate-100/80 dark:border-slate-800 pb-2">
         <div className="min-w-0 flex-1">
-          <h3 id="handbook-section-title" className="truncate text-sm font-bold text-slate-800">
+          <h3 id="handbook-section-title" className="truncate text-sm font-bold text-slate-800 dark:text-slate-100">
             Sổ tay Sinh viên HUFLIT 2026
           </h3>
-          <p className="truncate text-[10px] font-medium leading-relaxed text-slate-400">
+          <p className="truncate text-[10px] font-medium leading-relaxed text-slate-400 dark:text-slate-500">
             Quy chế đào tạo, học bổng, sơ đồ phòng học &amp; tiện ích sinh viên
           </p>
         </div>
@@ -217,18 +221,18 @@ export function HandbookSection() {
               className={cn(
                 "h-8 gap-1 rounded-lg px-2 text-xs font-semibold transition-all cursor-pointer sm:px-2.5",
                 showSavedOnly
-                  ? "border-amber-300 bg-amber-50 text-amber-700 hover:bg-amber-100/70"
-                  : "border-slate-200/80 text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  ? "border-amber-300 bg-amber-50 text-amber-700 hover:bg-amber-100/70 dark:border-amber-500/40 dark:bg-amber-500/15 dark:text-amber-300 dark:hover:bg-amber-500/25"
+                  : "border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100"
               )}
             >
               <Bookmark
                 className={cn(
                   "h-3.5 w-3.5",
-                  showSavedOnly ? "fill-amber-500 text-amber-600" : "text-amber-500"
+                  showSavedOnly ? "fill-amber-500 text-amber-600 dark:text-amber-400" : "text-amber-500 dark:text-amber-400"
                 )}
               />
               <span className="hidden sm:inline">Đã lưu</span>
-              <span className="rounded-full bg-amber-100/90 px-1.5 py-0 text-[10px] font-bold text-amber-800">
+              <span className="rounded-full bg-amber-100/90 dark:bg-amber-500/20 px-1.5 py-0 text-[10px] font-bold text-amber-800 dark:text-amber-300">
                 {bookmarkedIds.size}
               </span>
             </Button>
@@ -241,9 +245,9 @@ export function HandbookSection() {
               size="sm"
               onClick={handleCollapseAll}
               aria-label={`Thu gọn ${openVisibleCount} mục đang mở`}
-              className="h-8 gap-1 rounded-lg border-slate-200/80 px-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 cursor-pointer sm:px-2.5"
+              className="h-8 gap-1 rounded-lg border-slate-200/80 dark:border-slate-700 px-2 text-xs font-semibold text-slate-600 dark:text-slate-300 transition-colors hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 cursor-pointer sm:px-2.5"
             >
-              <ChevronsDownUp className="h-3.5 w-3.5 text-blue-600" />
+              <ChevronsDownUp className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
               <span>Thu gọn ({openVisibleCount})</span>
             </Button>
           ) : canExpandAll ? (
@@ -253,9 +257,9 @@ export function HandbookSection() {
               size="sm"
               onClick={handleExpandAll}
               aria-label="Mở tất cả các mục đang hiển thị"
-              className="h-8 gap-1 rounded-lg border-slate-200/80 px-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 cursor-pointer sm:px-2.5"
+              className="h-8 gap-1 rounded-lg border-slate-200/80 dark:border-slate-700 px-2 text-xs font-semibold text-slate-600 dark:text-slate-300 transition-colors hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 cursor-pointer sm:px-2.5"
             >
-              <ChevronsUpDown className="h-3.5 w-3.5 text-blue-600" />
+              <ChevronsUpDown className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
               <span>Mở tất cả</span>
             </Button>
           ) : null}
@@ -266,7 +270,7 @@ export function HandbookSection() {
             size="sm"
             onClick={() => openExternalUrl(HANDBOOK_SOURCE_URL)}
             aria-label="Mở bản gốc Sổ tay Sinh viên HUFLIT 2026"
-            className="h-8 gap-1 rounded-lg border-slate-200/80 px-2 text-xs font-semibold text-blue-600 transition-all hover:border-blue-200 hover:bg-blue-50/50 cursor-pointer sm:px-2.5"
+            className="h-8 gap-1 rounded-lg border-slate-200/80 dark:border-slate-700 px-2 text-xs font-semibold text-blue-600 dark:text-blue-400 transition-all hover:border-blue-200 dark:hover:border-blue-500/40 hover:bg-blue-50/50 dark:hover:bg-blue-500/15 cursor-pointer sm:px-2.5"
           >
             <ExternalLink className="h-3.5 w-3.5" />
             <span className="sm:hidden">Gốc</span>
@@ -292,26 +296,26 @@ export function HandbookSection() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-slate-50/95 via-slate-50/70 to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-slate-50/95 via-slate-50/70 dark:from-background dark:via-background/70 to-transparent"
         />
       </div>
 
       {(trimmedSearch || showSavedOnly) && (
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/70 bg-white/80 px-3 py-1.5 text-[11px] text-slate-600">
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/70 dark:border-slate-800 bg-white/80 dark:bg-card/80 px-3 py-1.5 text-[11px] text-slate-600 dark:text-slate-300">
           <span>
             {showSavedOnly ? "Đang xem mục đã lưu · " : ""}
-            Tìm thấy <strong className="text-slate-900">{filteredEntries.length}</strong> mục
+            Tìm thấy <strong className="text-slate-900 dark:text-slate-100">{filteredEntries.length}</strong> mục
             {trimmedSearch ? (
               <>
                 {" "}
-                cho <strong className="text-blue-700">&ldquo;{trimmedSearch}&rdquo;</strong>
+                cho <strong className="text-blue-700 dark:text-blue-400">&ldquo;{trimmedSearch}&rdquo;</strong>
               </>
             ) : null}
           </span>
           <button
             type="button"
             onClick={handleResetFilters}
-            className="inline-flex shrink-0 items-center gap-1 font-semibold text-slate-500 hover:text-blue-600 cursor-pointer"
+            className="inline-flex shrink-0 items-center gap-1 font-semibold text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer"
           >
             <X className="h-3 w-3" />
             Xóa lọc
@@ -321,7 +325,7 @@ export function HandbookSection() {
 
       {filteredEntries.length === 0 ? (
         <EmptyState
-          icon={<BookOpenCheck className="mb-3 h-10 w-10 text-slate-300 opacity-60" />}
+          icon={<BookOpenCheck className="mb-3 h-10 w-10 text-slate-300 dark:text-slate-600 opacity-60" />}
           title="Không tìm thấy mục phù hợp"
           description="Thử tìm với từ khóa không dấu (ví dụ: phuc khao, bai xe, hoc bong) hoặc đặt lại bộ lọc."
           onRefresh={handleResetFilters}
@@ -335,9 +339,9 @@ export function HandbookSection() {
             return (
               <div
                 key={group.key}
-                className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm"
+                className="overflow-hidden rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card shadow-sm dark:shadow-none"
               >
-                <div className="flex items-center gap-2.5 border-b border-slate-100 bg-slate-50/75 px-3.5 py-2.5 sm:px-4">
+                <div className="flex items-center gap-2.5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/75 dark:bg-slate-800/40 px-3.5 py-2.5 sm:px-4">
                   <div
                     className={cn(
                       "flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ring-1",
@@ -348,20 +352,20 @@ export function HandbookSection() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
-                      <h4 className="truncate text-xs font-extrabold tracking-tight text-slate-800 sm:text-[13px]">
+                      <h4 className="truncate text-xs font-extrabold tracking-tight text-slate-800 dark:text-slate-100 sm:text-[13px]">
                         {categoryUi.groupTitle}
                       </h4>
-                      <span className="rounded-full bg-white px-1.5 py-0.5 text-[10px] font-bold text-slate-500 ring-1 ring-slate-200/70">
+                      <span className="rounded-full bg-white dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-bold text-slate-500 dark:text-slate-400 ring-1 ring-slate-200/70 dark:ring-slate-700">
                         {group.entries.length}
                       </span>
                     </div>
-                    <p className="truncate text-[10px] font-medium text-slate-400">
+                    <p className="truncate text-[10px] font-medium text-slate-400 dark:text-slate-500">
                       {categoryUi.groupSubtitle}
                     </p>
                   </div>
                 </div>
 
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-slate-100 dark:divide-slate-800">
                   {group.entries.map((entry) => (
                     <HandbookAccordionItem
                       key={entry.id}

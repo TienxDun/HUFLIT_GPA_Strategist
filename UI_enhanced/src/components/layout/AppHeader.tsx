@@ -4,6 +4,7 @@ import { GraduationCap, Calculator, Target, BookOpen, Newspaper, BarChart3, Libr
 import { TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { memo } from "react";
 import { AuthorInfoDialog } from "./AuthorInfoDialog";
+import { ThemeToggle } from "./ThemeToggle";
 import Image from "next/image";
 import { motion } from "framer-motion";
 
@@ -18,7 +19,7 @@ export const AppHeader = memo(({ activeTab, onTabChange }: AppHeaderProps) => {
 
   return (
     <header className="sticky top-safe-sticky z-50 w-full px-3 sm:px-6 mb-4">
-      <div className="max-w-[1074px] mx-auto h-13 flex items-center justify-between px-3 bg-white/90 backdrop-blur-2xl border border-slate-200/60 shadow-[0_12px_40px_rgba(0,0,0,0.12),0_1px_2px_rgba(0,0,0,0.05)] rounded-full transition-all duration-500 ring-1 ring-white/50">
+      <div className="max-w-[1074px] mx-auto h-13 flex items-center justify-between px-3 bg-white/90 dark:bg-slate-900/85 backdrop-blur-2xl border border-slate-200/60 dark:border-slate-800/80 shadow-[0_12px_40px_rgba(0,0,0,0.12),0_1px_2px_rgba(0,0,0,0.05)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.45)] rounded-full transition-all duration-500 ring-1 ring-white/50 dark:ring-white/5">
         
         {/* Logo Section */}
         <div 
@@ -30,7 +31,7 @@ export const AppHeader = memo(({ activeTab, onTabChange }: AppHeaderProps) => {
           <div className="bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 p-1.5 rounded-full shadow-[0_2px_10px_rgba(37,99,235,0.3)] group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
             <GraduationCap className="h-4 w-4 text-white" strokeWidth={2.5} />
           </div>
-          <span className="font-black text-[14px] tracking-tight bg-gradient-to-r from-slate-900 to-slate-700 bg-clip-text text-transparent hidden md:block">HUFLIT</span>
+          <span className="font-black text-[14px] tracking-tight bg-gradient-to-r from-slate-900 to-slate-700 dark:from-slate-100 dark:to-slate-300 bg-clip-text text-transparent hidden md:block">HUFLIT</span>
         </div>
 
         {/* Nav Menu (Floating Pill Tabs) — Hidden on mobile, Bottom Nav handles it */}
@@ -51,19 +52,19 @@ export const AppHeader = memo(({ activeTab, onTabChange }: AppHeaderProps) => {
                   key={tab.value}
                   value={tab.value} 
                   aria-label={`Chuyển sang tab ${tab.label}`}
-                  className="h-7 sm:h-8 relative rounded-full border-0 px-4 sm:px-6 py-0 text-[10px] sm:text-[11px] font-bold text-slate-500 transition-colors focus-visible:ring-0 flex items-center justify-center group shadow-none 
-                    hover:text-blue-600/80 data-active:text-blue-700 tracking-tight z-10 bg-transparent"
+                  className="h-7 sm:h-8 relative rounded-full border-0 px-4 sm:px-6 py-0 text-[10px] sm:text-[11px] font-bold text-slate-500 dark:text-slate-400 transition-colors focus-visible:ring-0 flex items-center justify-center group shadow-none 
+                    hover:text-blue-600/80 dark:hover:text-blue-300 data-active:text-blue-700 dark:data-active:text-blue-300 tracking-tight z-10 bg-transparent"
                 >
                   {/* Hover effect for inactive tabs */}
                   {!isActive && (
-                    <div className="absolute inset-0 bg-slate-100/0 group-hover:bg-slate-100/50 rounded-full transition-colors -z-10" />
+                    <div className="absolute inset-0 bg-slate-100/0 group-hover:bg-slate-100/50 dark:group-hover:bg-slate-800/60 rounded-full transition-colors -z-10" />
                   )}
 
                   {/* Active Background (Magic Pill) */}
                   {isActive && (
                     <motion.div 
                       layoutId="active-pill"
-                      className="absolute inset-0 bg-blue-50 border-0 rounded-full -z-10 shadow-sm"
+                      className="absolute inset-0 bg-blue-50 dark:bg-blue-500/15 border-0 rounded-full -z-10 shadow-sm dark:shadow-none"
                       transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                     />
                   )}
@@ -79,7 +80,7 @@ export const AppHeader = memo(({ activeTab, onTabChange }: AppHeaderProps) => {
                       className="absolute inset-x-0 bottom-[4px] flex justify-center z-20"
                       transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                     >
-                      <div className="w-6 h-[2px] bg-blue-600 rounded-full opacity-80" />
+                      <div className="w-6 h-[2px] bg-blue-600 dark:bg-blue-400 rounded-full opacity-80" />
                     </motion.div>
                   )}
                 </TabsTrigger>
@@ -90,18 +91,19 @@ export const AppHeader = memo(({ activeTab, onTabChange }: AppHeaderProps) => {
 
         {/* Mobile Brand Centerpiece */}
         <div className="flex sm:hidden flex-1 flex-col items-center justify-center leading-none select-none pointer-events-none">
-          <span className="font-black text-[12px] tracking-[0.4em] text-blue-600 translate-x-[0.2em] drop-shadow-sm">HUFLIT</span>
-          <span className="text-[7px] font-black text-slate-400 uppercase tracking-[0.2em] mt-0.5 translate-x-[0.1em]">Strategist</span>
+          <span className="font-black text-[12px] tracking-[0.4em] text-blue-600 dark:text-blue-400 translate-x-[0.2em] drop-shadow-sm">HUFLIT</span>
+          <span className="text-[7px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] mt-0.5 translate-x-[0.1em]">Strategist</span>
         </div>
 
         {/* Action Section */}
         <div className="flex items-center gap-2 pr-0.5 shrink-0">
+          <ThemeToggle />
           <AuthorInfoDialog>
             <button 
               className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 p-[1px] shadow-sm active:scale-90 transition-transform cursor-pointer overflow-hidden border-none outline-none"
               aria-label="Thông tin tác giả"
             >
-              <div className="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden relative">
+              <div className="w-full h-full rounded-full bg-white dark:bg-slate-900 flex items-center justify-center overflow-hidden relative">
                 <Image 
                   src={avatarSrc}
                   alt="TienxDun" 

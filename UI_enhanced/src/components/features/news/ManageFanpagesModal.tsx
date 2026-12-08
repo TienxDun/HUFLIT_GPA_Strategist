@@ -150,22 +150,22 @@ export function ManageFanpagesModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="w-[95vw] max-h-[calc(100dvh-2rem)] max-w-2xl overflow-hidden rounded-3xl border-slate-100 bg-white p-4 sm:p-6 flex flex-col shadow-2xl">
+      <DialogContent className="w-[95vw] max-h-[calc(100dvh-2rem)] max-w-2xl overflow-hidden rounded-3xl border-slate-100 dark:border-slate-800 bg-white dark:bg-card p-4 sm:p-6 flex flex-col shadow-2xl">
         
         {/* Header Section: Thoáng đãng, không bị chèn ép với nút Đóng (X) */}
-        <DialogHeader className="pb-3 border-b border-slate-100 flex flex-col gap-1 pr-8">
+        <DialogHeader className="pb-3 border-b border-slate-100 dark:border-slate-800 flex flex-col gap-1 pr-8">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 shadow-xs">
+            <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 shadow-xs dark:shadow-none">
               <Compass className="w-4 h-4" />
             </div>
-            <DialogTitle className="text-base font-extrabold text-slate-900 sm:text-lg flex items-center gap-2">
+            <DialogTitle className="text-base font-extrabold text-slate-900 dark:text-slate-100 sm:text-lg flex items-center gap-2">
               Quản lý Kênh thông tin
-              <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+              <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                 {fanpages.length}
               </span>
             </DialogTitle>
           </div>
-          <p className="text-[11px] font-medium leading-relaxed text-slate-500 sm:text-xs">
+          <p className="text-[11px] font-medium leading-relaxed text-slate-500 dark:text-slate-400 sm:text-xs">
             Tìm kiếm, xem trước hoặc nhanh chóng chỉnh sửa, xóa các fanpage HUFLIT hữu ích.
           </p>
         </DialogHeader>
@@ -175,18 +175,18 @@ export function ManageFanpagesModal({
           {/* Row 1: Search Input kết hợp Nút Thêm mới chuẩn Dashboard */}
           <div className="flex items-center gap-2 w-full">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 dark:text-slate-500 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Tìm theo tên kênh, liên kết hoặc mô tả..."
-                className="w-full h-10 pl-9.5 pr-8 text-xs sm:text-[13px] bg-slate-50/90 hover:bg-slate-100/80 focus:bg-white border border-slate-200/90 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-slate-800 placeholder:text-slate-400 font-medium"
+                className="w-full h-10 pl-9.5 pr-8 text-xs sm:text-[13px] bg-slate-50/90 dark:bg-slate-900/70 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-900 border border-slate-200/90 dark:border-slate-700 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 font-medium"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-200 transition-colors cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
                   aria-label="Xóa tìm kiếm"
                   title="Xóa tìm kiếm"
                 >
@@ -195,11 +195,11 @@ export function ManageFanpagesModal({
               )}
             </div>
 
-            {/* Nút "+ Thêm kênh mới" đặt cạnh ô tìm kiếm: Rất thoáng, không bao giờ nhầm nút X */}
+            {/* Nút "+ Thêm kênh mới" đặt cạnh ô tìm kiếm */}
             {onAdd && (
               <Button
                 onClick={handleAddNew}
-                className="h-10 px-3.5 sm:px-4 gap-1.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm shadow-blue-300/40 active:scale-95 transition-all shrink-0 cursor-pointer"
+                className="h-10 px-3.5 sm:px-4 gap-1.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm shadow-blue-300/40 dark:shadow-none active:scale-95 transition-all shrink-0 cursor-pointer"
                 title="Tạo thêm kênh thông tin mới"
               >
                 <Plus className="h-4 w-4 stroke-[2.5]" />
@@ -215,8 +215,8 @@ export function ManageFanpagesModal({
               onClick={() => setSelectedCategory("all")}
               className={`px-3 py-1.5 rounded-xl font-bold text-[11px] shrink-0 transition-all cursor-pointer ${
                 selectedCategory === "all"
-                  ? "bg-slate-900 text-white shadow-xs"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200/80"
+                  ? "bg-slate-900 dark:bg-blue-600 text-white shadow-xs"
+                  : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-700"
               }`}
             >
               Tất cả ({categoryCounts.all || 0})
@@ -233,11 +233,11 @@ export function ManageFanpagesModal({
                   className={`px-3 py-1.5 rounded-xl font-bold text-[11px] shrink-0 transition-all cursor-pointer flex items-center gap-1.5 border ${
                     isActive
                       ? "bg-blue-600 text-white border-blue-600 shadow-xs"
-                      : `${config.color} border-slate-200/60`
+                      : `${config.color} border-slate-200/60 dark:border-slate-700/60`
                   }`}
                 >
                   <span>{config.label}</span>
-                  <span className={`text-[9px] px-1.5 py-0.2 rounded-full font-extrabold ${isActive ? "bg-white/25" : "bg-black/5"}`}>
+                  <span className={`text-[9px] px-1.5 py-0.2 rounded-full font-extrabold ${isActive ? "bg-white/25" : "bg-black/5 dark:bg-white/10"}`}>
                     {count}
                   </span>
                 </button>
@@ -247,17 +247,17 @@ export function ManageFanpagesModal({
         </div>
 
         {/* List Content Area */}
-        <div className="flex-1 overflow-y-auto py-2 space-y-2.5 max-h-[50vh] pr-1 scrollbar-thin scrollbar-thumb-slate-200 scrollbar-track-transparent">
+        <div className="flex-1 overflow-y-auto py-2 space-y-2.5 max-h-[50vh] pr-1 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-slate-700 scrollbar-track-transparent">
           {filteredFanpages.length === 0 ? (
             <div className="text-center py-12 px-4 flex flex-col items-center justify-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400">
+              <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 dark:text-slate-500">
                 <Search className="w-6 h-6" />
               </div>
               <div className="space-y-1">
-                <p className="text-xs sm:text-sm font-bold text-slate-700">
+                <p className="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">
                   Không tìm thấy kênh thông tin nào
                 </p>
-                <p className="text-[11px] text-slate-400 max-w-[260px] mx-auto">
+                <p className="text-[11px] text-slate-400 dark:text-slate-500 max-w-[260px] mx-auto">
                   {searchQuery || selectedCategory !== "all"
                     ? "Hãy thử tìm với từ khóa khác hoặc xóa bộ lọc đang áp dụng."
                     : "Chưa có kênh thông tin nào trong danh sách."}
@@ -269,7 +269,7 @@ export function ManageFanpagesModal({
                   variant="outline"
                   size="sm"
                   onClick={handleResetFilters}
-                  className="h-8 text-xs font-semibold gap-1.5 rounded-xl border-slate-200 text-slate-600 hover:bg-slate-50 mt-1"
+                  className="h-8 text-xs font-semibold gap-1.5 rounded-xl border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 mt-1"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   Đặt lại bộ lọc
@@ -287,18 +287,18 @@ export function ManageFanpagesModal({
               return (
                 <div
                   key={page.id}
-                  className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-slate-100 bg-slate-50/50 hover:bg-white hover:border-slate-200 hover:shadow-sm p-3.5 transition-all duration-200"
+                  className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/60 hover:bg-white dark:hover:bg-slate-800/70 hover:border-slate-200 dark:hover:border-slate-700 hover:shadow-sm dark:hover:shadow-none p-3.5 transition-all duration-200"
                 >
                   {/* Left: Info */}
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex items-center gap-2">
-                      <h5 className="truncate text-xs font-extrabold text-slate-900 sm:text-sm group-hover:text-blue-600 transition-colors">
+                      <h5 className="truncate text-xs font-extrabold text-slate-900 dark:text-slate-100 sm:text-sm group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                         {page.name}
                       </h5>
                     </div>
 
                     {page.description && (
-                      <p className="text-[11px] text-slate-500 line-clamp-1 leading-snug font-medium">
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1 leading-snug font-medium">
                         {page.description}
                       </p>
                     )}
@@ -309,10 +309,10 @@ export function ManageFanpagesModal({
                         href={page.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[10px] font-medium text-slate-400 hover:text-blue-600 transition-colors"
+                        className="inline-flex items-center gap-1 text-[10px] font-medium text-slate-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                         title={page.url}
                       >
-                        <Globe className="w-3 h-3 text-slate-400" />
+                        <Globe className="w-3 h-3 text-slate-400 dark:text-slate-500" />
                         <span className="truncate max-w-[180px] sm:max-w-[240px]">
                           {formatDisplayUrl(page.url)}
                         </span>
@@ -336,13 +336,13 @@ export function ManageFanpagesModal({
                   </div>
 
                   {/* Right: Action Buttons Group */}
-                  <div className="flex items-center justify-end gap-1.5 shrink-0 border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-100">
+                  <div className="flex items-center justify-end gap-1.5 shrink-0 border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-100 dark:border-slate-800">
                     {/* Xem trực tiếp liên kết */}
                     <a
                       href={page.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center h-8.5 w-8.5 rounded-xl border border-slate-200/80 bg-white text-slate-500 hover:text-blue-600 hover:border-blue-300 hover:bg-blue-50/50 active:scale-95 transition-all shadow-2xs"
+                      className="inline-flex items-center justify-center h-8.5 w-8.5 rounded-xl border border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-300 dark:hover:border-blue-500/40 hover:bg-blue-50/50 dark:hover:bg-blue-500/15 active:scale-95 transition-all shadow-2xs"
                       title="Mở liên kết fanpage ngoài trang"
                       aria-label={`Mở liên kết ${page.name}`}
                     >
@@ -359,7 +359,7 @@ export function ManageFanpagesModal({
                           onEdit(page);
                         });
                       }}
-                      className="h-8.5 w-8.5 rounded-xl border-slate-200/80 bg-white p-0 text-blue-600 hover:border-blue-300 hover:bg-blue-50 active:scale-95 transition-all shadow-2xs"
+                      className="h-8.5 w-8.5 rounded-xl border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-800 p-0 text-blue-600 dark:text-blue-400 hover:border-blue-300 dark:hover:border-blue-500/40 hover:bg-blue-50 dark:hover:bg-blue-500/15 active:scale-95 transition-all shadow-2xs"
                       title="Chỉnh sửa kênh này"
                       aria-label={`Chỉnh sửa ${page.name}`}
                     >
@@ -376,7 +376,7 @@ export function ManageFanpagesModal({
                           onDelete(page.id);
                         });
                       }}
-                      className="h-8.5 w-8.5 rounded-xl border-slate-200/80 bg-white p-0 text-rose-600 hover:border-rose-300 hover:bg-rose-50 active:scale-95 transition-all shadow-2xs"
+                      className="h-8.5 w-8.5 rounded-xl border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-800 p-0 text-rose-600 dark:text-rose-400 hover:border-rose-300 dark:hover:border-rose-500/40 hover:bg-rose-50 dark:hover:bg-rose-500/15 active:scale-95 transition-all shadow-2xs"
                       title="Xóa kênh này"
                       aria-label={`Xóa ${page.name}`}
                     >
@@ -390,15 +390,15 @@ export function ManageFanpagesModal({
         </div>
 
         {/* Footer Info & Close Button */}
-        <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 font-medium">
+        <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-medium">
           <span>
-            Đang hiển thị <strong className="text-slate-800">{filteredFanpages.length}</strong> / {fanpages.length} kênh
+            Đang hiển thị <strong className="text-slate-800 dark:text-slate-100">{filteredFanpages.length}</strong> / {fanpages.length} kênh
           </span>
           <Button
             variant="outline"
             size="sm"
             onClick={onClose}
-            className="h-8 px-3.5 text-xs font-bold rounded-xl border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all active:scale-95 cursor-pointer"
+            className="h-8 px-3.5 text-xs font-bold rounded-xl border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-all active:scale-95 cursor-pointer"
           >
             Đóng
           </Button>

@@ -27,13 +27,13 @@ export function NewsFormModal({
 
   return (
     <Dialog open={form.isOpen} onOpenChange={(open) => !open && form.close()}>
-      <DialogContent className="w-[95vw] max-h-[calc(100dvh-2rem)] max-w-2xl lg:max-w-3xl overflow-y-auto rounded-[24px] border-slate-100 bg-white p-4 sm:p-6">
+      <DialogContent className="w-[95vw] max-h-[calc(100dvh-2rem)] max-w-2xl lg:max-w-3xl overflow-y-auto rounded-[24px] border-slate-100 dark:border-slate-800 bg-white dark:bg-card p-4 sm:p-6">
         <DialogHeader className="gap-1 pb-1">
-          <DialogTitle className="flex items-center gap-2 text-base font-bold text-slate-800 sm:text-lg">
-            {isEditing ? <Edit2 className="h-5 w-5 text-blue-600" /> : <Plus className="h-5 w-5 text-blue-600" />}
+          <DialogTitle className="flex items-center gap-2 text-base font-bold text-slate-800 dark:text-slate-100 sm:text-lg">
+            {isEditing ? <Edit2 className="h-5 w-5 text-blue-600 dark:text-blue-400" /> : <Plus className="h-5 w-5 text-blue-600 dark:text-blue-400" />}
             {getFormTitle(isNews ? "news" : "fanpage", isEditing)}
           </DialogTitle>
-          <p className="text-[11px] font-medium leading-snug text-slate-400 sm:text-xs">
+          <p className="text-[11px] font-medium leading-snug text-slate-400 dark:text-slate-400 sm:text-xs">
             {getFormDescription(isNews ? "news" : "fanpage", isEditing)}
           </p>
         </DialogHeader>
@@ -84,7 +84,7 @@ function getFormDescription(type: FormType, isEditing: boolean) {
 
 function FormTypeTabs({ active, onChange }: { active: FormType; onChange: (type: FormType) => void }) {
   return (
-    <div className="mb-3 flex gap-3 border-b border-slate-100 pb-2">
+    <div className="mb-3 flex gap-3 border-b border-slate-100 dark:border-slate-800 pb-2">
       <FormTypeTab active={active === "news"} label="Đăng Bản tin" onClick={() => onChange("news")} />
       <FormTypeTab active={active === "fanpage"} label="Thêm Fanpage hữu ích" onClick={() => onChange("fanpage")} />
     </div>
@@ -98,7 +98,7 @@ function FormTypeTab({ active, label, onClick }: { active: boolean; label: strin
       onClick={onClick}
       className={cn(
         "flex-1 cursor-pointer border-b-2 pb-1.5 text-center text-[11px] font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30 sm:text-xs",
-        active ? "border-blue-600 text-blue-600" : "border-transparent text-slate-400 hover:text-slate-600"
+        active ? "border-blue-600 text-blue-600 dark:border-blue-400 dark:text-blue-400" : "border-transparent text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300"
       )}
     >
       {label}

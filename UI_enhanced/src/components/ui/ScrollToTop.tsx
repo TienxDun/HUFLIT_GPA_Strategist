@@ -42,7 +42,7 @@ export function ScrollToTop() {
           <Button
             onClick={scrollToTop}
             size="icon"
-            className="w-12 h-12 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/30 border-2 border-white/20 backdrop-blur-md transition-all active:scale-90 group"
+            className="w-12 h-12 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/30 dark:shadow-blue-950/50 border-2 border-white/20 dark:border-slate-700/60 backdrop-blur-md transition-all active:scale-90 group"
           >
             <ChevronUp className="h-6 w-6 group-hover:-translate-y-1 transition-transform" strokeWidth={3} />
           </Button>

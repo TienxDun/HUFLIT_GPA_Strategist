@@ -26,42 +26,42 @@ export const PRESET_THUMBNAILS = [
 export const NEWS_CATEGORIES: CategoryMap<NewsCategory> = {
   announcement: {
     label: "Thông báo",
-    color: "bg-rose-50/90 text-rose-600 border-rose-200/80 hover:bg-rose-100/90",
+    color: "bg-rose-50/90 text-rose-600 border-rose-200/80 hover:bg-rose-100/90 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/25 dark:hover:bg-rose-500/25",
   },
   scholarship: {
     label: "Học bổng",
-    color: "bg-amber-50/90 text-amber-600 border-amber-200/80 hover:bg-amber-100/90",
+    color: "bg-amber-50/90 text-amber-600 border-amber-200/80 hover:bg-amber-100/90 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/25 dark:hover:bg-amber-500/25",
   },
   activity: {
     label: "Hoạt động",
-    color: "bg-sky-50/90 text-sky-600 border-sky-200/80 hover:bg-sky-100/90",
+    color: "bg-sky-50/90 text-sky-600 border-sky-200/80 hover:bg-sky-100/90 dark:bg-sky-500/15 dark:text-sky-300 dark:border-sky-500/25 dark:hover:bg-sky-500/25",
   },
   other: {
     label: "Tin tức khác",
-    color: "bg-slate-50/90 text-slate-600 border-slate-200/80 hover:bg-slate-100/90",
+    color: "bg-slate-50/90 text-slate-600 border-slate-200/80 hover:bg-slate-100/90 dark:bg-slate-800/80 dark:text-slate-300 dark:border-slate-700 dark:hover:bg-slate-700/80",
   },
 };
 
 export const FANPAGE_CATEGORIES: CategoryMap<FanpageCategory> = {
   school: {
     label: "Trường",
-    color: "bg-blue-50/90 text-blue-600 border-blue-200/80 hover:bg-blue-100/90",
+    color: "bg-blue-50/90 text-blue-600 border-blue-200/80 hover:bg-blue-100/90 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/25 dark:hover:bg-blue-500/25",
   },
   union: {
     label: "Đoàn - Hội",
-    color: "bg-purple-50/90 text-purple-600 border-purple-200/80 hover:bg-purple-100/90",
+    color: "bg-purple-50/90 text-purple-600 border-purple-200/80 hover:bg-purple-100/90 dark:bg-purple-500/15 dark:text-purple-300 dark:border-purple-500/25 dark:hover:bg-purple-500/25",
   },
   faculty: {
     label: "Khoa",
-    color: "bg-emerald-50/90 text-emerald-600 border-emerald-200/80 hover:bg-emerald-100/90",
+    color: "bg-emerald-50/90 text-emerald-600 border-emerald-200/80 hover:bg-emerald-100/90 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/25 dark:hover:bg-emerald-500/25",
   },
   club: {
     label: "CLB",
-    color: "bg-pink-50/90 text-pink-600 border-pink-200/80 hover:bg-pink-100/90",
+    color: "bg-pink-50/90 text-pink-600 border-pink-200/80 hover:bg-pink-100/90 dark:bg-pink-500/15 dark:text-pink-300 dark:border-pink-500/25 dark:hover:bg-pink-500/25",
   },
   other: {
     label: "Khác",
-    color: "bg-slate-50/90 text-slate-600 border-slate-200/80 hover:bg-slate-100/90",
+    color: "bg-slate-50/90 text-slate-600 border-slate-200/80 hover:bg-slate-100/90 dark:bg-slate-800/80 dark:text-slate-300 dark:border-slate-700 dark:hover:bg-slate-700/80",
   },
 };
 
@@ -69,31 +69,31 @@ export const URL_PREVIEW_STYLES = [
   {
     match: ["facebook.com", "fb.watch"],
     label: "Facebook",
-    tone: "bg-blue-50 text-blue-700 border-blue-100",
+    tone: "bg-blue-50 text-blue-700 border-blue-100 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/25",
     accent: "from-blue-600/85 to-sky-500/70",
   },
   {
     match: ["portal.huflit.edu.vn"],
     label: "Portal",
-    tone: "bg-emerald-50 text-emerald-700 border-emerald-100",
+    tone: "bg-emerald-50 text-emerald-700 border-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/25",
     accent: "from-emerald-600/85 to-teal-500/70",
   },
   {
     match: ["huflit.edu.vn"],
     label: "HUFLIT",
-    tone: "bg-red-50 text-red-700 border-red-100",
+    tone: "bg-red-50 text-red-700 border-red-100 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/25",
     accent: "from-red-600/85 to-rose-500/70",
   },
   {
     match: ["docs.google.com", "drive.google.com", "forms.gle"],
     label: "Google",
-    tone: "bg-amber-50 text-amber-700 border-amber-100",
+    tone: "bg-amber-50 text-amber-700 border-amber-100 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/25",
     accent: "from-amber-500/85 to-yellow-500/70",
   },
   {
     match: ["youtube.com", "youtu.be"],
     label: "Video",
-    tone: "bg-rose-50 text-rose-700 border-rose-100",
+    tone: "bg-rose-50 text-rose-700 border-rose-100 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/25",
     accent: "from-rose-600/85 to-orange-500/70",
   },
 ] as const;

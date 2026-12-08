@@ -17,28 +17,28 @@ export const GRADUATION_TARGETS: Record<string, GraduationTargetOption> = {
     key: "AVERAGE",
     label: "T.Bình",
     minGPA: 2.0,
-    badgeColor: "bg-slate-50 text-slate-700 border-slate-200",
+    badgeColor: "bg-slate-50 text-slate-700 border-slate-200 dark:bg-slate-800/80 dark:text-slate-300 dark:border-slate-700",
     description: "Tốt nghiệp loại Trung bình / Chuẩn ra trường (GPA ≥ 2.00)",
   },
   FAIR: {
     key: "FAIR",
     label: "Khá",
     minGPA: 2.5,
-    badgeColor: "bg-amber-50 text-amber-700 border-amber-200",
+    badgeColor: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/25",
     description: "Tốt nghiệp loại Khá (GPA ≥ 2.50)",
   },
   GOOD: {
     key: "GOOD",
     label: "Giỏi",
     minGPA: 3.2,
-    badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
+    badgeColor: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/25",
     description: "Tốt nghiệp loại Giỏi (GPA ≥ 3.20)",
   },
   EXCELLENT: {
     key: "EXCELLENT",
     label: "Xuất sắc",
     minGPA: 3.6,
-    badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/25",
     description: "Tốt nghiệp loại Xuất sắc (GPA ≥ 3.60)",
   },
 };
@@ -133,21 +133,21 @@ export function calculateGraduationAnalysis(
     status = "FRESHMAN";
     if (targetGPA >= 3.6) {
       gradeBadgeText = "Chủ yếu A / B+";
-      gradeSuggestionText = "Duy trì đa số điểm A (4.0) và B+ (3.5).";
+      gradeSuggestionText = "Giữ đều điểm A (4.0) và B+ (3.5).";
     } else if (targetGPA >= 3.2) {
       gradeBadgeText = "Điểm B+ & B";
-      gradeSuggestionText = "Duy trì đều đặn điểm B+ (3.5) và B (3.0).";
+      gradeSuggestionText = "Giữ đều điểm B+ (3.5) và B (3.0).";
     } else if (targetGPA >= 2.5) {
       gradeBadgeText = "Điểm C+ trở lên";
-      gradeSuggestionText = "Đạt điểm trung bình từ C+ (2.5) trở lên.";
+      gradeSuggestionText = "Giữ trung bình từ C+ (2.5) trở lên.";
     } else {
       gradeBadgeText = "Điểm C (≥ 2.0)";
-      gradeSuggestionText = "Duy trì điểm trung bình từ C (2.0) trở lên.";
+      gradeSuggestionText = "Giữ trung bình từ C (2.0) trở lên.";
     }
   } else if (completedCreds >= totalCreds && currentGPA >= targetGPA) {
     status = "ALREADY_ACHIEVED";
     gradeBadgeText = "Đã đạt mục tiêu";
-    gradeSuggestionText = `Chúc mừng! Đã đủ điều kiện tốt nghiệp loại ${targetRankLabel}.`;
+    gradeSuggestionText = `Đủ điều kiện tốt nghiệp loại ${targetRankLabel}.`;
   } else if (requiredFutureGPA > 4.0) {
     status = "NEEDS_RETAKES";
     const maxPossibleFuturePoints = currentTotalPoints + 4.0 * remainingCreds;
@@ -156,28 +156,28 @@ export function calculateGraduationAnalysis(
     approxRetakeCourses = Math.ceil(approxRetakeCreditsNeeded / 3);
 
     gradeBadgeText = `Cần cải thiện ~${approxRetakeCourses} môn`;
-    gradeSuggestionText = `Cần học lại ~${approxRetakeCourses} môn (${approxRetakeCreditsNeeded} TC) điểm D/C để kéo GPA đạt ${targetRankLabel}.`;
+    gradeSuggestionText = "Vượt 4.0 — cần cải thiện môn điểm D/C.";
   } else if (requiredFutureGPA <= 0) {
     status = "EASY_MAINTAIN";
     gradeBadgeText = "Chỉ cần qua môn (≥ 1.0)";
-    gradeSuggestionText = "GPA tích lũy hiện rất an toàn, chỉ cần không rớt môn.";
+    gradeSuggestionText = "GPA an toàn — chỉ cần không rớt môn.";
   } else {
     status = "ACHIEVABLE";
     if (requiredFutureGPA >= 3.6) {
       gradeBadgeText = "Chủ yếu điểm A (4.0)";
-      gradeSuggestionText = "Cần đạt đa số điểm A và một vài B+.";
+      gradeSuggestionText = "Cần đa số điểm A (4.0) và B+.";
     } else if (requiredFutureGPA >= 3.2) {
       gradeBadgeText = "Điểm B+ & B";
-      gradeSuggestionText = "Cần đạt nhiều điểm B+ và B, tránh điểm C.";
+      gradeSuggestionText = "Giữ đều điểm B+ và B, tránh điểm C.";
     } else if (requiredFutureGPA >= 2.5) {
       gradeBadgeText = "Điểm B & C+";
-      gradeSuggestionText = "Duy trì trung bình từ điểm B và C+.";
+      gradeSuggestionText = "Giữ trung bình từ điểm B và C+.";
     } else if (requiredFutureGPA >= 2.0) {
       gradeBadgeText = "Điểm C (≥ 2.0)";
-      gradeSuggestionText = "Duy trì trung bình từ điểm C trở lên.";
+      gradeSuggestionText = "Giữ trung bình từ điểm C trở lên.";
     } else {
       gradeBadgeText = "Điểm D+ / C (≥ 1.5)";
-      gradeSuggestionText = "Duy trì điểm trung bình từ D+ và C.";
+      gradeSuggestionText = "Giữ trung bình từ điểm D+ và C.";
     }
   }
 

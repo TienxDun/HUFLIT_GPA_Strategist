@@ -35,14 +35,14 @@ export const AlgorithmDialog = memo(({
           <Button
             variant="ghost"
             size="sm"
-            className="text-slate-400 hover:text-blue-600 font-bold text-[11px] uppercase tracking-wider h-8 rounded-xl group transition-all"
+            className="text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 font-bold text-[11px] uppercase tracking-wider h-8 rounded-xl group transition-all"
           >
             <Calculator className="h-3.5 w-3.5 mr-2 opacity-50 group-hover:opacity-100 transition-all" />
             Chi tiết thuật toán & Đối soát
           </Button>
         } />
 
-        <DialogContent className="w-[95vw] sm:max-w-xl max-h-[90vh] rounded-[2rem] border border-slate-100 shadow-2xl p-6 sm:p-8 overflow-y-auto bg-white flex flex-col gap-6">
+        <DialogContent className="w-[95vw] sm:max-w-xl max-h-[90vh] rounded-[2rem] border border-slate-100 dark:border-slate-800 shadow-2xl p-6 sm:p-8 overflow-y-auto bg-white dark:bg-card flex flex-col gap-6">
           <DialogHeader />
 
           <div className="space-y-6">
@@ -105,14 +105,14 @@ AlgorithmDialog.displayName = "AlgorithmDialog";
 const DialogHeader = memo(() => {
   return (
     <div className="space-y-2">
-      <div className="flex items-center gap-2 opacity-60">
-        <Info className="h-3.5 w-3.5" />
-        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Cơ chế tính toán</span>
+      <div className="flex items-center gap-2 opacity-75">
+        <Info className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" />
+        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Cơ chế tính toán</span>
       </div>
-      <DialogTitle className="text-xl sm:text-2xl font-black tracking-tight text-slate-900">
+      <DialogTitle className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-slate-100">
         Thuật toán lộ trình & Đối soát
       </DialogTitle>
-      <DialogDescription className="text-sm font-medium text-slate-500 max-w-lg leading-relaxed">
+      <DialogDescription className="text-sm font-medium text-slate-500 dark:text-slate-400 max-w-lg leading-relaxed">
         Kiểm tra chi tiết các bước tính toán để đảm bảo lộ trình chính xác.
       </DialogDescription>
     </div>
@@ -139,24 +139,24 @@ interface AlgorithmStepProps {
 const AlgorithmStep = memo(({ number, title, rows }: AlgorithmStepProps) => {
   return (
     <div className="space-y-2">
-      <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
-        <span className="text-blue-600">{number}.</span> {title}
+      <div className="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center gap-2">
+        <span className="text-blue-600 dark:text-blue-400">{number}.</span> {title}
       </div>
-      <div className="font-mono text-[13px] text-slate-600 space-y-1 border-l border-slate-100 pl-4 py-0.5">
+      <div className="font-mono text-[13px] text-slate-600 dark:text-slate-300 space-y-1 border-l border-slate-100 dark:border-slate-800 pl-4 py-0.5">
         {rows.map((row, i) => {
           const isLast = i === rows.length - 1;
           const rowClass = row.highlight
-            ? "text-blue-600 font-black text-base"
+            ? "text-blue-600 dark:text-blue-400 font-black text-base"
             : row.bold
-            ? "text-slate-900 font-bold"
+            ? "text-slate-900 dark:text-slate-100 font-bold"
             : row.muted
-            ? "text-slate-400"
+            ? "text-slate-400 dark:text-slate-500"
             : "";
 
           return (
             <div
               key={i}
-              className={`flex items-baseline justify-between gap-2 ${rowClass} ${isLast ? "pt-1.5 border-t border-dashed border-slate-200 mt-1" : ""}`}
+              className={`flex items-baseline justify-between gap-2 ${rowClass} ${isLast ? "pt-1.5 border-t border-dashed border-slate-200 dark:border-slate-700 mt-1" : ""}`}
             >
               <span className="truncate">{row.label}</span>
               <span className={`shrink-0 tabular-nums ${row.highlight ? "" : ""}`}>

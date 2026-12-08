@@ -21,31 +21,31 @@ export const FANPAGE_CATEGORY_UI: Record<
 > = {
   school: {
     icon: School,
-    iconClass: "bg-blue-50 text-blue-600 ring-blue-100",
+    iconClass: "bg-blue-50 text-blue-600 ring-blue-100 dark:bg-blue-500/15 dark:text-blue-300 dark:ring-blue-500/25",
     groupLabel: "Kênh chính thức của Trường",
     subtitle: "Cổng thông tin, hỗ trợ sinh viên, việc làm & cựu sinh viên HUFLIT",
   },
   faculty: {
     icon: Building2,
-    iconClass: "bg-emerald-50 text-emerald-600 ring-emerald-100",
+    iconClass: "bg-emerald-50 text-emerald-600 ring-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/25",
     groupLabel: "Các Khoa & Ngành đào tạo",
     subtitle: "Văn phòng Khoa, bộ môn và trang thông tin chuyên ngành",
   },
   union: {
     icon: Users,
-    iconClass: "bg-purple-50 text-purple-600 ring-purple-100",
+    iconClass: "bg-purple-50 text-purple-600 ring-purple-100 dark:bg-purple-500/15 dark:text-purple-300 dark:ring-purple-500/25",
     groupLabel: "Đoàn Thanh niên – Hội Sinh viên",
     subtitle: "Đoàn trường, Hội Sinh viên và Đoàn – Hội các Khoa",
   },
   club: {
     icon: Sparkles,
-    iconClass: "bg-pink-50 text-pink-600 ring-pink-100",
+    iconClass: "bg-pink-50 text-pink-600 ring-pink-100 dark:bg-pink-500/15 dark:text-pink-300 dark:ring-pink-500/25",
     groupLabel: "Câu lạc bộ & Đội nhóm",
     subtitle: "CLB học thuật, nghệ thuật, thể thao, truyền thông & tình nguyện",
   },
   other: {
     icon: Globe,
-    iconClass: "bg-slate-100 text-slate-600 ring-slate-200/80",
+    iconClass: "bg-slate-100 text-slate-600 ring-slate-200/80 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700",
     groupLabel: "Cộng đồng & Kênh khác",
     subtitle: "Dự án sinh viên, chiến dịch tình nguyện & cộng đồng HUFLIT-ers",
   },
@@ -89,11 +89,11 @@ export function FanpageCard({
       className={cn(
         "group/item flex cursor-pointer items-center gap-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
         isGrouped
-          ? "px-3.5 py-2.5 hover:bg-blue-50/40 sm:px-4 sm:py-3"
-          : "rounded-2xl border border-slate-200/80 bg-white px-3.5 py-3 shadow-sm hover:border-blue-200 hover:bg-blue-50/20 hover:shadow-md"
+          ? "px-3.5 py-2.5 hover:bg-blue-50/40 dark:hover:bg-blue-500/10 sm:px-4 sm:py-3"
+          : "rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card px-3.5 py-3 shadow-sm dark:shadow-none hover:border-blue-200 dark:hover:border-blue-500/40 hover:bg-blue-50/20 dark:hover:bg-blue-500/10 hover:shadow-md dark:hover:shadow-none"
       )}
     >
-      <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-slate-200/70 bg-slate-100">
+      <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-slate-200/70 dark:border-slate-700 bg-slate-100 dark:bg-slate-800">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={getFanpageAvatarUrl(page.url, fallbackThumbnail)}
@@ -112,12 +112,12 @@ export function FanpageCard({
 
       <div className="min-w-0 flex-1 space-y-0.5">
         <div className="flex items-center gap-1.5 min-w-0">
-          <h4 className="truncate text-[13.5px] font-bold text-slate-900 transition-colors group-hover/item:text-blue-700">
+          <h4 className="truncate text-[13.5px] font-bold text-slate-900 dark:text-slate-100 transition-colors group-hover/item:text-blue-700 dark:group-hover/item:text-blue-400">
             {page.name}
           </h4>
         </div>
 
-        <p className="line-clamp-1 text-[11.5px] font-medium text-slate-500">
+        <p className="line-clamp-1 text-[11.5px] font-medium text-slate-500 dark:text-slate-400">
           {page.description || "Kênh thông tin chính thức của HUFLIT."}
         </p>
 
@@ -131,7 +131,7 @@ export function FanpageCard({
         )}
       </div>
 
-      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-300 transition-all duration-150 group-hover/item:translate-x-0.5 group-hover/item:text-blue-600" />
+      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-300 dark:text-slate-600 transition-all duration-150 group-hover/item:translate-x-0.5 group-hover/item:text-blue-600 dark:group-hover/item:text-blue-400" />
     </div>
   );
 }

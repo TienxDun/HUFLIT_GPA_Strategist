@@ -33,17 +33,17 @@ export const AuthorInfoDialog = memo(({ children }: { children: React.ReactEleme
     <>
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogTrigger render={children} />
-        <DialogContent className="w-[92vw] sm:w-[95vw] max-w-[400px] p-0 overflow-hidden border-none bg-white rounded-[32px] shadow-2xl">
+        <DialogContent className="w-[92vw] sm:w-[95vw] max-w-[400px] p-0 overflow-hidden border-none dark:border dark:border-slate-800 bg-white dark:bg-card rounded-[32px] shadow-2xl">
           {/* Header Background */}
-          <div className="relative h-32 bg-gradient-to-b from-blue-100 to-white flex items-start justify-between p-4">
+          <div className="relative h-32 bg-gradient-to-b from-blue-100 to-white dark:from-blue-950/60 dark:to-card flex items-start justify-between p-4">
           </div>
 
           {/* Profile Content */}
           <div className="relative px-6 pb-7 text-center -mt-16">
             {/* Avatar Container */}
             <div className="relative w-32 h-32 mx-auto mb-4 group">
-              <div className="absolute inset-0 rounded-full bg-white p-1.5 shadow-xl transition-transform group-hover:scale-105 duration-500">
-                <div className="relative w-full h-full rounded-full overflow-hidden border-4 border-white ring-2 ring-blue-50/50">
+              <div className="absolute inset-0 rounded-full bg-white dark:bg-card p-1.5 shadow-xl transition-transform group-hover:scale-105 duration-500">
+                <div className="relative w-full h-full rounded-full overflow-hidden border-4 border-white dark:border-card ring-2 ring-blue-50/50 dark:ring-blue-500/20">
                   <Image
                     src={avatarSrc}
                     alt="Tiến Dũng"
@@ -54,90 +54,90 @@ export const AuthorInfoDialog = memo(({ children }: { children: React.ReactEleme
                 </div>
               </div>
               {/* Badge */}
-              <div className="absolute bottom-1 right-1 w-8 h-8 bg-blue-500 border-4 border-white rounded-full flex items-center justify-center shadow-lg animate-in zoom-in-50 duration-500 delay-300">
+              <div className="absolute bottom-1 right-1 w-8 h-8 bg-blue-500 border-4 border-white dark:border-card rounded-full flex items-center justify-center shadow-lg animate-in zoom-in-50 duration-500 delay-300">
                 <Check className="h-4 w-4 text-white stroke-[3]" />
               </div>
             </div>
 
-            <h3 className="text-2xl font-bold text-slate-900 tracking-tight mb-1">Tiến Dũng</h3>
-            <div className="inline-flex items-center px-3 py-1 rounded-full bg-red-50 text-red-500 text-xs font-bold tracking-wider mb-2">
+            <h3 className="text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight mb-1">Tiến Dũng</h3>
+            <div className="inline-flex items-center px-3 py-1 rounded-full bg-red-50 dark:bg-rose-500/15 text-red-500 dark:text-rose-300 text-xs font-bold tracking-wider mb-2">
               K29 IT - HUFLIT
             </div>
 
-            <p className="text-slate-500 text-[13px] leading-relaxed mb-6 px-3 font-medium">
+            <p className="text-slate-500 dark:text-slate-400 text-[13px] leading-relaxed mb-6 px-3 font-medium">
               &ldquo;Mình hy vọng công cụ này sẽ giúp ích được cho mọi người trong hành trình chinh phục tấm bằng đại học tại HUFLIT.&rdquo;
             </p>
 
             {/* Inset Grouped List (iOS / Apple Style) */}
-            <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-50/60 shadow-xs divide-y divide-slate-100">
+            <div className="overflow-hidden rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/60 shadow-xs divide-y divide-slate-100 dark:divide-slate-800">
               {/* Item 1: Nhật ký cập nhật (Ưu tiên số 1) */}
               <button
                 type="button"
                 onClick={() => setIsChangelogOpen(true)}
-                className="group flex w-full items-center gap-3 px-3.5 py-3 text-left transition-colors hover:bg-white active:bg-slate-100/70 cursor-pointer"
+                className="group flex w-full items-center gap-3 px-3.5 py-3 text-left transition-colors hover:bg-white dark:hover:bg-slate-800/70 active:bg-slate-100/70 dark:active:bg-slate-800 cursor-pointer"
               >
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 border border-indigo-100/70 transition-transform group-hover:scale-105">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-100/70 dark:border-indigo-500/25 transition-transform group-hover:scale-105">
                   <Sparkles className="h-4 w-4" />
                 </div>
                 <div className="flex flex-1 items-center justify-between gap-2 min-w-0 pr-0.5">
-                  <span className="text-xs sm:text-sm font-semibold text-slate-800 group-hover:text-indigo-600 transition-colors">
+                  <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                     Nhật ký cập nhật
                   </span>
-                  <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-indigo-100/80 text-indigo-700 border border-indigo-200/60 shrink-0">
+                  <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-indigo-100/80 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-500/30 shrink-0">
                     {latest.version}
                   </span>
                 </div>
-                <ChevronRight className="h-4 w-4 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
+                <ChevronRight className="h-4 w-4 text-slate-400 dark:text-slate-500 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 group-hover:translate-x-0.5 transition-all" />
               </button>
 
               {/* Item 2: Góp ý tính năng */}
               <button
                 type="button"
                 onClick={() => setIsFeedbackOpen(true)}
-                className="group flex w-full items-center gap-3 px-3.5 py-3 text-left transition-colors hover:bg-white active:bg-slate-100/70 cursor-pointer"
+                className="group flex w-full items-center gap-3 px-3.5 py-3 text-left transition-colors hover:bg-white dark:hover:bg-slate-800/70 active:bg-slate-100/70 dark:active:bg-slate-800 cursor-pointer"
               >
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 border border-emerald-100/70 transition-transform group-hover:scale-105">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-100/70 dark:border-emerald-500/25 transition-transform group-hover:scale-105">
                   <Lightbulb className="h-4 w-4" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <span className="text-xs sm:text-sm font-semibold text-slate-800 group-hover:text-emerald-600 transition-colors">
+                  <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                     Góp ý tính năng
                   </span>
                 </div>
-                <ChevronRight className="h-4 w-4 text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all" />
+                <ChevronRight className="h-4 w-4 text-slate-400 dark:text-slate-500 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 group-hover:translate-x-0.5 transition-all" />
               </button>
 
               {/* Item 3: Mở trang tính điểm GPA cũ (Công cụ cũ) */}
               <a
                 href={`${basePath}/legacy/index.html`}
-                className="group flex w-full items-center gap-3 px-3.5 py-3 text-left transition-colors hover:bg-white active:bg-slate-100/70 cursor-pointer"
+                className="group flex w-full items-center gap-3 px-3.5 py-3 text-left transition-colors hover:bg-white dark:hover:bg-slate-800/70 active:bg-slate-100/70 dark:active:bg-slate-800 cursor-pointer"
               >
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600 border border-blue-100/70 transition-transform group-hover:scale-105">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-100/70 dark:border-blue-500/25 transition-transform group-hover:scale-105">
                   <History className="h-4 w-4" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <span className="text-xs sm:text-sm font-semibold text-slate-700 group-hover:text-blue-600 transition-colors">
+                  <span className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                     Mở trang tính điểm GPA cũ
                   </span>
                 </div>
-                <ChevronRight className="h-4 w-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all" />
+                <ChevronRight className="h-4 w-4 text-slate-400 dark:text-slate-500 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-0.5 transition-all" />
               </a>
 
               {/* Item 4: Chính sách bảo mật */}
               <Link
                 href="/privacy"
                 onClick={() => setIsOpen(false)}
-                className="group flex w-full items-center gap-3 px-3.5 py-3 text-left transition-colors hover:bg-white active:bg-slate-100/70 cursor-pointer"
+                className="group flex w-full items-center gap-3 px-3.5 py-3 text-left transition-colors hover:bg-white dark:hover:bg-slate-800/70 active:bg-slate-100/70 dark:active:bg-slate-800 cursor-pointer"
               >
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-sky-600 border border-sky-100/70 transition-transform group-hover:scale-105">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-50 dark:bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-100/70 dark:border-sky-500/25 transition-transform group-hover:scale-105">
                   <ShieldCheck className="h-4 w-4" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <span className="text-xs sm:text-sm font-semibold text-slate-700 group-hover:text-sky-600 transition-colors">
+                  <span className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
                     Chính sách bảo mật
                   </span>
                 </div>
-                <ChevronRight className="h-4 w-4 text-slate-400 group-hover:text-sky-600 group-hover:translate-x-0.5 transition-all" />
+                <ChevronRight className="h-4 w-4 text-slate-400 dark:text-slate-500 group-hover:text-sky-600 dark:group-hover:text-sky-400 group-hover:translate-x-0.5 transition-all" />
               </Link>
             </div>
 

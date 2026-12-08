@@ -61,11 +61,11 @@ function SectionHeading({
   title: string;
 }) {
   return (
-    <div className="flex items-center gap-2.5 sm:gap-3.5 border-b border-slate-100 pb-3.5">
+    <div className="flex items-center gap-2.5 sm:gap-3.5 border-b border-slate-100 dark:border-slate-800 pb-3.5">
       <span className="inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-lg bg-blue-600 px-2 text-[11px] font-extrabold tracking-wide text-white shadow-xs">
         {number}
       </span>
-      <h2 className="text-[15px] sm:text-lg font-extrabold tracking-tight text-slate-900 leading-snug">
+      <h2 className="text-[15px] sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-slate-100 leading-snug">
         {title}
       </h2>
     </div>
@@ -80,8 +80,8 @@ function SubSectionHeading({
   title: string;
 }) {
   return (
-    <h3 className="text-sm sm:text-base font-bold text-slate-800 flex items-baseline gap-2">
-      <span className="font-mono text-xs sm:text-sm font-bold text-blue-600 shrink-0">
+    <h3 className="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-200 flex items-baseline gap-2">
+      <span className="font-mono text-xs sm:text-sm font-bold text-blue-600 dark:text-blue-400 shrink-0">
         {code}
       </span>
       <span>{title}</span>
@@ -95,9 +95,9 @@ function BulletList({ items }: { items: string[] }) {
       {items.map((item) => (
         <li
           key={item}
-          className="flex items-start gap-2.5 text-sm sm:text-[15px] leading-relaxed text-slate-600"
+          className="flex items-start gap-2.5 text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300"
         >
-          <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-blue-500" />
+          <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-blue-500 dark:text-blue-400" />
           <span>{item}</span>
         </li>
       ))}
@@ -107,7 +107,7 @@ function BulletList({ items }: { items: string[] }) {
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 text-slate-900 py-6 sm:py-10 px-4 sm:px-6">
+    <main className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-background dark:via-background dark:to-background text-slate-900 dark:text-slate-100 py-6 sm:py-10 px-4 sm:px-6">
       <div className="max-w-3xl mx-auto space-y-6">
         {/* Top Navigation Bar */}
         <nav
@@ -116,18 +116,18 @@ export default function PrivacyPolicyPage() {
         >
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 shadow-xs hover:bg-slate-100 hover:text-slate-900 transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 shadow-xs dark:shadow-none hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             Quay lại ứng dụng
           </Link>
-          <span className="text-xs sm:text-sm font-bold tracking-tight text-slate-500">
+          <span className="text-xs sm:text-sm font-bold tracking-tight text-slate-500 dark:text-slate-400">
             HUFLIT GPA Strategist
           </span>
         </nav>
 
         {/* Main Policy Document */}
-        <article className="rounded-3xl border border-slate-200/90 bg-white shadow-sm overflow-hidden">
+        <article className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-card shadow-sm dark:shadow-none overflow-hidden">
           {/* Document Header */}
           <header className="bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 px-6 py-8 sm:px-10 sm:py-10 text-white space-y-4">
             <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-semibold text-blue-200">
@@ -171,17 +171,17 @@ export default function PrivacyPolicyPage() {
                 return (
                   <div
                     key={item.title}
-                    className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 space-y-2.5"
+                    className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-4 space-y-2.5"
                   >
                     <div className="flex items-center gap-2.5">
-                      <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-100/90 text-blue-600">
+                      <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-100/90 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400">
                         <Icon className="h-4 w-4" />
                       </div>
-                      <h2 className="text-[13px] sm:text-sm font-bold text-slate-900 leading-snug">
+                      <h2 className="text-[13px] sm:text-sm font-bold text-slate-900 dark:text-slate-100 leading-snug">
                         {item.title}
                       </h2>
                     </div>
-                    <p className="text-xs leading-relaxed text-slate-600">
+                    <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                       {item.description}
                     </p>
                   </div>
@@ -192,10 +192,10 @@ export default function PrivacyPolicyPage() {
             {/* Table of Contents */}
             <nav
               aria-label="Mục lục chính sách bảo mật"
-              className="rounded-2xl border border-slate-200/80 bg-slate-50/50 p-4 sm:p-5 space-y-3"
+              className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 p-4 sm:p-5 space-y-3"
             >
-              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-500">
-                <FileText className="h-3.5 w-3.5 text-blue-600" />
+              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <FileText className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
                 Mục lục nội dung
               </div>
               <ol className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -203,9 +203,9 @@ export default function PrivacyPolicyPage() {
                   <li key={entry.id}>
                     <a
                       href={`#${entry.id}`}
-                      className="flex items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-medium text-slate-700 hover:bg-white hover:text-blue-600 transition-colors"
+                      className="flex items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                     >
-                      <span className="font-mono text-[11px] font-bold text-blue-600">
+                      <span className="font-mono text-[11px] font-bold text-blue-600 dark:text-blue-400">
                         {entry.num}
                       </span>
                       <span className="truncate">{entry.title}</span>
@@ -225,7 +225,7 @@ export default function PrivacyPolicyPage() {
               <div className="space-y-5 pl-0 sm:pl-2">
                 <div className="space-y-2.5">
                   <SubSectionHeading code="1.1" title="Phạm vi áp dụng" />
-                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600">
+                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
                     Chính sách bảo mật này áp dụng cho toàn bộ người dùng sử dụng{" "}
                     <strong>HUFLIT GPA Strategist</strong> trên trình duyệt web, ứng dụng
                     web cài đặt (PWA) và ứng dụng di động Android chính thức.
@@ -234,7 +234,7 @@ export default function PrivacyPolicyPage() {
 
                 <div className="space-y-2.5">
                   <SubSectionHeading code="1.2" title="Nguyên tắc bảo mật cốt lõi" />
-                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600">
+                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
                     Ứng dụng được thiết kế theo triết lý ưu tiên quyền riêng tư
                     (Privacy-by-Design): mọi tác vụ tính toán GPA, phân tích môn học lại
                     và lập lộ trình học tập đều diễn ra trực tiếp trên thiết bị của bạn
@@ -257,7 +257,7 @@ export default function PrivacyPolicyPage() {
                     code="2.1"
                     title="Dữ liệu người dùng chủ động nhập"
                   />
-                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600">
+                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
                     Trong quá trình sử dụng, bạn có thể nhập hoặc dán từ cổng thông tin
                     sinh viên các dữ liệu phục vụ tính toán học vụ, bao gồm:
                   </p>
@@ -275,7 +275,7 @@ export default function PrivacyPolicyPage() {
                     code="2.2"
                     title="Cơ chế lưu trữ cục bộ trên thiết bị"
                   />
-                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600">
+                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
                     Toàn bộ dữ liệu nêu trên được lưu trữ cục bộ ngay trong bộ nhớ trình
                     duyệt hoặc vùng lưu trữ riêng của ứng dụng trên điện thoại. Nhờ cơ chế
                     này, ứng dụng hoạt động ổn định ngay cả khi không có kết nối Internet
@@ -288,7 +288,7 @@ export default function PrivacyPolicyPage() {
                     code="2.3"
                     title="Dữ liệu chúng tôi không thu thập"
                   />
-                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600">
+                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
                     HUFLIT GPA Strategist cam kết <strong>không</strong> thu thập, lưu trữ
                     trên máy chủ, mua bán hoặc chia sẻ các thông tin sau:
                   </p>
@@ -316,7 +316,7 @@ export default function PrivacyPolicyPage() {
                     code="3.1"
                     title="Cơ chế tạo liên kết trực tiếp trên thiết bị"
                   />
-                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600">
+                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
                     Khi bạn chủ động sử dụng tính năng chia sẻ lộ trình GPA, ứng dụng chỉ
                     mã hóa thông số tóm tắt (GPA hiện tại, số tín chỉ, mục tiêu và các môn
                     cải thiện) thành một đoạn văn bản ngắn gắn trực tiếp vào đường dẫn chia
@@ -329,7 +329,7 @@ export default function PrivacyPolicyPage() {
                     code="3.2"
                     title="Lưu ý dành cho người dùng khi chia sẻ"
                   />
-                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600">
+                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
                     Bất kỳ ai nhận được đường dẫn chia sẻ đều có thể xem nội dung lộ trình
                     mã hóa trong liên kết đó. Vì vậy, bạn chỉ nên gửi liên kết cho bạn bè
                     hoặc cố vấn học tập đáng tin cậy.
@@ -351,7 +351,7 @@ export default function PrivacyPolicyPage() {
                     code="4.1"
                     title="Thống kê lượt truy cập ẩn danh"
                   />
-                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600">
+                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
                     Ứng dụng sử dụng dịch vụ thống kê tôn trọng quyền riêng tư{" "}
                     <strong>GoatCounter</strong> và <strong>Cloudflare Web Analytics</strong>{" "}
                     chỉ để đếm tổng lượt truy cập ẩn danh và theo dõi mức độ ổn định của
@@ -365,7 +365,7 @@ export default function PrivacyPolicyPage() {
                     code="4.2"
                     title="Quyền truy cập hệ thống trên Android"
                   />
-                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600">
+                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
                     Phiên bản Android tuân thủ nguyên tắc cấp quyền tối thiểu:
                   </p>
                   <BulletList
@@ -391,7 +391,7 @@ export default function PrivacyPolicyPage() {
                     code="5.1"
                     title="Chỉnh sửa và xóa toàn bộ dữ liệu"
                   />
-                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600">
+                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
                     Vì dữ liệu nằm hoàn toàn trên thiết bị của bạn, bạn có toàn quyền sửa
                     đổi hoặc xóa sạch bất cứ lúc nào bằng cách sử dụng nút đặt lại dữ liệu
                     trong ứng dụng, xóa dữ liệu trình duyệt, hoặc gỡ cài đặt / xóa dữ liệu
@@ -404,7 +404,7 @@ export default function PrivacyPolicyPage() {
                     code="5.2"
                     title="Đối tượng sử dụng phù hợp"
                   />
-                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600">
+                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
                     Ứng dụng hướng đến sinh viên đại học và người học từ 13 tuổi trở lên,
                     không hướng tới trẻ em dưới 13 tuổi và không thu thập bất kỳ dữ liệu
                     cá nhân nào từ nhóm đối tượng này.
@@ -426,7 +426,7 @@ export default function PrivacyPolicyPage() {
                     code="6.1"
                     title="Thay đổi nội dung chính sách"
                   />
-                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600">
+                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
                     Chính sách này có thể được điều chỉnh khi ứng dụng bổ sung tính năng
                     mới. Mọi thay đổi sẽ được cập nhật trực tiếp tại trang này kèm ngày
                     hiệu lực mới nhất ở phần đầu tài liệu.
@@ -438,14 +438,14 @@ export default function PrivacyPolicyPage() {
                     code="6.2"
                     title="Kênh liên hệ chính thức"
                   />
-                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600">
+                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
                     Nếu bạn có câu hỏi, phản hồi hoặc yêu cầu hỗ trợ liên quan đến quyền
                     riêng tư, vui lòng liên hệ trực tiếp với nhà phát triển qua địa chỉ
                     email hỗ trợ chính thức:
                   </p>
                   <a
                     href="mailto:leutiendung.hht@gmail.com"
-                    className="inline-flex items-center gap-2.5 rounded-xl border border-blue-200 bg-blue-50/70 px-4 py-2.5 text-sm font-semibold text-blue-700 hover:bg-blue-100/70 transition-colors break-all"
+                    className="inline-flex items-center gap-2.5 rounded-xl border border-blue-200 dark:border-blue-500/30 bg-blue-50/70 dark:bg-blue-500/15 px-4 py-2.5 text-sm font-semibold text-blue-700 dark:text-blue-300 hover:bg-blue-100/70 dark:hover:bg-blue-500/25 transition-colors break-all"
                   >
                     <Mail className="h-4 w-4 shrink-0" />
                     <span>leutiendung.hht@gmail.com</span>
@@ -457,49 +457,49 @@ export default function PrivacyPolicyPage() {
             {/* Appendix: English Summary */}
             <section
               id="english-summary"
-              className="scroll-mt-6 rounded-2xl border border-slate-200 bg-slate-50/80 p-5 sm:p-6 space-y-4"
+              className="scroll-mt-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/50 p-5 sm:p-6 space-y-4"
             >
-              <div className="flex items-center gap-2.5 border-b border-slate-200/70 pb-3">
-                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-100/80 text-blue-600">
+              <div className="flex items-center gap-2.5 border-b border-slate-200/70 dark:border-slate-800 pb-3">
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-100/80 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400">
                   <Globe className="h-4 w-4" />
                 </div>
-                <h2 className="text-[15px] sm:text-base font-extrabold tracking-tight text-slate-900">
+                <h2 className="text-[15px] sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
                   English Privacy Summary
                 </h2>
-                <span className="ml-auto rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-500 shrink-0">
+                <span className="ml-auto rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 shrink-0">
                   EN
                 </span>
               </div>
 
-              <p className="text-xs sm:text-sm leading-relaxed text-slate-600">
+              <p className="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                 <strong>HUFLIT GPA Strategist</strong> operates on a local-first privacy
                 model. Your academic records stay directly under your control on your
                 device.
               </p>
 
               <ul className="space-y-2">
-                <li className="flex items-start gap-2 text-xs sm:text-sm leading-relaxed text-slate-600">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-500" />
+                <li className="flex items-start gap-2 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-500 dark:text-blue-400" />
                   <span>
                     All courses, grades, roadmaps, and study notes are stored locally on
                     your device and never uploaded to our servers.
                   </span>
                 </li>
-                <li className="flex items-start gap-2 text-xs sm:text-sm leading-relaxed text-slate-600">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-500" />
+                <li className="flex items-start gap-2 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-500 dark:text-blue-400" />
                   <span>
                     We do not collect, sell, or share personal data, display third-party
                     ads, or request sensitive Android permissions.
                   </span>
                 </li>
-                <li className="flex items-start gap-2 text-xs sm:text-sm leading-relaxed text-slate-600">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-500" />
+                <li className="flex items-start gap-2 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-500 dark:text-blue-400" />
                   <span>
                     Anonymous visit counts use cookie-free GoatCounter and Cloudflare Web
                     Analytics. For support, contact{" "}
                     <a
                       href="mailto:leutiendung.hht@gmail.com"
-                      className="font-semibold text-blue-600 hover:underline break-all"
+                      className="font-semibold text-blue-600 dark:text-blue-400 hover:underline break-all"
                     >
                       leutiendung.hht@gmail.com
                     </a>
@@ -508,13 +508,13 @@ export default function PrivacyPolicyPage() {
                 </li>
               </ul>
 
-              <div className="flex flex-wrap gap-2 pt-3 border-t border-slate-200/70">
-                <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600">
-                  <Lock className="h-3 w-3 text-blue-600 shrink-0" />
+              <div className="flex flex-wrap gap-2 pt-3 border-t border-slate-200/70 dark:border-slate-800">
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                  <Lock className="h-3 w-3 text-blue-600 dark:text-blue-400 shrink-0" />
                   Zero personal data collection
                 </span>
-                <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600">
-                  <HardDrive className="h-3 w-3 text-blue-600 shrink-0" />
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                  <HardDrive className="h-3 w-3 text-blue-600 dark:text-blue-400 shrink-0" />
                   Local on-device storage
                 </span>
               </div>

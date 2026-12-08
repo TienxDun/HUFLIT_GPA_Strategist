@@ -6,7 +6,7 @@ export function getUrlPreview(url: string) {
   const fallback = {
     host: "liên kết nguồn",
     label: "Website",
-    tone: "bg-slate-50 text-slate-600 border-slate-200",
+    tone: "bg-slate-50 text-slate-600 border-slate-200 dark:bg-slate-800/80 dark:text-slate-300 dark:border-slate-700",
     accent: "from-slate-700/80 to-slate-500/65",
   };
 

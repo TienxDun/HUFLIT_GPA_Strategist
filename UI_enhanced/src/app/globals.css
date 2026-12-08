@@ -49,6 +49,7 @@
 }
 
 :root {
+  color-scheme: light;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -90,37 +91,38 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  color-scheme: dark;
+  --background: oklch(0.165 0.022 258);
+  --foreground: oklch(0.91 0.012 255);
+  --card: oklch(0.205 0.022 258);
+  --card-foreground: oklch(0.91 0.012 255);
+  --popover: oklch(0.235 0.024 258);
+  --popover-foreground: oklch(0.91 0.012 255);
+  --primary: oklch(0.68 0.16 255);
+  --primary-foreground: oklch(0.16 0.02 258);
+  --secondary: oklch(0.26 0.022 258);
+  --secondary-foreground: oklch(0.88 0.014 255);
+  --muted: oklch(0.26 0.022 258);
+  --muted-foreground: oklch(0.70 0.02 255);
+  --accent: oklch(0.28 0.025 258);
+  --accent-foreground: oklch(0.91 0.012 255);
+  --destructive: oklch(0.65 0.19 22);
+  --border: oklch(0.70 0.02 255 / 14%);
+  --input: oklch(0.70 0.02 255 / 22%);
+  --ring: oklch(0.62 0.16 255);
+  --chart-1: oklch(0.68 0.16 255);
+  --chart-2: oklch(0.66 0.14 165);
+  --chart-3: oklch(0.74 0.14 80);
+  --chart-4: oklch(0.65 0.16 290);
+  --chart-5: oklch(0.65 0.18 22);
+  --sidebar: oklch(0.205 0.022 258);
+  --sidebar-foreground: oklch(0.91 0.012 255);
+  --sidebar-primary: oklch(0.68 0.16 255);
+  --sidebar-primary-foreground: oklch(0.16 0.02 258);
+  --sidebar-accent: oklch(0.26 0.022 258);
+  --sidebar-accent-foreground: oklch(0.91 0.012 255);
+  --sidebar-border: oklch(0.70 0.02 255 / 14%);
+  --sidebar-ring: oklch(0.62 0.16 255);
 }
 
 @layer base {
@@ -163,6 +165,38 @@
   }
   to {
     transform: translateX(100%);
+  }
+}
+
+/* Theme toggle: circular reveal from the clicked point (View Transitions).
+   --theme-reveal-x/y/r are set by ThemeToggle right before the transition. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Descendants are hidden under the snapshots during the switch, so their
+   color transitions only cost paint time — disable them while it runs. */
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition: none !important;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  clip-path: circle(
+    0px at var(--theme-reveal-x, 50%) var(--theme-reveal-y, 50%)
+  );
+}
+
+@keyframes theme-reveal {
+  to {
+    clip-path: circle(
+      var(--theme-reveal-r, 150vmax) at var(--theme-reveal-x, 50%)
+        var(--theme-reveal-y, 50%)
+    );
   }
 }
 
@@ -245,7 +279,12 @@ summary {
 .custom-scrollbar,
 .custom-study-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+  scrollbar-color: rgba(100, 116, 139, 0.28) transparent;
+}
+
+.dark .custom-scrollbar,
+.dark .custom-study-scroll {
+  scrollbar-color: rgba(148, 163, 184, 0.24) transparent;
 }
 
 .custom-scrollbar::-webkit-scrollbar,
@@ -261,14 +300,24 @@ summary {
 
 .custom-scrollbar::-webkit-scrollbar-thumb,
 .custom-study-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(100, 116, 139, 0.25);
   border-radius: 9999px;
-  backdrop-filter: blur(8px);
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover,
 .custom-study-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(100, 116, 139, 0.45);
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb,
+.dark .custom-study-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover,
+.dark .custom-study-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.42);
 }
 
 .custom-scrollbar::-webkit-scrollbar-button,
@@ -578,6 +627,17 @@ summary {
   gap: 0.75rem !important;
 }
 
+.dark [data-sonner-toaster] [data-sonner-toast] {
+  background: rgba(23, 34, 54, 0.96) !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  color: #e2e8f0 !important;
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(148, 163, 184, 0.08) inset !important;
+}
+
+.dark [data-sonner-toaster] [data-sonner-toast] [data-title] {
+  color: #e2e8f0 !important;
+}
+
 [data-sonner-toaster] [data-sonner-toast] [data-icon] {
   margin-top: 0 !important;
   display: flex !important;
@@ -624,4 +684,3 @@ summary {
 [data-sonner-toaster] [data-sonner-toast][data-type="warning"] [data-icon] {
   color: #fbbf24 !important;
 }
-

@@ -29,14 +29,14 @@ export const GoalSetupCard = memo(({ state, actions, computed, expandedSteps, on
 
 
   return (
-    <Card className="border-slate-200 bg-white shadow-xl shadow-blue-500/5 rounded-3xl overflow-hidden border gap-0 py-0">
-      <CardHeader className="py-2.5 px-4 border-b border-slate-200 bg-slate-50/50">
+    <Card className="border-slate-200 dark:border-slate-800 bg-white dark:bg-card shadow-xl shadow-blue-500/5 dark:shadow-none rounded-3xl overflow-hidden border gap-0 py-0">
+      <CardHeader className="py-2.5 px-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="hidden xs:flex bg-blue-50/50 backdrop-blur-sm p-1.5 rounded-lg border border-blue-100/50 shadow-sm shrink-0">
-              <Compass className="h-4 w-4 text-blue-600" />
+            <div className="hidden xs:flex bg-blue-50/50 dark:bg-blue-500/15 backdrop-blur-sm p-1.5 rounded-lg border border-blue-100/50 dark:border-blue-500/25 shadow-sm dark:shadow-none shrink-0">
+              <Compass className="h-4 w-4 text-blue-600 dark:text-blue-400" />
             </div>
-            <CardTitle className="text-[13px] sm:text-sm text-slate-800 font-bold tracking-tight whitespace-nowrap overflow-hidden text-ellipsis">
+            <CardTitle className="text-[13px] sm:text-sm text-slate-800 dark:text-slate-100 font-bold tracking-tight whitespace-nowrap overflow-hidden text-ellipsis">
               Thiết lập mục tiêu
             </CardTitle>
           </div>
@@ -49,7 +49,7 @@ export const GoalSetupCard = memo(({ state, actions, computed, expandedSteps, on
                   e.stopPropagation();
                   onShare();
                 }}
-                className="sm:hidden h-7 text-[9px] font-black uppercase tracking-widest text-blue-600 bg-white border-blue-100/50 hover:bg-blue-50 hover:text-blue-700 transition-all rounded-xl px-2 gap-1.5 active:scale-95 shadow-sm"
+                className="sm:hidden h-7 text-[9px] font-black uppercase tracking-widest text-blue-600 dark:text-blue-400 bg-white dark:bg-slate-800/80 border-blue-100/50 dark:border-blue-500/30 hover:bg-blue-50 dark:hover:bg-blue-500/15 hover:text-blue-700 dark:hover:text-blue-300 transition-all rounded-xl px-2 gap-1.5 active:scale-95 shadow-sm dark:shadow-none"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-share2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
                 <span>Chia sẻ</span>
@@ -60,7 +60,7 @@ export const GoalSetupCard = memo(({ state, actions, computed, expandedSteps, on
               variant="outline"
               size="sm"
               onClick={onToggleAll}
-              className="h-7 text-[9px] font-black uppercase tracking-[0.05em] text-slate-500 bg-white border-slate-200 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 transition-all rounded-xl px-2 gap-1 active:scale-95 shadow-sm"
+              className="h-7 text-[9px] font-black uppercase tracking-[0.05em] text-slate-500 dark:text-slate-300 bg-white dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 hover:bg-blue-50 dark:hover:bg-blue-500/15 hover:text-blue-600 dark:hover:text-blue-300 hover:border-blue-200 dark:hover:border-blue-500/40 transition-all rounded-xl px-2 gap-1 active:scale-95 shadow-sm dark:shadow-none"
             >
               {isAnyExpanded ? (
                 <>
@@ -207,17 +207,17 @@ const StartingPointStep = memo(({ currentGPA, currentCredits, onGPAChange, onCre
   };
 
   return (
-    <div className={`bg-white border border-slate-100 rounded-[1.5rem] shadow-sm relative z-10 transition-all duration-300 overflow-hidden ${isExpanded ? "p-2.5" : "p-2.5"}`}>
+    <div className={`bg-white dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-[1.5rem] shadow-sm dark:shadow-none relative z-10 transition-all duration-300 overflow-hidden ${isExpanded ? "p-2.5" : "p-2.5"}`}>
       <div
         className="flex items-center justify-between cursor-pointer hover:opacity-80 transition-opacity"
         onClick={onToggle}
       >
         <div className="flex items-center gap-2.5 overflow-hidden shrink">
-          <div className={`flex items-center justify-center w-6 h-6 rounded-full shadow-md shrink-0 border transition-all duration-300 ${isExpanded ? "bg-gradient-to-br from-blue-500 to-blue-600 text-white shadow-blue-500/20 border-blue-400/50" : "bg-blue-50/80 text-blue-500 border-blue-100 shadow-none"}`}>
+          <div className={`flex items-center justify-center w-6 h-6 rounded-full shadow-md shrink-0 border transition-all duration-300 ${isExpanded ? "bg-gradient-to-br from-blue-500 to-blue-600 text-white shadow-blue-500/20 border-blue-400/50" : "bg-blue-50/80 dark:bg-blue-500/15 text-blue-500 dark:text-blue-400 border-blue-100 dark:border-blue-500/25 shadow-none"}`}>
             <span className="text-xs font-black">1</span>
           </div>
           <div className="flex items-center gap-2 min-w-0">
-            <Label className={`text-[11px] font-bold uppercase tracking-wider whitespace-nowrap truncate cursor-pointer transition-colors duration-300 ${isExpanded ? "text-slate-700" : "text-slate-500"}`}>
+            <Label className={`text-[11px] font-bold uppercase tracking-wider whitespace-nowrap truncate cursor-pointer transition-colors duration-300 ${isExpanded ? "text-slate-700 dark:text-slate-200" : "text-slate-500 dark:text-slate-400"}`}>
               Dữ liệu tích lũy
             </Label>
           </div>
@@ -227,7 +227,7 @@ const StartingPointStep = memo(({ currentGPA, currentCredits, onGPAChange, onCre
             <motion.span 
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="text-[9px] font-black text-blue-600 bg-blue-50/50 px-2 py-1 rounded-lg border border-blue-100/30 whitespace-nowrap shadow-sm"
+              className="text-[9px] font-black text-blue-600 dark:text-blue-300 bg-blue-50/50 dark:bg-blue-500/15 px-2 py-1 rounded-lg border border-blue-100/30 dark:border-blue-500/25 whitespace-nowrap shadow-sm dark:shadow-none"
             >
               {currentGPA.toFixed(2)} GPA • {currentCredits} TC
             </motion.span>
@@ -245,14 +245,14 @@ const StartingPointStep = memo(({ currentGPA, currentCredits, onGPAChange, onCre
                     duration: 2000,
                   });
                 }}
-                className="h-7 text-[8px] font-black text-blue-600 uppercase tracking-wider hover:bg-blue-50 rounded-xl px-2 gap-1 border border-blue-100/50 shrink-0"
+                className="h-7 text-[8px] font-black text-blue-600 dark:text-blue-400 uppercase tracking-wider hover:bg-blue-50 dark:hover:bg-blue-500/15 rounded-xl px-2 gap-1 border border-blue-100/50 dark:border-blue-500/25 shrink-0"
               >
                 <RefreshCcw className="h-2.5 w-2.5" strokeWidth={3} />
               </Button>
-              <ChevronUp className="h-3 w-3 text-slate-300" />
+              <ChevronUp className="h-3 w-3 text-slate-300 dark:text-slate-500" />
             </div>
           ) : (
-            <ChevronDown className="h-3 w-3 text-slate-300" />
+            <ChevronDown className="h-3 w-3 text-slate-300 dark:text-slate-500" />
           )}
         </div>
       </div>
@@ -266,7 +266,7 @@ const StartingPointStep = memo(({ currentGPA, currentCredits, onGPAChange, onCre
             transition={{ duration: 0.3, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <div className="grid grid-cols-2 gap-3 bg-slate-50/50 p-2.5 rounded-2xl border border-slate-100/50">
+            <div className="grid grid-cols-2 gap-3 bg-slate-50/50 dark:bg-slate-800/40 p-2.5 rounded-2xl border border-slate-100/50 dark:border-slate-800">
               <div className="space-y-1.5">
                 <Input
                   type="text"
@@ -279,9 +279,9 @@ const StartingPointStep = memo(({ currentGPA, currentCredits, onGPAChange, onCre
                   onBlur={handleGpaBlur}
                   onChange={e => handleGpaChange(e.target.value)}
                   placeholder="0.00"
-                  className="h-9 text-[13px] font-black text-blue-600 bg-white border-slate-200 rounded-xl focus:ring-blue-500/20 text-center"
+                  className="h-9 text-[13px] font-black text-blue-600 dark:text-blue-400 bg-white dark:bg-slate-900/80 border-slate-200 dark:border-slate-700 rounded-xl focus:ring-blue-500/20 text-center"
                 />
-                <div className="text-[9px] font-bold text-slate-400 text-center uppercase tracking-wider leading-tight">Điểm GPA hiện tại</div>
+                <div className="text-[9px] font-bold text-slate-400 dark:text-slate-500 text-center uppercase tracking-wider leading-tight">Điểm GPA hiện tại</div>
               </div>
               <div className="space-y-1.5">
                 <Input
@@ -295,9 +295,9 @@ const StartingPointStep = memo(({ currentGPA, currentCredits, onGPAChange, onCre
                   onBlur={handleCreditsBlur}
                   onChange={e => handleCreditsChange(e.target.value)}
                   placeholder="0"
-                  className="h-9 text-[13px] font-black text-blue-600 bg-white border-slate-200 rounded-xl focus:ring-blue-500/20 text-center"
+                  className="h-9 text-[13px] font-black text-blue-600 dark:text-blue-400 bg-white dark:bg-slate-900/80 border-slate-200 dark:border-slate-700 rounded-xl focus:ring-blue-500/20 text-center"
                 />
-                <div className="text-[9px] font-bold text-slate-400 text-center uppercase tracking-wider leading-tight">Số tín chỉ tích lũy</div>
+                <div className="text-[9px] font-bold text-slate-400 dark:text-slate-500 text-center uppercase tracking-wider leading-tight">Số tín chỉ tích lũy</div>
               </div>
             </div>
           </motion.div>
@@ -355,16 +355,16 @@ const TargetGPAStep = memo(({ targetGPA, onSelect, isExpanded, onToggle }: Targe
   };
 
   return (
-    <div className={`bg-blue-50/30 border border-blue-100/50 rounded-[1.5rem] shadow-sm relative z-10 transition-all duration-300 overflow-hidden ${isExpanded ? "p-2.5" : "p-2.5"}`}>
+    <div className={`bg-blue-50/30 dark:bg-blue-500/10 border border-blue-100/50 dark:border-blue-500/20 rounded-[1.5rem] shadow-sm dark:shadow-none relative z-10 transition-all duration-300 overflow-hidden ${isExpanded ? "p-2.5" : "p-2.5"}`}>
       <div
         className="flex items-center justify-between cursor-pointer hover:opacity-80 transition-opacity"
         onClick={onToggle}
       >
         <div className="flex items-center gap-2.5">
-          <div className={`flex items-center justify-center w-6 h-6 rounded-full shadow-md shrink-0 border transition-all duration-300 ${isExpanded ? "bg-gradient-to-br from-blue-500 to-blue-600 text-white shadow-blue-500/20 border-blue-400/50" : "bg-blue-50/80 text-blue-500 border-blue-100 shadow-none"}`}>
+          <div className={`flex items-center justify-center w-6 h-6 rounded-full shadow-md shrink-0 border transition-all duration-300 ${isExpanded ? "bg-gradient-to-br from-blue-500 to-blue-600 text-white shadow-blue-500/20 border-blue-400/50" : "bg-blue-50/80 dark:bg-blue-500/15 text-blue-500 dark:text-blue-400 border-blue-100 dark:border-blue-500/25 shadow-none"}`}>
             <span className="text-xs font-black">2</span>
           </div>
-          <Label className={`text-[11px] font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer transition-colors duration-300 ${isExpanded ? "text-slate-700" : "text-slate-500"}`}>
+          <Label className={`text-[11px] font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer transition-colors duration-300 ${isExpanded ? "text-slate-700 dark:text-slate-200" : "text-slate-500 dark:text-slate-400"}`}>
             Mục tiêu mong muốn
           </Label>
         </div>
@@ -373,12 +373,12 @@ const TargetGPAStep = memo(({ targetGPA, onSelect, isExpanded, onToggle }: Targe
             <motion.span 
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="text-[9px] font-black text-blue-600 bg-white/80 px-2 py-1 rounded-lg border border-blue-100/30 whitespace-nowrap shadow-sm"
+              className="text-[9px] font-black text-blue-600 dark:text-blue-300 bg-white/80 dark:bg-blue-500/15 px-2 py-1 rounded-lg border border-blue-100/30 dark:border-blue-500/25 whitespace-nowrap shadow-sm dark:shadow-none"
             >
               {targetGPA.toFixed(2)} GPA
             </motion.span>
           )}
-          {isExpanded ? <ChevronUp className="h-3 w-3 text-blue-300" /> : <ChevronDown className="h-3 w-3 text-blue-300" />}
+          {isExpanded ? <ChevronUp className="h-3 w-3 text-blue-300 dark:text-blue-400/70" /> : <ChevronDown className="h-3 w-3 text-blue-300 dark:text-blue-400/70" />}
         </div>
       </div>
 
@@ -391,7 +391,7 @@ const TargetGPAStep = memo(({ targetGPA, onSelect, isExpanded, onToggle }: Targe
             transition={{ duration: 0.3, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <div className="bg-white/60 p-2 pt-3.5 rounded-2xl border border-blue-100/30 space-y-3">
+            <div className="bg-white/60 dark:bg-slate-900/50 p-2 pt-3.5 rounded-2xl border border-blue-100/30 dark:border-blue-500/20 space-y-3">
               <div className="relative group">
                 <Input
                   type="text"
@@ -404,19 +404,19 @@ const TargetGPAStep = memo(({ targetGPA, onSelect, isExpanded, onToggle }: Targe
                   onBlur={handleBlur}
                   onChange={e => handleInputChange(e.target.value)}
                   placeholder="GPA mục tiêu"
-                  className="text-center text-lg font-black text-blue-700 bg-white border-2 border-blue-100 focus:ring-blue-500/20 rounded-xl h-10 shadow-sm transition-all group-hover:border-blue-200"
+                  className="text-center text-lg font-black text-blue-700 dark:text-blue-300 bg-white dark:bg-slate-900/90 border-2 border-blue-100 dark:border-blue-500/30 focus:ring-blue-500/20 rounded-xl h-10 shadow-sm dark:shadow-none transition-all group-hover:border-blue-200 dark:group-hover:border-blue-400/50"
                 />
-                <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-white px-2.5 py-0.5 rounded-full border border-blue-100 text-[9px] font-black text-blue-600 uppercase tracking-widest whitespace-nowrap pointer-events-none shadow-sm">GPA mục tiêu</div>
+                <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-white dark:bg-slate-800 px-2.5 py-0.5 rounded-full border border-blue-100 dark:border-blue-500/30 text-[9px] font-black text-blue-600 dark:text-blue-300 uppercase tracking-widest whitespace-nowrap pointer-events-none shadow-sm dark:shadow-none">GPA mục tiêu</div>
               </div>
 
-              <div className="grid grid-cols-4 h-8 bg-white/50 rounded-lg p-0.5 border border-slate-200/50">
+              <div className="grid grid-cols-4 h-8 bg-white/50 dark:bg-slate-800/70 rounded-lg p-0.5 border border-slate-200/50 dark:border-slate-700/70">
                 {GPA_MILESTONES.map(val => (
                   <button
                     key={val}
                     type="button"
                     className={`h-full text-[10px] font-black active:scale-95 transition-all duration-150 rounded-md cursor-pointer ${targetGPA === val
-                        ? "bg-white text-blue-600 shadow-sm"
-                        : "text-slate-400 hover:text-slate-600 hover:bg-white/30"
+                        ? "bg-white dark:bg-blue-600 text-blue-600 dark:text-white shadow-sm"
+                        : "text-slate-400 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-white/30 dark:hover:bg-slate-700/50"
                       }`}
                     onClick={(e) => {
                       e.stopPropagation();
@@ -487,16 +487,16 @@ const EffortPlanStep = memo(({ currentCredits, remainingCredits, onTotalChange, 
   };
 
   return (
-    <div className={`bg-white border border-slate-100 rounded-[1.5rem] shadow-sm relative z-10 transition-all duration-300 overflow-hidden ${isExpanded ? "p-2.5" : "p-2.5"}`}>
+    <div className={`bg-white dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-[1.5rem] shadow-sm dark:shadow-none relative z-10 transition-all duration-300 overflow-hidden ${isExpanded ? "p-2.5" : "p-2.5"}`}>
       <div
         className="flex items-center justify-between cursor-pointer hover:opacity-80 transition-opacity"
         onClick={onToggle}
       >
         <div className="flex items-center gap-2.5">
-          <div className={`flex items-center justify-center w-6 h-6 rounded-full shadow-md shrink-0 border transition-all duration-300 ${isExpanded ? "bg-gradient-to-br from-blue-500 to-blue-600 text-white shadow-blue-500/20 border-blue-400/50" : "bg-blue-50/80 text-blue-500 border-blue-100 shadow-none"}`}>
+          <div className={`flex items-center justify-center w-6 h-6 rounded-full shadow-md shrink-0 border transition-all duration-300 ${isExpanded ? "bg-gradient-to-br from-blue-500 to-blue-600 text-white shadow-blue-500/20 border-blue-400/50" : "bg-blue-50/80 dark:bg-blue-500/15 text-blue-500 dark:text-blue-400 border-blue-100 dark:border-blue-500/25 shadow-none"}`}>
             <span className="text-xs font-black">3</span>
           </div>
-          <Label className={`text-[11px] font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer transition-colors duration-300 ${isExpanded ? "text-slate-700" : "text-slate-500"}`}>
+          <Label className={`text-[11px] font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer transition-colors duration-300 ${isExpanded ? "text-slate-700 dark:text-slate-200" : "text-slate-500 dark:text-slate-400"}`}>
             Tín chỉ dự kiến học
           </Label>
         </div>
@@ -505,12 +505,12 @@ const EffortPlanStep = memo(({ currentCredits, remainingCredits, onTotalChange, 
             <motion.span 
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="text-[9px] font-black text-blue-600 bg-blue-50/50 px-2 py-1 rounded-lg border border-blue-100/30 whitespace-nowrap shadow-sm"
+              className="text-[9px] font-black text-blue-600 dark:text-blue-300 bg-blue-50/50 dark:bg-blue-500/15 px-2 py-1 rounded-lg border border-blue-100/30 dark:border-blue-500/25 whitespace-nowrap shadow-sm dark:shadow-none"
             >
               {remainingCredits} TC CẦN HỌC
             </motion.span>
           )}
-          {isExpanded ? <ChevronUp className="h-3 w-3 text-slate-300" /> : <ChevronDown className="h-3 w-3 text-slate-300" />}
+          {isExpanded ? <ChevronUp className="h-3 w-3 text-slate-300 dark:text-slate-500" /> : <ChevronDown className="h-3 w-3 text-slate-300 dark:text-slate-500" />}
         </div>
       </div>
 
@@ -523,16 +523,16 @@ const EffortPlanStep = memo(({ currentCredits, remainingCredits, onTotalChange, 
             transition={{ duration: 0.3, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <div className="bg-slate-50/50 p-2.5 rounded-2xl border border-slate-100/50 space-y-3">
+            <div className="bg-slate-50/50 dark:bg-slate-800/40 p-2.5 rounded-2xl border border-slate-100/50 dark:border-slate-800 space-y-3">
               {/* Segmented Mode Switcher (Text only, no icons) */}
-              <div className="grid grid-cols-2 h-7 bg-white rounded-xl p-0.5 border border-slate-200/60 shadow-2xs">
+              <div className="grid grid-cols-2 h-7 bg-white dark:bg-slate-900/80 rounded-xl p-0.5 border border-slate-200/60 dark:border-slate-700/70 shadow-2xs">
                 <button
                   type="button"
                   onClick={() => setMode("preset")}
                   className={`text-[10px] font-bold rounded-lg active:scale-95 transition-all duration-150 cursor-pointer ${
                     mode === "preset"
-                      ? "bg-blue-50 text-blue-700 font-black shadow-2xs border border-blue-200/50"
-                      : "text-slate-500 hover:text-slate-800"
+                      ? "bg-blue-50 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300 font-black shadow-2xs border border-blue-200/50 dark:border-blue-500/30"
+                      : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
                   }`}
                 >
                   Theo chuẩn toàn khóa
@@ -542,15 +542,15 @@ const EffortPlanStep = memo(({ currentCredits, remainingCredits, onTotalChange, 
                   onClick={() => setMode("custom")}
                   className={`text-[10px] font-bold rounded-lg active:scale-95 transition-all duration-150 cursor-pointer ${
                     mode === "custom"
-                      ? "bg-blue-50 text-blue-700 font-black shadow-2xs border border-blue-200/50"
-                      : "text-slate-500 hover:text-slate-800"
+                      ? "bg-blue-50 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300 font-black shadow-2xs border border-blue-200/50 dark:border-blue-500/30"
+                      : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
                   }`}
                 >
                   Tự nhập số tín
                 </button>
               </div>
 
-              {/* Mode 1: Theo chuẩn toàn khóa (Đồng bộ thị giác 100% với Bước 2) */}
+              {/* Mode 1: Theo chuẩn toàn khóa */}
               {mode === "preset" ? (
                 <div className="space-y-3 pt-1">
                   {/* Ô số trung tâm */}
@@ -582,15 +582,15 @@ const EffortPlanStep = memo(({ currentCredits, remainingCredits, onTotalChange, 
                         }
                       }}
                       placeholder="135"
-                      className="text-center text-lg font-black text-blue-700 bg-white border-2 border-blue-100 focus:ring-blue-500/20 rounded-xl h-10 shadow-sm transition-all group-hover:border-blue-200"
+                      className="text-center text-lg font-black text-blue-700 dark:text-blue-300 bg-white dark:bg-slate-900/90 border-2 border-blue-100 dark:border-blue-500/30 focus:ring-blue-500/20 rounded-xl h-10 shadow-sm dark:shadow-none transition-all group-hover:border-blue-200 dark:group-hover:border-blue-400/50"
                     />
-                    <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-white px-2.5 py-0.5 rounded-full border border-blue-100 text-[9px] font-black text-blue-600 uppercase tracking-widest whitespace-nowrap pointer-events-none shadow-xs">
+                    <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-white dark:bg-slate-800 px-2.5 py-0.5 rounded-full border border-blue-100 dark:border-blue-500/30 text-[9px] font-black text-blue-600 dark:text-blue-300 uppercase tracking-widest whitespace-nowrap pointer-events-none shadow-xs dark:shadow-none">
                       Tổng tín chỉ toàn khóa
                     </div>
                   </div>
 
                   {/* Dải nút bấm nhanh chuẩn HUFLIT (130 / 135 / 140) */}
-                  <div className="grid grid-cols-3 h-8 bg-white/60 rounded-lg p-0.5 border border-slate-200/60 shadow-2xs">
+                  <div className="grid grid-cols-3 h-8 bg-white/60 dark:bg-slate-900/60 rounded-lg p-0.5 border border-slate-200/60 dark:border-slate-700/70 shadow-2xs">
                     {CREDIT_PRESETS.map((p) => {
                       const isSelected = totalVal === p.value;
                       return (
@@ -604,8 +604,8 @@ const EffortPlanStep = memo(({ currentCredits, remainingCredits, onTotalChange, 
                           }}
                           className={`h-full text-[10px] font-black active:scale-95 transition-all duration-150 rounded-md cursor-pointer ${
                             isSelected
-                              ? "bg-white text-blue-600 shadow-sm border border-blue-100"
-                              : "text-slate-400 hover:text-slate-600 hover:bg-white/40"
+                              ? "bg-white dark:bg-blue-600 text-blue-600 dark:text-white shadow-sm border border-blue-100 dark:border-blue-500"
+                              : "text-slate-400 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-white/40 dark:hover:bg-slate-800/60"
                           }`}
                         >
                           {p.label}
@@ -615,10 +615,10 @@ const EffortPlanStep = memo(({ currentCredits, remainingCredits, onTotalChange, 
                   </div>
 
                   {/* Khung tóm tắt kết quả */}
-                  <div className="py-1.5 px-2.5 bg-white rounded-xl border border-blue-100/60 flex items-center justify-between text-[11px] font-bold text-slate-600 shadow-2xs">
-                    <span>Đã tích lũy: <b className="text-slate-900">{currentCredits} TC</b></span>
-                    <span className="text-slate-300">|</span>
-                    <span>Cần học thêm: <b className="text-blue-600 font-extrabold">{remainingCredits} TC</b></span>
+                  <div className="py-1.5 px-2.5 bg-white dark:bg-slate-900/70 rounded-xl border border-blue-100/60 dark:border-slate-700/70 flex items-center justify-between text-[11px] font-bold text-slate-600 dark:text-slate-300 shadow-2xs">
+                    <span>Đã tích lũy: <b className="text-slate-900 dark:text-slate-100">{currentCredits} TC</b></span>
+                    <span className="text-slate-300 dark:text-slate-600">|</span>
+                    <span>Cần học thêm: <b className="text-blue-600 dark:text-blue-400 font-extrabold">{remainingCredits} TC</b></span>
                   </div>
                 </div>
               ) : (
@@ -644,13 +644,13 @@ const EffortPlanStep = memo(({ currentCredits, remainingCredits, onTotalChange, 
                       }}
                       onChange={e => handleCustomChange(e.target.value)}
                       placeholder="Ví dụ: 30"
-                      className="text-center text-lg font-black text-blue-700 bg-white border-2 border-blue-100 focus:ring-blue-500/20 rounded-xl h-10 shadow-sm transition-all group-hover:border-blue-200"
+                      className="text-center text-lg font-black text-blue-700 dark:text-blue-300 bg-white dark:bg-slate-900/90 border-2 border-blue-100 dark:border-blue-500/30 focus:ring-blue-500/20 rounded-xl h-10 shadow-sm dark:shadow-none transition-all group-hover:border-blue-200 dark:group-hover:border-blue-400/50"
                     />
-                    <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-white px-2.5 py-0.5 rounded-full border border-blue-100 text-[9px] font-black text-blue-600 uppercase tracking-widest whitespace-nowrap pointer-events-none shadow-xs">
+                    <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-white dark:bg-slate-800 px-2.5 py-0.5 rounded-full border border-blue-100 dark:border-blue-500/30 text-[9px] font-black text-blue-600 dark:text-blue-300 uppercase tracking-widest whitespace-nowrap pointer-events-none shadow-xs dark:shadow-none">
                       Số tín chỉ dự kiến học
                     </div>
                   </div>
-                  <p className="text-[10px] text-slate-400 font-medium text-center leading-tight">
+                  <p className="text-[10px] text-slate-400 dark:text-slate-500 font-medium text-center leading-tight">
                     Phù hợp khi lập kế hoạch cho 1 học kỳ (15–20 TC) hoặc 1 năm học
                   </p>
                 </div>
@@ -676,16 +676,16 @@ interface ImprovementStepProps {
 
 const ImprovementStep = memo(({ retakes, onAddRetake, onRemoveRetake, onUpdateRetake, manualImprovableCourses, onToggleFromManual, isExpanded, onToggle }: ImprovementStepProps) => {
   return (
-    <div className={`bg-white border border-slate-100 rounded-[1.5rem] shadow-sm relative z-10 transition-all duration-300 overflow-hidden ${isExpanded ? "p-2.5" : "p-2.5"}`}>
+    <div className={`bg-white dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-[1.5rem] shadow-sm dark:shadow-none relative z-10 transition-all duration-300 overflow-hidden ${isExpanded ? "p-2.5" : "p-2.5"}`}>
       <div
         className="flex items-center justify-between cursor-pointer hover:opacity-80 transition-opacity"
         onClick={onToggle}
       >
         <div className="flex items-center gap-2.5">
-          <div className={`flex items-center justify-center w-6 h-6 rounded-full shadow-md shrink-0 border transition-all duration-300 ${isExpanded ? "bg-gradient-to-br from-blue-500 to-blue-600 text-white shadow-blue-500/20 border-blue-400/50" : "bg-blue-50/80 text-blue-500 border-blue-100 shadow-none"}`}>
+          <div className={`flex items-center justify-center w-6 h-6 rounded-full shadow-md shrink-0 border transition-all duration-300 ${isExpanded ? "bg-gradient-to-br from-blue-500 to-blue-600 text-white shadow-blue-500/20 border-blue-400/50" : "bg-blue-50/80 dark:bg-blue-500/15 text-blue-500 dark:text-blue-400 border-blue-100 dark:border-blue-500/25 shadow-none"}`}>
             <span className="text-xs font-black">4</span>
           </div>
-          <Label className={`text-[11px] font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer transition-colors duration-300 ${isExpanded ? "text-blue-700" : "text-blue-500/80"}`}>
+          <Label className={`text-[11px] font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer transition-colors duration-300 ${isExpanded ? "text-blue-700 dark:text-blue-300" : "text-blue-500/80 dark:text-blue-400/80"}`}>
             Học cải thiện
           </Label>
         </div>
@@ -694,12 +694,12 @@ const ImprovementStep = memo(({ retakes, onAddRetake, onRemoveRetake, onUpdateRe
             <motion.span 
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="text-[9px] font-black text-blue-600 bg-blue-50/50 px-2 py-1 rounded-lg border border-blue-100/30 whitespace-nowrap shadow-sm"
+              className="text-[9px] font-black text-blue-600 dark:text-blue-300 bg-blue-50/50 dark:bg-blue-500/15 px-2 py-1 rounded-lg border border-blue-100/30 dark:border-blue-500/25 whitespace-nowrap shadow-sm dark:shadow-none"
             >
               {retakes.length} MÔN CẢI THIỆN
             </motion.span>
           )}
-          {isExpanded ? <ChevronUp className="h-3 w-3 text-blue-300" /> : <ChevronDown className="h-3 w-3 text-blue-300" />}
+          {isExpanded ? <ChevronUp className="h-3 w-3 text-blue-300 dark:text-blue-400/70" /> : <ChevronDown className="h-3 w-3 text-blue-300 dark:text-blue-400/70" />}
         </div>
       </div>
 

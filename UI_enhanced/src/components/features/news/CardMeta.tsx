@@ -26,11 +26,11 @@ export function DateLine({
   return (
     <div
       className={cn(
-        "flex h-5 shrink-0 items-center gap-1.5 text-[11px] font-semibold text-slate-400",
+        "flex h-5 shrink-0 items-center gap-1.5 text-[11px] font-semibold text-slate-400 dark:text-slate-500",
         compact ? "mt-1.5" : "mt-2"
       )}
     >
-      <Calendar className={cn("h-3.5 w-3.5 text-slate-400", hideIconWhenEmpty && !value && "invisible")} />
+      <Calendar className={cn("h-3.5 w-3.5 text-slate-400 dark:text-slate-500", hideIconWhenEmpty && !value && "invisible")} />
       <span className="truncate">{formatDisplayDate(value) || "\u00a0"}</span>
     </div>
   );
@@ -44,7 +44,7 @@ export function EditButton({ className, label, onClick }: { className?: string; 
         onClick={onClick}
         aria-label={label}
         title={label}
-        className="grid h-8 w-8 place-items-center rounded-xl border border-slate-200 bg-white text-blue-600 shadow-sm transition-all duration-150 hover:border-blue-600 hover:bg-blue-600 hover:text-white active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 cursor-pointer"
+        className="grid h-8 w-8 place-items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-sm dark:shadow-none transition-all duration-150 hover:border-blue-600 hover:bg-blue-600 hover:text-white active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 cursor-pointer"
       >
         <Edit2 className="h-3.5 w-3.5" />
       </button>

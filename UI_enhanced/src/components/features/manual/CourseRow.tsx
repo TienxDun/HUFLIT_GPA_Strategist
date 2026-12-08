@@ -33,18 +33,18 @@ const CourseRow = memo(({
   const hasNoGrade = !course.grade || course.grade.trim() === "" || course.grade === "-";
 
   return (
-    <TableRow className="hover:bg-slate-50/80 group transition-colors border-b border-slate-200 last:border-0">
+    <TableRow className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 group transition-colors border-b border-slate-200 dark:border-slate-800 last:border-0">
       <TableCell className="ps-2 sm:ps-5 py-1.5">
         <div className="flex flex-col justify-center">
           <Input
             placeholder="Tên môn học..."
             value={course.name}
             onChange={(e) => onUpdate(sIdx, cIdx, "name", e.target.value)}
-            className="bg-white border-slate-300 h-8 text-[10px] md:text-[13px] focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition-all shadow-xs"
+            className="bg-white dark:bg-slate-900/70 border-slate-300 dark:border-slate-700 h-8 text-[10px] md:text-[13px] dark:text-slate-100 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition-all shadow-xs dark:shadow-none"
             aria-label="Tên môn học"
           />
           {course.equivalentName && (
-            <span className="text-[9px] md:text-[10px] text-slate-400 italic font-medium mt-0.5">
+            <span className="text-[9px] md:text-[10px] text-slate-400 dark:text-slate-500 italic font-medium mt-0.5">
               Tương đương: {course.equivalentName} {course.equivalentCode ? `(${course.equivalentCode})` : ""}
             </span>
           )}
@@ -56,7 +56,7 @@ const CourseRow = memo(({
           min="1"
           value={course.credits}
           onChange={(e) => onUpdate(sIdx, cIdx, "credits", parseInt(e.target.value) || 0)}
-          className="bg-white border-slate-300 h-8 text-sm text-center font-semibold focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition-all shadow-xs"
+          className="bg-white dark:bg-slate-900/70 border-slate-300 dark:border-slate-700 h-8 text-sm text-center font-semibold dark:text-slate-100 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 transition-all shadow-xs dark:shadow-none"
           aria-label="Số tín chỉ"
         />
       </TableCell>
@@ -66,10 +66,10 @@ const CourseRow = memo(({
           onValueChange={(val) => onUpdate(sIdx, cIdx, "grade", val)}
         >
           <SelectTrigger 
-            className={`h-8 w-14 sm:w-20 text-xs sm:text-sm font-bold transition-all shadow-xs mx-auto cursor-pointer px-1 ${
+            className={`h-8 w-14 sm:w-20 text-xs sm:text-sm font-bold transition-all shadow-xs dark:shadow-none mx-auto cursor-pointer px-1 ${
               hasNoGrade
-                ? "bg-amber-50 border-amber-400 text-amber-600 font-black ring-2 ring-amber-400/25 hover:bg-amber-100/70 hover:border-amber-500"
-                : "bg-white border-slate-300 text-blue-600 focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
+                ? "bg-amber-50 border-amber-400 text-amber-600 font-black ring-2 ring-amber-400/25 hover:bg-amber-100/70 hover:border-amber-500 dark:bg-amber-500/15 dark:border-amber-500/40 dark:text-amber-300 dark:ring-amber-500/15 dark:hover:bg-amber-500/25"
+                : "bg-white dark:bg-slate-900/70 border-slate-300 dark:border-slate-700 text-blue-600 dark:text-blue-400 focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
             }`}
             aria-label={course.isRetake ? "Chọn điểm mới sau khi học lại" : "Chọn điểm chữ"}
             title={course.isRetake ? "Điểm dự kiến đạt được sau khi học lại" : (hasNoGrade ? "Chưa có điểm môn này" : `Điểm: ${course.grade}`)}
@@ -93,7 +93,7 @@ const CourseRow = memo(({
           />
           {course.isRetake && (
             <div className="flex flex-col items-center">
-              <span className="text-[8px] sm:text-[9px] font-medium text-slate-500 mb-0.5 leading-none whitespace-nowrap">
+              <span className="text-[8px] sm:text-[9px] font-medium text-slate-500 dark:text-slate-400 mb-0.5 leading-none whitespace-nowrap">
                 Điểm cũ
               </span>
               <Select
@@ -101,7 +101,7 @@ const CourseRow = memo(({
                 onValueChange={(val) => onUpdate(sIdx, cIdx, "oldGrade", val)}
               >
                 <SelectTrigger 
-                  className="h-6 w-14 sm:h-7 sm:w-16 text-[9px] sm:text-[10px] font-bold bg-slate-50 border-slate-200 cursor-pointer px-1"
+                  className="h-6 w-14 sm:h-7 sm:w-16 text-[9px] sm:text-[10px] font-bold bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 dark:text-slate-200 cursor-pointer px-1"
                   aria-label="Chọn điểm cũ đã có"
                   title="Điểm thực tế đã đạt từ C+ trở xuống"
                 >
@@ -122,7 +122,7 @@ const CourseRow = memo(({
           variant="ghost"
           size="icon"
           onClick={() => onRemove(sIdx, cIdx)}
-          className="h-7 w-7 sm:h-8 sm:w-8 text-slate-300 hover:text-red-500 hover:bg-red-50 transition-all rounded-lg opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+          className="h-7 w-7 sm:h-8 sm:w-8 text-slate-300 dark:text-slate-500 hover:text-red-500 dark:hover:text-rose-400 hover:bg-red-50 dark:hover:bg-rose-500/15 transition-all rounded-lg opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
           aria-label={`Xóa môn học ${course.name || (cIdx + 1)}`}
         >
           <Trash2 className="h-4 w-4" />
