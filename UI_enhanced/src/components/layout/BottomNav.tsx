@@ -1,16 +1,26 @@
 "use client";
 
 import { memo } from "react";
-import { Calculator, Target, BookOpen, BarChart3, Newspaper, LibraryBig } from "lucide-react";
+import { Calculator, Target, BookOpen, BarChart3, Newspaper, LibraryBig, type LucideIcon } from "lucide-react";
 import { motion } from "framer-motion";
+import { NewDot } from "./NewFeatureBadge";
+import { consumeNewFeature, useIsFeatureNew } from "@/hooks/useWhatsNew";
+import type { NewFeatureKey } from "@/constants/whats-new";
 
-const tabs = [
+interface NavTab {
+  value: string;
+  icon: LucideIcon;
+  label: string;
+  newFeature?: NewFeatureKey;
+}
+
+const tabs: NavTab[] = [
   { value: "manual", icon: Calculator, label: "Nhập điểm" },
   { value: "roadmap", icon: Target, label: "Lộ trình" },
   { value: "subject", icon: BookOpen, label: "Môn lẻ" },
   { value: "scale", icon: BarChart3, label: "Thang điểm" },
-  { value: "curriculum", icon: LibraryBig, label: "CTĐT" },
-  { value: "news", icon: Newspaper, label: "Tin tức" },
+  { value: "curriculum", icon: LibraryBig, label: "CTĐT", newFeature: "curriculum" },
+  { value: "news", icon: Newspaper, label: "Tin tức", newFeature: "handbook" },
 ];
 
 interface BottomNavProps {
@@ -19,6 +29,11 @@ interface BottomNavProps {
 }
 
 export const BottomNav = memo(({ activeTab, onTabChange }: BottomNavProps) => {
+  const isCurriculumNew = useIsFeatureNew("curriculum");
+  const isHandbookNew = useIsFeatureNew("handbook");
+  const isTabNew = (feature?: NewFeatureKey) =>
+    feature === "curriculum" ? isCurriculumNew : feature === "handbook" ? isHandbookNew : false;
+
   return (
     <nav
       className="fixed bottom-0 left-0 right-0 z-50 block sm:hidden bg-white/80 dark:bg-slate-900/85 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800/80 shadow-[0_-10px_30px_rgba(0,0,0,0.08)] dark:shadow-[0_-10px_30px_rgba(0,0,0,0.45)] bottom-nav-safe"
@@ -28,14 +43,19 @@ export const BottomNav = memo(({ activeTab, onTabChange }: BottomNavProps) => {
         {tabs.map((tab) => {
           const isActive = activeTab === tab.value;
           const Icon = tab.icon;
+          const newFeature = tab.newFeature;
+          const showNew = isTabNew(newFeature);
 
           return (
             <button
               key={tab.value}
               id={`bottom-nav-${tab.value}`}
-              onClick={() => onTabChange(tab.value)}
+              onClick={() => {
+                if (newFeature) consumeNewFeature(newFeature);
+                onTabChange(tab.value);
+              }}
               aria-current={isActive ? "page" : undefined}
-              aria-label={`Chuyển sang tab ${tab.label}`}
+              aria-label={`Chuyển sang tab ${tab.label}${showNew ? " (tính năng mới)" : ""}`}
               className="relative flex flex-col items-center justify-center gap-0.5 flex-1 min-h-[52px] rounded-xl transition-colors active:scale-90 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             >
               {/* Active background pill */}
@@ -55,6 +75,8 @@ export const BottomNav = memo(({ activeTab, onTabChange }: BottomNavProps) => {
                   }`}
                   strokeWidth={isActive ? 2.5 : 1.8}
                 />
+                {/* New feature dot */}
+                {showNew && <NewDot className="-top-1 -right-1" />}
                 {/* Active dot indicator */}
                 {isActive && (
                   <motion.div

@@ -1,9 +1,10 @@
 "use client";
 
-import { memo, useCallback, type MouseEvent } from "react";
+import { useCallback } from "react";
 import { flushSync } from "react-dom";
-import { Moon, Sun } from "lucide-react";
+
 import { useTheme } from "@/components/providers/ThemeProvider";
+import type { ResolvedTheme } from "@/lib/theme";
 
 type ViewTransitionDocument = Document & {
   startViewTransition?: (update: () => void) => {
@@ -11,30 +12,29 @@ type ViewTransitionDocument = Document & {
   } | undefined;
 };
 
+export type ThemeRevealOrigin = { x: number; y: number };
+
 // A skipped transition settles before the one that replaced it, so count
 // overlapping switches and only re-enable transitions when all are done.
 let activeThemeSwitches = 0;
 
-export const ThemeToggle = memo(() => {
-  const { resolvedTheme, toggleTheme, mounted } = useTheme();
-  const isDark = mounted && resolvedTheme === "dark";
+export function useThemeTransition() {
+  const { setTheme } = useTheme();
 
-  const handleClick = useCallback(
-    (event: MouseEvent<HTMLButtonElement>) => {
+  return useCallback(
+    (next: ResolvedTheme, origin?: ThemeRevealOrigin) => {
       const doc = document as ViewTransitionDocument;
       const reduceMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
       ).matches;
 
       if (!doc.startViewTransition || reduceMotion) {
-        toggleTheme();
+        setTheme(next);
         return;
       }
 
-      // Keyboard activation reports 0,0; reveal from the button center instead.
-      const rect = event.currentTarget.getBoundingClientRect();
-      const x = event.detail === 0 ? rect.left + rect.width / 2 : event.clientX;
-      const y = event.detail === 0 ? rect.top + rect.height / 2 : event.clientY;
+      const x = origin?.x ?? window.innerWidth / 2;
+      const y = origin?.y ?? window.innerHeight / 2;
       const radius = Math.hypot(
         Math.max(x, window.innerWidth - x),
         Math.max(y, window.innerHeight - y)
@@ -64,35 +64,15 @@ export const ThemeToggle = memo(() => {
       let transition: ReturnType<NonNullable<ViewTransitionDocument["startViewTransition"]>>;
       try {
         transition = doc.startViewTransition(() => {
-          flushSync(toggleTheme);
+          flushSync(() => setTheme(next));
         });
       } catch {
         endTransitioning();
-        toggleTheme();
+        setTheme(next);
         return;
       }
       transition?.finished?.then(endTransitioning, endTransitioning);
     },
-    [toggleTheme]
+    [setTheme]
   );
-
-  return (
-    <button
-      type="button"
-      onClick={handleClick}
-      aria-label={
-        isDark ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"
-      }
-      title={isDark ? "Giao diện tối (nhấn để chuyển sáng)" : "Giao diện sáng (nhấn để chuyển tối)"}
-      className="relative flex h-8 w-8 items-center justify-center rounded-full border border-slate-200/80 bg-slate-100/80 text-slate-600 transition-all hover:bg-slate-200/70 hover:text-slate-900 active:scale-90 cursor-pointer dark:border-slate-700/80 dark:bg-slate-800/80 dark:text-slate-300 dark:hover:bg-slate-700/80 dark:hover:text-amber-300"
-    >
-      {isDark ? (
-        <Sun className="h-4 w-4 text-amber-400 transition-transform duration-300" strokeWidth={2.2} />
-      ) : (
-        <Moon className="h-4 w-4 transition-transform duration-300" strokeWidth={2.2} />
-      )}
-    </button>
-  );
-});
-
-ThemeToggle.displayName = "ThemeToggle";
+}

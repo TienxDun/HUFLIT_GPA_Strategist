@@ -13,13 +13,20 @@ import {
   Sparkles,
   ChevronRight,
   ShieldCheck,
+  Moon,
+  Sun,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { memo, useState } from "react";
 import { FeedbackDialog } from "../features/community/FeedbackDialog";
 import { ChangelogDialog } from "./ChangelogDialog";
+import { NewPill } from "./NewFeatureBadge";
 import { getLatestVersion } from "@/constants/changelog";
+import { useTheme } from "@/components/providers/ThemeProvider";
+import { useThemeTransition } from "@/hooks/useThemeTransition";
+import { consumeNewFeature, useIsFeatureNew } from "@/hooks/useWhatsNew";
+import { cn } from "@/lib/utils";
 
 export const AuthorInfoDialog = memo(({ children }: { children: React.ReactElement }) => {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -28,6 +35,27 @@ export const AuthorInfoDialog = memo(({ children }: { children: React.ReactEleme
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
   const [isChangelogOpen, setIsChangelogOpen] = useState(false);
   const latest = getLatestVersion();
+  const { theme, resolvedTheme, mounted } = useTheme();
+  const runThemeTransition = useThemeTransition();
+  const isThemeNew = useIsFeatureNew("darkMode");
+  const isDark = mounted && resolvedTheme === "dark";
+
+  const themeStatus = !mounted
+    ? "Đang tải…"
+    : theme === "system"
+      ? "Theo cài đặt hệ thống"
+      : isDark
+        ? "Đang bật"
+        : "Đang tắt";
+
+  const handleToggleTheme = (event: React.MouseEvent<HTMLButtonElement>) => {
+    const origin =
+      event.detail === 0
+        ? undefined
+        : { x: event.clientX, y: event.clientY };
+    runThemeTransition(isDark ? "light" : "dark", origin);
+    consumeNewFeature("darkMode");
+  };
 
   return (
     <>
@@ -90,7 +118,46 @@ export const AuthorInfoDialog = memo(({ children }: { children: React.ReactEleme
                 <ChevronRight className="h-4 w-4 text-slate-400 dark:text-slate-500 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 group-hover:translate-x-0.5 transition-all" />
               </button>
 
-              {/* Item 2: Góp ý tính năng */}
+              {/* Item 2: Giao diện tối */}
+              <button
+                type="button"
+                role="switch"
+                aria-checked={isDark}
+                aria-label="Chuyển giao diện sáng/tối"
+                onClick={handleToggleTheme}
+                className="group flex w-full items-center gap-3 px-3.5 py-3 text-left transition-colors hover:bg-white dark:hover:bg-slate-800/70 active:bg-slate-100/70 dark:active:bg-slate-800 cursor-pointer"
+              >
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-100/70 dark:border-amber-500/25 transition-transform group-hover:scale-105">
+                  {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                      Giao diện tối
+                    </span>
+                    {isThemeNew && <NewPill />}
+                  </div>
+                  <p className="truncate text-[10px] font-medium text-slate-400 dark:text-slate-500">
+                    {themeStatus}
+                  </p>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "relative inline-flex h-5 w-10 shrink-0 items-center rounded-full transition-colors",
+                    isDark ? "bg-blue-600" : "bg-slate-200 dark:bg-slate-700"
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "block h-4 w-4 rounded-full bg-white dark:bg-slate-100 shadow-lg transition-transform",
+                      isDark ? "translate-x-5" : "translate-x-0.5"
+                    )}
+                  />
+                </span>
+              </button>
+
+              {/* Item 3: Góp ý tính năng */}
               <button
                 type="button"
                 onClick={() => setIsFeedbackOpen(true)}
@@ -107,7 +174,7 @@ export const AuthorInfoDialog = memo(({ children }: { children: React.ReactEleme
                 <ChevronRight className="h-4 w-4 text-slate-400 dark:text-slate-500 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 group-hover:translate-x-0.5 transition-all" />
               </button>
 
-              {/* Item 3: Mở trang tính điểm GPA cũ (Công cụ cũ) */}
+              {/* Item 4: Mở trang tính điểm GPA cũ (Công cụ cũ) */}
               <a
                 href={`${basePath}/legacy/index.html`}
                 className="group flex w-full items-center gap-3 px-3.5 py-3 text-left transition-colors hover:bg-white dark:hover:bg-slate-800/70 active:bg-slate-100/70 dark:active:bg-slate-800 cursor-pointer"
@@ -123,7 +190,7 @@ export const AuthorInfoDialog = memo(({ children }: { children: React.ReactEleme
                 <ChevronRight className="h-4 w-4 text-slate-400 dark:text-slate-500 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-0.5 transition-all" />
               </a>
 
-              {/* Item 4: Chính sách bảo mật */}
+              {/* Item 5: Chính sách bảo mật */}
               <Link
                 href="/privacy"
                 onClick={() => setIsOpen(false)}
