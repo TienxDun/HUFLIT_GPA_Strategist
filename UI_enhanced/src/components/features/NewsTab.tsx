@@ -1,7 +1,7 @@
 "use client";
 
 import React, { memo, useMemo, useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { BookOpen, Megaphone } from "lucide-react";
 
 import { ScrollToTop } from "@/components/ui/ScrollToTop";
@@ -95,7 +95,10 @@ export const NewsTab = memo(() => {
   return (
     <div className="min-w-full space-y-4 pb-8">
       {/* Segmented Switch */}
-      <div
+      <motion.div
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: "easeOut" }}
         role="tablist"
         aria-label="Chuyển đổi giữa Sổ tay Sinh viên và Kênh thông tin HUFLIT"
         className="grid w-full grid-cols-2 rounded-2xl border border-slate-200/80 bg-white/85 p-1 shadow-sm backdrop-blur-sm"
@@ -138,29 +141,38 @@ export const NewsTab = memo(() => {
             </button>
           );
         })}
-      </div>
+      </motion.div>
 
       {/* Full-width active view */}
-      <div className="w-full">
-        {activeSection === "handbook" ? (
-          <HandbookSection />
-        ) : (
-          <FanpageSection
-            activeCategory={activeFanpageCategory}
-            counts={fanpageCategoryCounts}
-            filteredFanpages={filteredFanpages}
-            isLoading={isLoadingFanpages}
-            items={fanpageItems}
-            layout="grid"
-            search={fanpageSearch}
-            onAdd={() => form.openCreate("fanpage")}
-            onCategoryChange={setActiveFanpageCategory}
-            onManage={() => setIsManageFanpagesOpen(true)}
-            onRefresh={refreshFanpages}
-            onSearchChange={setFanpageSearch}
-          />
-        )}
-      </div>
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activeSection}
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.28, ease: "easeOut" }}
+          className="w-full"
+        >
+          {activeSection === "handbook" ? (
+            <HandbookSection />
+          ) : (
+            <FanpageSection
+              activeCategory={activeFanpageCategory}
+              counts={fanpageCategoryCounts}
+              filteredFanpages={filteredFanpages}
+              isLoading={isLoadingFanpages}
+              items={fanpageItems}
+              layout="grid"
+              search={fanpageSearch}
+              onAdd={() => form.openCreate("fanpage")}
+              onCategoryChange={setActiveFanpageCategory}
+              onManage={() => setIsManageFanpagesOpen(true)}
+              onRefresh={refreshFanpages}
+              onSearchChange={setFanpageSearch}
+            />
+          )}
+        </motion.div>
+      </AnimatePresence>
 
       <NewsFormModal
         form={form}

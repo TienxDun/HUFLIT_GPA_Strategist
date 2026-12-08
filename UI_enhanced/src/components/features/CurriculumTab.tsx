@@ -117,13 +117,13 @@ export function CurriculumTab() {
   const isEdge = cohort.id === COHORTS[0].id || cohort.id === COHORTS[COHORTS.length - 1].id;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.25 }}
-      className="space-y-3 pb-4"
-    >
+    <div className="space-y-3 pb-4">
       {/* Chọn khóa */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, delay: 0.05, ease: "easeOut" }}
+      >
       <Card className="gap-0 overflow-hidden border-slate-200 bg-white py-0 shadow-sm">
         <CardHeader className="border-b border-slate-100 bg-slate-50/50 px-3 pt-3.5 pb-2.5 sm:px-4">
           <div className="flex items-center justify-between gap-2">
@@ -171,8 +171,14 @@ export function CurriculumTab() {
           </div>
         </CardContent>
       </Card>
+      </motion.div>
 
       {/* Danh sách ngành */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, delay: 0.14, ease: "easeOut" }}
+      >
       <Card className="gap-0 overflow-hidden border-slate-200 bg-white py-0 shadow-sm">
         <CardHeader className="border-b border-slate-100 px-3 pt-3 pb-2.5 sm:px-4">
           <div className="flex items-center justify-between gap-2">
@@ -279,6 +285,7 @@ export function CurriculumTab() {
           )}
         </CardContent>
       </Card>
-    </motion.div>
+      </motion.div>
+    </div>
   );
 }
