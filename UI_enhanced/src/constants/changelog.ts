@@ -20,8 +20,20 @@ export const CHANGELOG_DATA: ReleaseVersion[] = [
     date: "09/12/2026",
     title: "Ra mắt Sổ tay Sinh viên HUFLIT 2026 & Nâng cấp Kênh thông tin",
     isLatest: true,
-    highlight: "Tích hợp đầy đủ Sổ tay Sinh viên HUFLIT 2026 với tìm kiếm không dấu, danh bạ Kênh thông tin qua Cloudflare Worker avatar proxy và cân bằng lại bố cục tab Thang điểm.",
+    highlight: "Tích hợp đầy đủ Sổ tay Sinh viên HUFLIT 2026 với tìm kiếm không dấu, danh bạ Kênh thông tin qua Cloudflare Worker avatar proxy, cân bằng lại bố cục tab Thang điểm và ra mắt chế độ tối (Dark mode) với hiệu ứng chuyển theme dạng loang.",
     changes: [
+      {
+        type: "feat",
+        description: "Ra mắt chế độ tối (Dark mode) toàn ứng dụng: tự động theo cài đặt hệ thống hoặc chuyển tay Sáng/Tối, kèm hiệu ứng loang tròn mở rộng từ nút chuyển theme."
+      },
+      {
+        type: "improve",
+        description: "Tối ưu tốc độ chuyển theme trên các tab nặng (đã nhập điểm nhiều học kỳ): tạm tắt transition đồng loạt trong lúc chuyển để đổi sáng/tối tức thì, không còn giật lag."
+      },
+      {
+        type: "fix",
+        description: "Sổ tay Sinh viên: phân tầng nền phần chi tiết rõ ràng ở cả giao diện sáng/tối và khắc phục triệt để lỗi nội dung nhảy vị trí khi mở/đóng mục."
+      },
       {
         type: "feat",
         description: "Thay thế phần Bản tin cũ bằng Sổ tay Sinh viên HUFLIT 2026 gồm 7 nhóm (30 chủ đề): Quy chế đào tạo 21 mục, Học bổng 60 tỷ, Sơ đồ 4 cơ sở, Liên hệ 13 đơn vị, Thủ tục Portal, BHYT, Bãi xe & Tư vấn tâm lý."
