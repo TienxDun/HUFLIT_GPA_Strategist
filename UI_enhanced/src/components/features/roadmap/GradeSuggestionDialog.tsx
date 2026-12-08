@@ -141,7 +141,7 @@ export function GradeSuggestionDialog({
 
       <DialogContent
         className={`w-[95vw] sm:max-w-xl max-h-[85vh] ${
-          showSearch || showGradeFilter ? "min-h-[min(540px,78vh)]" : ""
+          showSearch || showGradeFilter ? "h-[min(540px,78vh)]" : ""
         } rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-0 gap-0 overflow-hidden bg-white dark:bg-card flex flex-col`}
       >
         {/* Header */}
