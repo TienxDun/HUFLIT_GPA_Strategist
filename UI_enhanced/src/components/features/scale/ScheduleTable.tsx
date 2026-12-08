@@ -6,7 +6,7 @@ import { SCHEDULE, SESSION_CONFIG } from "./scale-constants";
 
 export const ScheduleTable = memo(() => {
   return (
-    <Card className="border-slate-200 shadow-sm overflow-hidden bg-white gap-0 py-0">
+    <Card className="border-slate-200 shadow-sm overflow-hidden bg-white gap-0 py-0 h-full flex flex-col">
       <CardHeader className="pt-4 pb-2 px-4 border-b border-slate-100 bg-slate-50/30">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -21,9 +21,9 @@ export const ScheduleTable = memo(() => {
           </div>
         </div>
       </CardHeader>
-      <CardContent className="p-0 pb-3">
-        <div className="overflow-x-auto">
-          <Table>
+      <CardContent className="p-0 pb-2 flex-1 flex flex-col">
+        <div className="overflow-x-auto flex-1 [&>[data-slot=table-container]]:h-full">
+          <Table className="h-full">
             <TableHeader className="bg-slate-50/80">
               <TableRow className="hover:bg-transparent border-b-slate-100">
                 <TableHead className="h-7 w-[100px] text-center text-[10px] font-bold uppercase text-slate-400 tracking-wider border-r border-slate-100/50">

@@ -66,6 +66,63 @@ export function getEmbeddedImageUrl(url: string, fallbackUrl: string = PRESET_TH
   }
 }
 
+export function getFanpageAvatarUrl(
+  url: string,
+  fallbackUrl: string = PRESET_THUMBNAILS[3].url,
+  proxyBaseUrl: string = process.env.NEXT_PUBLIC_AVATAR_PROXY_URL ?? ""
+) {
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      return fallbackUrl;
+    }
+
+    if (/\.(avif|gif|jpe?g|png|webp)$/i.test(parsed.pathname)) {
+      return url;
+    }
+
+    const host = parsed.hostname.toLowerCase();
+    const isFacebook =
+      host === "facebook.com" ||
+      host.endsWith(".facebook.com") ||
+      host === "fb.watch" ||
+      host.endsWith(".fb.watch");
+
+    if (isFacebook) {
+      const parts = parsed.pathname.split("/").filter(Boolean);
+      const nonAvatarSegments = ["groups", "events", "sharer", "people", "pages", "permalink.php"];
+
+      if (parsed.pathname === "/profile.php") {
+        const id = parsed.searchParams.get("id");
+        if (!id) return fallbackUrl;
+        const cleanProxy = proxyBaseUrl.trim().replace(/\/+$/, "");
+        return cleanProxy
+          ? `${cleanProxy}/?url=${encodeURIComponent(url)}`
+          : `https://graph.facebook.com/${encodeURIComponent(id)}/picture?type=large`;
+      }
+
+      if (parts.length === 0 || nonAvatarSegments.includes(parts[0])) {
+        return fallbackUrl;
+      }
+
+      const cleanProxy = proxyBaseUrl.trim().replace(/\/+$/, "");
+      if (cleanProxy) {
+        return `${cleanProxy}/?url=${encodeURIComponent(url)}`;
+      }
+
+      if (parts[0] === "share") {
+        return fallbackUrl;
+      }
+
+      return `https://graph.facebook.com/${encodeURIComponent(parts[0])}/picture?type=large`;
+    }
+
+    return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(parsed.hostname)}&sz=128`;
+  } catch {
+    return fallbackUrl;
+  }
+}
+
 export function getThumbnailUrl(type: string, customUrl: string) {
   if (type === "custom") {
     return customUrl.trim() || PRESET_THUMBNAILS[0].url;

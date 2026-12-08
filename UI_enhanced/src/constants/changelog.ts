@@ -16,10 +16,42 @@ export interface ReleaseVersion {
 
 export const CHANGELOG_DATA: ReleaseVersion[] = [
   {
+    version: "v2.7.0",
+    date: "09/12/2026",
+    title: "Ra mắt Sổ tay Sinh viên HUFLIT 2026 & Nâng cấp Kênh thông tin",
+    isLatest: true,
+    highlight: "Tích hợp đầy đủ Sổ tay Sinh viên HUFLIT 2026 với tìm kiếm không dấu, danh bạ Kênh thông tin qua Cloudflare Worker avatar proxy và cân bằng lại bố cục tab Thang điểm.",
+    changes: [
+      {
+        type: "feat",
+        description: "Thay thế phần Bản tin cũ bằng Sổ tay Sinh viên HUFLIT 2026 gồm 7 nhóm (30 chủ đề): Quy chế đào tạo 21 mục, Học bổng 60 tỷ, Sơ đồ 4 cơ sở, Liên hệ 13 đơn vị, Thủ tục Portal, BHYT, Bãi xe & Tư vấn tâm lý."
+      },
+      {
+        type: "feat",
+        description: "Hỗ trợ tìm kiếm tiếng Việt không dấu, tô sáng từ khóa khớp, ghim mục Đã lưu, sao chép nhanh SĐT/Email và khóa cố định vị trí tiêu đề khi đóng/mở."
+      },
+      {
+        type: "feat",
+        description: "Triển khai Cloudflare Worker Avatar Proxy giúp hiển thị ảnh đại diện thật cho Kênh thông tin HUFLIT trên cả Web lẫn Android mà không bị trình duyệt chặn."
+      },
+      {
+        type: "improve",
+        description: "Chuyển tab Tin tức sang Segmented Switch toàn chiều rộng và tổ chức lại Kênh thông tin HUFLIT dạng danh bạ 2 cột phân nhóm theo Trường, Khoa, Đoàn – Hội & CLB."
+      },
+      {
+        type: "improve",
+        description: "Cân bằng chiều cao 2 cột trong tab Thang điểm và bố trí Ký hiệu Phòng học & Cơ sở thành 4 thẻ ngang gọn gàng."
+      },
+      {
+        type: "fix",
+        description: "Cập nhật các liên kết lỗi/hết hạn trong Sổ tay Sinh viên và danh sách Kênh thông tin HUFLIT."
+      }
+    ]
+  },
+  {
     version: "v2.6.0",
     date: "06/12/2026",
     title: "Ra mắt Chương trình Đào tạo & Ứng dụng Android",
-    isLatest: true,
     highlight: "Tra cứu CTĐT theo khóa ngay trong ứng dụng, đồng thời ra mắt bản Android chính thức với giao diện di động gọn và phản hồi chạm tốt hơn.",
     changes: [
       {
@@ -176,8 +208,8 @@ export const CHANGELOG_DATA: ReleaseVersion[] = [
 
 export const getLatestVersion = () => {
   return CHANGELOG_DATA[0] || {
-    version: "v2.6.0",
-    date: "06/12/2026",
+    version: "v2.7.0",
+    date: "09/12/2026",
     title: "Phiên bản hiện tại"
   };
 };

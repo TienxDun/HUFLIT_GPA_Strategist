@@ -1,0 +1,406 @@
+"use client";
+
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Bookmark, BookOpenCheck, ChevronsDownUp, ChevronsUpDown, ExternalLink, X } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import {
+  countHandbookByCategory,
+  filterHandbookEntries,
+  HANDBOOK_CATEGORIES,
+  HANDBOOK_ENTRIES,
+  HANDBOOK_SOURCE_URL,
+  type HandbookCategoryKey,
+  type HandbookEntry,
+} from "@/constants/handbook";
+import { cn } from "@/lib/utils";
+
+import { CategoryFilters } from "../news/CategoryFilters";
+import { EmptyState } from "../news/EmptyState";
+import { SearchField } from "../news/SearchField";
+import { openExternalUrl } from "../news/news-utils";
+import { HandbookAccordionItem } from "./HandbookAccordionItem";
+import { HANDBOOK_CATEGORY_UI } from "./handbook-ui-config";
+
+const BOOKMARKS_STORAGE_KEY = "huflit_handbook_bookmarks";
+const CATEGORY_KEYS = Object.keys(HANDBOOK_CATEGORIES) as HandbookCategoryKey[];
+
+export function HandbookSection() {
+  const [activeCategory, setActiveCategory] = useState<string>("all");
+  const [search, setSearch] = useState("");
+  const [openIds, setOpenIds] = useState<Set<string>>(() => new Set());
+  const [openedOnceIds, setOpenedOnceIds] = useState<Set<string>>(() => new Set());
+  const [bookmarkedIds, setBookmarkedIds] = useState<Set<string>>(() => new Set());
+  const [showSavedOnly, setShowSavedOnly] = useState(false);
+  const pendingAnchorRef = useRef<{ id: string; top: number } | null>(null);
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(BOOKMARKS_STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        const validIds = parsed.filter((id): id is string => typeof id === "string");
+        setBookmarkedIds(new Set(validIds));
+      }
+    } catch {
+      // Ignore malformed localStorage entries
+    }
+  }, []);
+
+  const persistBookmarks = (next: Set<string>) => {
+    try {
+      window.localStorage.setItem(BOOKMARKS_STORAGE_KEY, JSON.stringify([...next]));
+    } catch {
+      // Ignore storage quota errors
+    }
+  };
+
+  const categoryCounts = useMemo(() => countHandbookByCategory(HANDBOOK_ENTRIES), []);
+
+  const filteredEntries = useMemo(() => {
+    const base = showSavedOnly
+      ? HANDBOOK_ENTRIES.filter((entry) => bookmarkedIds.has(entry.id))
+      : HANDBOOK_ENTRIES;
+    return filterHandbookEntries(base, activeCategory, search);
+  }, [activeCategory, bookmarkedIds, search, showSavedOnly]);
+
+  const groupedEntries = useMemo(() => {
+    const groups = new Map<HandbookCategoryKey, HandbookEntry[]>();
+    for (const key of CATEGORY_KEYS) {
+      groups.set(key, []);
+    }
+    for (const entry of filteredEntries) {
+      groups.get(entry.category)?.push(entry);
+    }
+    return CATEGORY_KEYS.map((key) => ({
+      key,
+      entries: groups.get(key) ?? [],
+    })).filter((group) => group.entries.length > 0);
+  }, [filteredEntries]);
+
+  const trimmedSearch = search.trim();
+  const useUnifiedGroupLayout = !trimmedSearch && !showSavedOnly;
+  const isAutoExpandSearch = trimmedSearch.length > 0 && filteredEntries.length <= 3;
+
+  const openVisibleCount = useMemo(
+    () => filteredEntries.filter((entry) => openIds.has(entry.id)).length,
+    [filteredEntries, openIds]
+  );
+
+  const canExpandAll = openVisibleCount === 0 && filteredEntries.length > 0 && filteredEntries.length <= 8;
+
+  const markOpenedOnce = (ids: string[]) => {
+    setOpenedOnceIds((prev) => {
+      let changed = false;
+      const next = new Set(prev);
+      for (const id of ids) {
+        if (!next.has(id)) {
+          next.add(id);
+          changed = true;
+        }
+      }
+      return changed ? next : prev;
+    });
+  };
+
+  useLayoutEffect(() => {
+    const anchor = pendingAnchorRef.current;
+    if (!anchor) return;
+    pendingAnchorRef.current = null;
+
+    const adjustScroll = () => {
+      const el = document.getElementById(`handbook-item-${anchor.id}`);
+      if (!el) return;
+      const delta = el.getBoundingClientRect().top - anchor.top;
+      if (Math.abs(delta) > 0.5) {
+        window.scrollBy(0, delta);
+      }
+    };
+
+    adjustScroll();
+    const rafId = window.requestAnimationFrame(adjustScroll);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [openIds]);
+
+  const toggleItem = (id: string) => {
+    const el = document.getElementById(`handbook-item-${id}`);
+    if (el) {
+      pendingAnchorRef.current = {
+        id,
+        top: el.getBoundingClientRect().top,
+      };
+    }
+
+    setOpenIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      return next;
+    });
+    markOpenedOnce([id]);
+  };
+
+  const handleCollapseFromBottom = (id: string) => {
+    const el = document.getElementById(`handbook-item-${id}`);
+    const isTitleAboveViewport = el ? el.getBoundingClientRect().top < 84 : false;
+
+    setOpenIds((prev) => {
+      const next = new Set(prev);
+      next.delete(id);
+      return next;
+    });
+
+    if (isTitleAboveViewport && el) {
+      window.requestAnimationFrame(() => {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+  };
+
+  const toggleBookmark = (id: string) => {
+    setBookmarkedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      persistBookmarks(next);
+      if (next.size === 0) {
+        setShowSavedOnly(false);
+      }
+      return next;
+    });
+  };
+
+  const handleCollapseAll = () => {
+    setOpenIds(new Set());
+  };
+
+  const handleExpandAll = () => {
+    const ids = filteredEntries.map((entry) => entry.id);
+    setOpenIds(new Set(ids));
+    markOpenedOnce(ids);
+  };
+
+  const handleResetFilters = () => {
+    setSearch("");
+    setActiveCategory("all");
+    setShowSavedOnly(false);
+  };
+
+  return (
+    <section className="space-y-2.5" aria-labelledby="handbook-section-title">
+      <div className="flex items-start justify-between border-b border-slate-100/80 pb-2">
+        <div className="min-w-0 flex-1">
+          <h3 id="handbook-section-title" className="truncate text-sm font-bold text-slate-800">
+            Sổ tay Sinh viên HUFLIT 2026
+          </h3>
+          <p className="truncate text-[10px] font-medium leading-relaxed text-slate-400">
+            Quy chế đào tạo, học bổng, sơ đồ phòng học &amp; tiện ích sinh viên
+          </p>
+        </div>
+
+        <div className="ml-2 flex shrink-0 items-center gap-1.5 pt-0.5">
+          {bookmarkedIds.size > 0 && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setShowSavedOnly((prev) => !prev)}
+              aria-pressed={showSavedOnly}
+              aria-label="Lọc các mục đã lưu"
+              className={cn(
+                "h-8 gap-1 rounded-lg px-2 text-xs font-semibold transition-all cursor-pointer sm:px-2.5",
+                showSavedOnly
+                  ? "border-amber-300 bg-amber-50 text-amber-700 hover:bg-amber-100/70"
+                  : "border-slate-200/80 text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+              )}
+            >
+              <Bookmark
+                className={cn(
+                  "h-3.5 w-3.5",
+                  showSavedOnly ? "fill-amber-500 text-amber-600" : "text-amber-500"
+                )}
+              />
+              <span className="hidden sm:inline">Đã lưu</span>
+              <span className="rounded-full bg-amber-100/90 px-1.5 py-0 text-[10px] font-bold text-amber-800">
+                {bookmarkedIds.size}
+              </span>
+            </Button>
+          )}
+
+          {openVisibleCount > 0 ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleCollapseAll}
+              aria-label={`Thu gọn ${openVisibleCount} mục đang mở`}
+              className="h-8 gap-1 rounded-lg border-slate-200/80 px-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 cursor-pointer sm:px-2.5"
+            >
+              <ChevronsDownUp className="h-3.5 w-3.5 text-blue-600" />
+              <span>Thu gọn ({openVisibleCount})</span>
+            </Button>
+          ) : canExpandAll ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleExpandAll}
+              aria-label="Mở tất cả các mục đang hiển thị"
+              className="h-8 gap-1 rounded-lg border-slate-200/80 px-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 cursor-pointer sm:px-2.5"
+            >
+              <ChevronsUpDown className="h-3.5 w-3.5 text-blue-600" />
+              <span>Mở tất cả</span>
+            </Button>
+          ) : null}
+
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => openExternalUrl(HANDBOOK_SOURCE_URL)}
+            aria-label="Mở bản gốc Sổ tay Sinh viên HUFLIT 2026"
+            className="h-8 gap-1 rounded-lg border-slate-200/80 px-2 text-xs font-semibold text-blue-600 transition-all hover:border-blue-200 hover:bg-blue-50/50 cursor-pointer sm:px-2.5"
+          >
+            <ExternalLink className="h-3.5 w-3.5" />
+            <span className="sm:hidden">Gốc</span>
+            <span className="hidden sm:inline">Bản gốc</span>
+          </Button>
+        </div>
+      </div>
+
+      <SearchField
+        label="Tìm kiếm trong sổ tay sinh viên"
+        placeholder="Tìm nhanh: quy chế, giờ 12 tiết, SĐT khoa, học bổng, bãi xe..."
+        value={search}
+        onChange={setSearch}
+      />
+
+      {/* Category filters with right fade mask */}
+      <div className="relative">
+        <CategoryFilters
+          active={activeCategory}
+          categories={HANDBOOK_CATEGORIES}
+          counts={categoryCounts}
+          onChange={setActiveCategory}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-slate-50/95 via-slate-50/70 to-transparent"
+        />
+      </div>
+
+      {(trimmedSearch || showSavedOnly) && (
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/70 bg-white/80 px-3 py-1.5 text-[11px] text-slate-600">
+          <span>
+            {showSavedOnly ? "Đang xem mục đã lưu · " : ""}
+            Tìm thấy <strong className="text-slate-900">{filteredEntries.length}</strong> mục
+            {trimmedSearch ? (
+              <>
+                {" "}
+                cho <strong className="text-blue-700">&ldquo;{trimmedSearch}&rdquo;</strong>
+              </>
+            ) : null}
+          </span>
+          <button
+            type="button"
+            onClick={handleResetFilters}
+            className="inline-flex shrink-0 items-center gap-1 font-semibold text-slate-500 hover:text-blue-600 cursor-pointer"
+          >
+            <X className="h-3 w-3" />
+            Xóa lọc
+          </button>
+        </div>
+      )}
+
+      {filteredEntries.length === 0 ? (
+        <EmptyState
+          icon={<BookOpenCheck className="mb-3 h-10 w-10 text-slate-300 opacity-60" />}
+          title="Không tìm thấy mục phù hợp"
+          description="Thử tìm với từ khóa không dấu (ví dụ: phuc khao, bai xe, hoc bong) hoặc đặt lại bộ lọc."
+          onRefresh={handleResetFilters}
+        />
+      ) : useUnifiedGroupLayout ? (
+        <div className="space-y-4 pt-0.5 [overflow-anchor:none]">
+          {groupedEntries.map((group) => {
+            const categoryUi = HANDBOOK_CATEGORY_UI[group.key];
+            const GroupIcon = categoryUi.icon;
+
+            return (
+              <div
+                key={group.key}
+                className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm"
+              >
+                <div className="flex items-center gap-2.5 border-b border-slate-100 bg-slate-50/75 px-3.5 py-2.5 sm:px-4">
+                  <div
+                    className={cn(
+                      "flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ring-1",
+                      categoryUi.iconClass
+                    )}
+                  >
+                    <GroupIcon className="h-3.5 w-3.5" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5">
+                      <h4 className="truncate text-xs font-extrabold tracking-tight text-slate-800 sm:text-[13px]">
+                        {categoryUi.groupTitle}
+                      </h4>
+                      <span className="rounded-full bg-white px-1.5 py-0.5 text-[10px] font-bold text-slate-500 ring-1 ring-slate-200/70">
+                        {group.entries.length}
+                      </span>
+                    </div>
+                    <p className="truncate text-[10px] font-medium text-slate-400">
+                      {categoryUi.groupSubtitle}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="divide-y divide-slate-100">
+                  {group.entries.map((entry) => (
+                    <HandbookAccordionItem
+                      key={entry.id}
+                      entry={entry}
+                      variant="grouped"
+                      isOpen={openIds.has(entry.id)}
+                      hasBeenOpened={openedOnceIds.has(entry.id)}
+                      onToggle={() => toggleItem(entry.id)}
+                      onCollapseFromBottom={() => handleCollapseFromBottom(entry.id)}
+                      showCategoryBadge={false}
+                      isBookmarked={bookmarkedIds.has(entry.id)}
+                      onToggleBookmark={() => toggleBookmark(entry.id)}
+                      highlightQuery={trimmedSearch}
+                    />
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="space-y-2.5 [overflow-anchor:none]">
+          {filteredEntries.map((entry) => (
+            <HandbookAccordionItem
+              key={entry.id}
+              entry={entry}
+              variant="standalone"
+              isOpen={isAutoExpandSearch || openIds.has(entry.id)}
+              hasBeenOpened={openedOnceIds.has(entry.id)}
+              onToggle={() => toggleItem(entry.id)}
+              onCollapseFromBottom={() => handleCollapseFromBottom(entry.id)}
+              showCategoryBadge
+              isBookmarked={bookmarkedIds.has(entry.id)}
+              onToggleBookmark={() => toggleBookmark(entry.id)}
+              highlightQuery={trimmedSearch}
+            />
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}

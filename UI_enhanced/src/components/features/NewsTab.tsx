@@ -1,56 +1,39 @@
 "use client";
 
 import React, { memo, useMemo, useState } from "react";
+import { motion } from "framer-motion";
+import { BookOpen, Megaphone } from "lucide-react";
 
-import { useNewsState } from "@/hooks/useNewsState";
-
-import { CommunityBanner } from "./news/CommunityBanner";
-import { FanpageSection } from "./news/FanpageSection";
-import { NewsFormModal } from "./news/NewsFormModal";
-import { ManageFanpagesModal } from "./news/ManageFanpagesModal";
-import { ManageNewsModal } from "./news/ManageNewsModal";
-import { NewsSection } from "./news/NewsSection";
-import { countByCategory, getThumbnailUrl } from "./news/news-utils";
-import { useNewsForm } from "./news/useNewsForm";
 import { ScrollToTop } from "@/components/ui/ScrollToTop";
+import { HANDBOOK_ENTRIES } from "@/constants/handbook";
+import { useNewsState } from "@/hooks/useNewsState";
+import { cn } from "@/lib/utils";
+
+import { HandbookSection } from "./handbook/HandbookSection";
+import { FanpageSection } from "./news/FanpageSection";
+import { ManageFanpagesModal } from "./news/ManageFanpagesModal";
+import { NewsFormModal } from "./news/NewsFormModal";
+import { countByCategory } from "./news/news-utils";
+import { useNewsForm } from "./news/useNewsForm";
+
+type ActiveSection = "handbook" | "fanpages";
 
 export const NewsTab = memo(() => {
+  const [activeSection, setActiveSection] = useState<ActiveSection>("handbook");
   const [isManageFanpagesOpen, setIsManageFanpagesOpen] = useState(false);
-  const [isManageNewsOpen, setIsManageNewsOpen] = useState(false);
   const {
-    newsItems,
     fanpageItems,
-    isLoading,
     isLoadingFanpages,
     isSubmitting,
-    publishNews,
-    editNewsItem,
-    removeNewsItem,
     publishFanpage,
     editFanpageItem,
     removeFanpageItem,
-    refreshNews,
-  } = useNewsState();
+    refreshFanpages,
+  } = useNewsState({ loadNewsOnMount: false });
 
   const form = useNewsForm();
-  const [activeCategory, setActiveCategory] = useState<string>("all");
   const [activeFanpageCategory, setActiveFanpageCategory] = useState<string>("all");
-  const [newsSearch, setNewsSearch] = useState("");
   const [fanpageSearch, setFanpageSearch] = useState("");
-
-  const filteredNews = useMemo(() => {
-    const query = newsSearch.trim().toLowerCase();
-
-    return newsItems.filter((item) => {
-      const matchesCategory = activeCategory === "all" || item.category === activeCategory;
-      const matchesSearch =
-        !query ||
-        item.title.toLowerCase().includes(query) ||
-        item.description.toLowerCase().includes(query);
-
-      return matchesCategory && matchesSearch;
-    });
-  }, [activeCategory, newsItems, newsSearch]);
 
   const filteredFanpages = useMemo(() => {
     const query = fanpageSearch.trim().toLowerCase();
@@ -58,7 +41,7 @@ export const NewsTab = memo(() => {
     return fanpageItems.filter((page) => {
       const matchesCategory =
         activeFanpageCategory === "all" ||
-        page.category.includes(activeFanpageCategory as any);
+        page.category.includes(activeFanpageCategory as never);
       const matchesSearch =
         !query ||
         page.name.toLowerCase().includes(query) ||
@@ -68,25 +51,7 @@ export const NewsTab = memo(() => {
     });
   }, [activeFanpageCategory, fanpageItems, fanpageSearch]);
 
-  const newsCategoryCounts = useMemo(() => countByCategory(newsItems), [newsItems]);
   const fanpageCategoryCounts = useMemo(() => countByCategory(fanpageItems), [fanpageItems]);
-
-  const handleSubmitNews = async (event: React.FormEvent) => {
-    event.preventDefault();
-
-    const payload = {
-      title: form.news.title,
-      description: form.news.description,
-      facebookUrl: form.news.sourceUrl,
-      category: form.news.category,
-      thumbnailUrl: getThumbnailUrl(form.news.thumbnailType, form.news.customThumbnailUrl),
-    };
-    const success = form.editingId
-      ? await editNewsItem(form.editingId, payload)
-      : await publishNews(payload, form.pin);
-
-    if (success) form.close();
-  };
 
   const handleSubmitFanpage = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -104,43 +69,104 @@ export const NewsTab = memo(() => {
     if (success) form.close();
   };
 
+  const switcherItems: {
+    id: ActiveSection;
+    label: string;
+    mobileLabel: string;
+    count: number | null;
+    icon: typeof BookOpen;
+  }[] = [
+    {
+      id: "handbook",
+      label: "Sổ tay Sinh viên",
+      mobileLabel: "Sổ tay SV",
+      count: HANDBOOK_ENTRIES.length,
+      icon: BookOpen,
+    },
+    {
+      id: "fanpages",
+      label: "Kênh thông tin HUFLIT",
+      mobileLabel: "Kênh thông tin",
+      count: fanpageItems.length > 0 ? fanpageItems.length : null,
+      icon: Megaphone,
+    },
+  ];
+
   return (
     <div className="min-w-full space-y-4 pb-8">
-      <CommunityBanner onAddClick={() => form.openCreate("news")} />
-      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(320px,1fr)]">
-        <NewsSection
-          activeCategory={activeCategory}
-          counts={newsCategoryCounts}
-          filteredNews={filteredNews}
-          isLoading={isLoading}
-          items={newsItems}
-          search={newsSearch}
-          onAdd={() => form.openCreate("news")}
-          onCategoryChange={setActiveCategory}
-          onManage={() => setIsManageNewsOpen(true)}
-          onRefresh={refreshNews}
-          onSearchChange={setNewsSearch}
-        />
-        <FanpageSection
-          activeCategory={activeFanpageCategory}
-          counts={fanpageCategoryCounts}
-          filteredFanpages={filteredFanpages}
-          isLoading={isLoadingFanpages}
-          items={fanpageItems}
-          search={fanpageSearch}
-          onAdd={() => form.openCreate("fanpage")}
-          onCategoryChange={setActiveFanpageCategory}
-          onManage={() => setIsManageFanpagesOpen(true)}
-          onRefresh={refreshNews}
-          onSearchChange={setFanpageSearch}
-        />
+      {/* Segmented Switch */}
+      <div
+        role="tablist"
+        aria-label="Chuyển đổi giữa Sổ tay Sinh viên và Kênh thông tin HUFLIT"
+        className="grid w-full grid-cols-2 rounded-2xl border border-slate-200/80 bg-white/85 p-1 shadow-sm backdrop-blur-sm"
+      >
+        {switcherItems.map((item) => {
+          const isActive = activeSection === item.id;
+          const Icon = item.icon;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => setActiveSection(item.id)}
+              className={cn(
+                "relative z-10 flex w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 cursor-pointer sm:px-4",
+                isActive ? "text-blue-700" : "text-slate-500 hover:text-slate-800"
+              )}
+            >
+              {isActive && (
+                <motion.div
+                  layoutId="news-subtab-active"
+                  className="absolute inset-0 rounded-xl bg-blue-50 shadow-sm ring-1 ring-blue-100 -z-10"
+                  transition={{ type: "spring", bounce: 0.2, duration: 0.45 }}
+                />
+              )}
+              <Icon className={cn("h-3.5 w-3.5 shrink-0", isActive ? "text-blue-600" : "text-slate-400")} />
+              <span className="truncate sm:hidden">{item.mobileLabel}</span>
+              <span className="hidden truncate sm:inline">{item.label}</span>
+              {item.count !== null && (
+                <span
+                  className={cn(
+                    "shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none",
+                    isActive ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-500"
+                  )}
+                >
+                  {item.count}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Full-width active view */}
+      <div className="w-full">
+        {activeSection === "handbook" ? (
+          <HandbookSection />
+        ) : (
+          <FanpageSection
+            activeCategory={activeFanpageCategory}
+            counts={fanpageCategoryCounts}
+            filteredFanpages={filteredFanpages}
+            isLoading={isLoadingFanpages}
+            items={fanpageItems}
+            layout="grid"
+            search={fanpageSearch}
+            onAdd={() => form.openCreate("fanpage")}
+            onCategoryChange={setActiveFanpageCategory}
+            onManage={() => setIsManageFanpagesOpen(true)}
+            onRefresh={refreshFanpages}
+            onSearchChange={setFanpageSearch}
+          />
+        )}
       </div>
 
       <NewsFormModal
         form={form}
         isSubmitting={isSubmitting}
         onSubmitFanpage={handleSubmitFanpage}
-        onSubmitNews={handleSubmitNews}
+        hideNewsTab
       />
 
       <ManageFanpagesModal
@@ -153,14 +179,6 @@ export const NewsTab = memo(() => {
         isSubmitting={isSubmitting}
       />
 
-      <ManageNewsModal
-        isOpen={isManageNewsOpen}
-        onClose={() => setIsManageNewsOpen(false)}
-        news={newsItems}
-        onEdit={form.openNewsEdit}
-        onDelete={removeNewsItem}
-        isSubmitting={isSubmitting}
-      />
       <ScrollToTop />
     </div>
   );

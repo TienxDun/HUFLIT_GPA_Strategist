@@ -33,10 +33,11 @@ function syncWithOptimisticItems<T extends { id: string }>(
   };
 }
 
-export function useNewsState() {
+export function useNewsState(options?: { loadNewsOnMount?: boolean }) {
+  const loadNewsOnMount = options?.loadNewsOnMount ?? true;
   const [newsItems, setNewsItems] = useState<NewsItem[]>(cacheNewsItems || []);
   const [fanpageItems, setFanpageItems] = useState<FanpageItem[]>(cacheFanpageItems || []);
-  const [isLoading, setIsLoading] = useState(!cacheNewsItems);
+  const [isLoading, setIsLoading] = useState(loadNewsOnMount && !cacheNewsItems);
   const [isLoadingFanpages, setIsLoadingFanpages] = useState(!cacheFanpageItems);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -84,9 +85,11 @@ export function useNewsState() {
   }, []);
 
   useEffect(() => {
-    loadNews();
+    if (loadNewsOnMount) {
+      loadNews();
+    }
     loadFanpages();
-  }, [loadNews, loadFanpages]);
+  }, [loadNews, loadFanpages, loadNewsOnMount]);
 
   // ── Auth ──────────────────────────────────────────────────────────────────
 

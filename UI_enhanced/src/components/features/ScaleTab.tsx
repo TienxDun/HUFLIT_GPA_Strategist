@@ -7,20 +7,19 @@ import { RoomCodeTable } from "./scale/RoomCodeTable";
 
 export const ScaleTab = memo(() => {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start pb-4 min-w-full">
-      
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch pb-4 min-w-full">
       {/* Cột trái: Thang điểm & Xếp loại */}
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.5, delay: 0.1 }}
-        className="lg:col-span-4 static lg:sticky lg:top-20 space-y-2 h-fit z-20 self-start w-full"
+        className="lg:col-span-4 flex flex-col justify-between gap-2.5 w-full"
       >
         {/* Card 1: Thang điểm học tập */}
         <GradeScaleTable />
 
         {/* Card 2: Xếp loại học lực */}
-        <RankTable 
+        <RankTable
           title="Xếp loại Học lực"
           data={[
             { rank: "Xuất sắc", range: "3.6 - 4.0", color: "bg-emerald-100 text-emerald-700" },
@@ -33,7 +32,7 @@ export const ScaleTab = memo(() => {
         />
 
         {/* Card 3: Điểm rèn luyện */}
-        <RankTable 
+        <RankTable
           title="Điểm rèn luyện"
           labelColumnName="Xếp loại"
           valueColumnName="Khoảng điểm"
@@ -48,17 +47,25 @@ export const ScaleTab = memo(() => {
         />
       </motion.div>
 
-      {/* Cột phải: Thời gian biểu & Ký hiệu phòng học */}
-      <motion.div 
+      {/* Cột phải: Thời gian biểu tiết học (đồng bộ chiều cao cột trái) */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.15 }}
+        className="lg:col-span-8 flex flex-col w-full"
+      >
+        <ScheduleTable />
+      </motion.div>
+
+      {/* Hàng dưới toàn chiều rộng: Ký hiệu phòng học & Cơ sở (Bento ngang) */}
+      <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.2 }}
-        className="lg:col-span-8 space-y-3"
+        className="lg:col-span-12 w-full"
       >
-        <ScheduleTable />
         <RoomCodeTable />
       </motion.div>
-
     </div>
   );
 });

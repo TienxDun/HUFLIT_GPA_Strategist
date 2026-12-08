@@ -14,13 +14,15 @@ export function NewsFormModal({
   isSubmitting,
   onSubmitFanpage,
   onSubmitNews,
+  hideNewsTab = false,
 }: {
   form: NewsFormState;
   isSubmitting: boolean;
   onSubmitFanpage: (event: React.FormEvent) => void;
-  onSubmitNews: (event: React.FormEvent) => void;
+  onSubmitNews?: (event: React.FormEvent) => void;
+  hideNewsTab?: boolean;
 }) {
-  const isNews = form.type === "news";
+  const isNews = !hideNewsTab && form.type === "news";
   const isEditing = Boolean(form.editingId);
 
   return (
@@ -29,16 +31,16 @@ export function NewsFormModal({
         <DialogHeader className="gap-1 pb-1">
           <DialogTitle className="flex items-center gap-2 text-base font-bold text-slate-800 sm:text-lg">
             {isEditing ? <Edit2 className="h-5 w-5 text-blue-600" /> : <Plus className="h-5 w-5 text-blue-600" />}
-            {getFormTitle(form.type, isEditing)}
+            {getFormTitle(isNews ? "news" : "fanpage", isEditing)}
           </DialogTitle>
           <p className="text-[11px] font-medium leading-snug text-slate-400 sm:text-xs">
-            {getFormDescription(form.type, isEditing)}
+            {getFormDescription(isNews ? "news" : "fanpage", isEditing)}
           </p>
         </DialogHeader>
 
-        {!isEditing && <FormTypeTabs active={form.type} onChange={form.setType} />}
+        {!isEditing && !hideNewsTab && <FormTypeTabs active={form.type} onChange={form.setType} />}
 
-        {isNews ? (
+        {isNews && onSubmitNews ? (
           <NewsForm
             form={form.news}
             isEditing={isEditing}

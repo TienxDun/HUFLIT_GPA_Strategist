@@ -57,6 +57,7 @@ jobs:
       - name: Build static site
         env:
           NEXT_PUBLIC_CF_BEACON_TOKEN: ${{ vars.NEXT_PUBLIC_CF_BEACON_TOKEN }}
+          NEXT_PUBLIC_AVATAR_PROXY_URL: ${{ vars.NEXT_PUBLIC_AVATAR_PROXY_URL }}
         run: npm run build
 
       - name: Upload artifact
