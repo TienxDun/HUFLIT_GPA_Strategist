@@ -351,18 +351,16 @@ export function HandbookSection() {
                     <GroupIcon className="h-3.5 w-3.5" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5">
-                      <h4 className="truncate text-xs font-extrabold tracking-tight text-slate-800 dark:text-slate-100 sm:text-[13px]">
-                        {categoryUi.groupTitle}
-                      </h4>
-                      <span className="rounded-full bg-white dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-bold text-slate-500 dark:text-slate-400 ring-1 ring-slate-200/70 dark:ring-slate-700">
-                        {group.entries.length}
-                      </span>
-                    </div>
+                    <h4 className="truncate text-xs font-extrabold tracking-tight text-slate-800 dark:text-slate-100 sm:text-[13px]">
+                      {categoryUi.groupTitle}
+                    </h4>
                     <p className="truncate text-[10px] font-medium text-slate-400 dark:text-slate-500">
                       {categoryUi.groupSubtitle}
                     </p>
                   </div>
+                  <span className="shrink-0 rounded-full bg-white dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-bold text-slate-500 dark:text-slate-400 ring-1 ring-slate-200/70 dark:ring-slate-700">
+                    {group.entries.length}
+                  </span>
                 </div>
 
                 <div className="divide-y divide-slate-100 dark:divide-slate-800">
