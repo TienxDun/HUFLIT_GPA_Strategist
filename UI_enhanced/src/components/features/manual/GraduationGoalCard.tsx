@@ -197,7 +197,6 @@ const GraduationGoalCard = memo(({
       ? {
           box: "bg-amber-50/75 border-amber-200 dark:bg-amber-500/10 dark:border-amber-500/25",
           value: "text-amber-600 dark:text-amber-400",
-          chip: "bg-amber-100/80 text-amber-800 border-amber-200/80 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/30",
           sub: "text-amber-800/90 dark:text-amber-200/85",
           divider: "border-amber-200/70 dark:border-amber-500/20",
         }
@@ -205,14 +204,12 @@ const GraduationGoalCard = memo(({
       ? {
           box: "bg-emerald-50/75 border-emerald-200 dark:bg-emerald-500/10 dark:border-emerald-500/25",
           value: "text-emerald-600 dark:text-emerald-400",
-          chip: "bg-emerald-100/80 text-emerald-800 border-emerald-200/80 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/30",
           sub: "text-emerald-800/90 dark:text-emerald-200/85",
           divider: "border-emerald-200/70 dark:border-emerald-500/20",
         }
       : {
           box: "bg-blue-50/60 border-blue-100 dark:bg-blue-500/10 dark:border-blue-500/25",
           value: "text-blue-600 dark:text-blue-400",
-          chip: "bg-blue-100/80 text-blue-800 border-blue-200/80 dark:bg-blue-500/20 dark:text-blue-300 dark:border-blue-500/30",
           sub: "text-slate-600 dark:text-slate-300",
           divider: "border-blue-200/70 dark:border-blue-500/20",
         };
@@ -261,15 +258,6 @@ const GraduationGoalCard = memo(({
                   Khung tín chỉ tốt nghiệp
                 </span>
               </div>
-              <span
-                className={`text-[11px] font-extrabold whitespace-nowrap ${
-                  isCompletedCredits
-                    ? "text-emerald-600 dark:text-emerald-400"
-                    : "text-blue-600 dark:text-blue-400"
-                }`}
-              >
-                {isCompletedCredits ? "Đã đủ 100%" : `${analysis.progressPercent}%`}
-              </span>
             </div>
 
             {/* Bộ chọn 4 nút ngang: 130 / 135 / 140 / Tự nhập */}
@@ -430,9 +418,6 @@ const GraduationGoalCard = memo(({
                   Mục tiêu xếp loại
                 </span>
               </div>
-              <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap">
-                GPA ≥ {targetGPA.toFixed(2)}
-              </span>
             </div>
 
             <div className="bg-slate-100/90 dark:bg-slate-800/80 p-1 rounded-xl grid grid-cols-4 gap-1">
@@ -486,11 +471,6 @@ const GraduationGoalCard = memo(({
                 <span className="text-[10.5px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider whitespace-nowrap">
                   GPA cần đạt
                 </span>
-                <span
-                  className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[10.5px] font-bold whitespace-nowrap ${statusTone.chip}`}
-                >
-                  {analysis.gradeBadgeText}
-                </span>
               </div>
 
               {/* Row 2: Hero KPI + Baseline-aligned Metadata */}
@@ -538,19 +518,6 @@ const GraduationGoalCard = memo(({
                 >
                   {analysis.gradeSuggestionText}
                 </p>
-
-                {analysis.status === "NEEDS_RETAKES" && (
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-amber-800 dark:text-amber-300">
-                    <span>Nên cải thiện ~{analysis.approxRetakeCourses} môn D/C</span>
-                    <button
-                      type="button"
-                      onClick={handleGoToRoadmap}
-                      className="font-bold underline hover:text-amber-900 dark:hover:text-amber-200 active:scale-95 transition-all cursor-pointer shrink-0"
-                    >
-                      Xem gợi ý →
-                    </button>
-                  </div>
-                )}
               </div>
             </div>
 
