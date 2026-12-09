@@ -45,7 +45,7 @@ export const AppFooter = memo(() => {
               <span className="font-mono font-bold text-slate-700 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400">
                 {latest.version}
               </span>
-              <span className="text-slate-400 dark:text-slate-500 group-hover:text-blue-500 dark:group-hover:text-blue-300 font-mono text-[10.5px]">
+              <span className="text-slate-500 dark:text-slate-400 group-hover:text-blue-500 dark:group-hover:text-blue-300 font-mono text-[11px]">
                 ({latest.date})
               </span>
             </button>

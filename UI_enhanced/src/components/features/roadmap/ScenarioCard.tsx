@@ -274,11 +274,11 @@ const RescueSuggestions = memo(({ suggestions, hasManualData, missingScenarios, 
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Khoảng cách mục tiêu</span>
               {suggestions.length > 0 ? (
-                <Badge className="bg-gradient-to-r from-indigo-600 to-blue-600 text-white border-none text-[9px] font-black px-2.5 h-4.5 rounded-full shadow-sm shadow-indigo-200 dark:shadow-none uppercase tracking-wider">
+                <Badge className="bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/25 text-[9px] font-black px-2.5 h-4.5 rounded-full uppercase tracking-wider">
                   CÓ THỂ CỨU VÃN
                 </Badge>
               ) : (
-                <Badge className="bg-gradient-to-r from-orange-500 to-amber-500 text-white border-none text-[9px] font-bold px-2.5 h-4.5 rounded-full shadow-sm shadow-orange-200 dark:shadow-none uppercase tracking-wider">
+                <Badge className="bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/25 text-[9px] font-black px-2.5 h-4.5 rounded-full uppercase tracking-wider">
                   CẦN CẢI THIỆN
                 </Badge>
               )}
