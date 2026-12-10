@@ -10,9 +10,10 @@ interface ManualStatsProps {
   semesters?: Semester[];
   onSwitchToRoadmap?: (data: any) => void;
   className?: string;
+  children?: React.ReactNode;
 }
 
-const ManualStats = memo(({ result, className }: ManualStatsProps) => {
+const ManualStats = memo(({ result, className, children }: ManualStatsProps) => {
   const isEmpty = result.totalCredits === 0 && result.gpa === 0;
 
   return (
@@ -52,6 +53,12 @@ const ManualStats = memo(({ result, className }: ManualStatsProps) => {
             </div>
           </div>
         </div>
+
+        {children && (
+          <div className="border-t border-slate-200 dark:border-slate-800 pt-0.5">
+            {children}
+          </div>
+        )}
       </CardContent>
     </Card>
   );

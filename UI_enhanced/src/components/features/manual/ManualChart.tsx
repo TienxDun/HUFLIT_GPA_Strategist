@@ -67,15 +67,11 @@ const ManualChart = memo(({ semesterStats }: ManualChartProps) => {
     <Card className="ring-0 border border-slate-300 dark:border-slate-800 bg-white dark:bg-card shadow-xl shadow-blue-500/5 dark:shadow-none overflow-hidden gap-0 py-0">
       <CardHeader className="py-2.5 !pb-2.5 px-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex flex-row items-center justify-between space-y-0 rounded-t-xl">
         <div className="flex items-center gap-2.5">
-          <div className="bg-blue-50/50 dark:bg-blue-500/15 backdrop-blur-sm p-1.5 rounded-lg border border-blue-100/50 dark:border-blue-500/25 shadow-sm dark:shadow-none text-blue-600 dark:text-blue-400 shrink-0">
-            {summary?.trend === "up" ? (
-              <TrendingUp className="h-4 w-4" />
-            ) : summary?.trend === "down" ? (
-              <TrendingDown className="h-4 w-4 text-rose-500 dark:text-rose-400" />
-            ) : (
-              <TrendingUp className="h-4 w-4" />
-            )}
-          </div>
+          {summary?.trend === "down" ? (
+            <TrendingDown className="h-4 w-4 text-rose-500 dark:text-rose-400 shrink-0" />
+          ) : (
+            <TrendingUp className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
+          )}
           <CardTitle className="text-sm text-slate-800 dark:text-slate-100 font-bold tracking-tight">
             Biến động GPA
           </CardTitle>

@@ -226,9 +226,7 @@ const GraduationGoalCard = memo(({
         onClick={() => setIsExpanded((prev) => !prev)}
       >
         <div className="flex items-center gap-2.5 cursor-pointer">
-          <div className="bg-blue-50/50 dark:bg-blue-500/15 backdrop-blur-sm p-1.5 rounded-lg border border-blue-100/50 dark:border-blue-500/25 shadow-sm dark:shadow-none text-blue-600 dark:text-blue-400 shrink-0">
-            <GraduationCap className="h-4 w-4" />
-          </div>
+          <GraduationCap className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
           <CardTitle className="text-sm text-slate-800 dark:text-slate-100 font-bold tracking-tight cursor-pointer">
             Mục tiêu Tốt nghiệp
           </CardTitle>

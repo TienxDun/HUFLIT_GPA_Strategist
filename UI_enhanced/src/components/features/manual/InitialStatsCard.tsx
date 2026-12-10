@@ -22,6 +22,7 @@ interface InitialStatsCardProps {
   onUpdateGPA: (val: number) => void;
   onUpdateCredits: (val: number) => void;
   onReset: () => void;
+  defaultCollapsed?: boolean;
   defaultCollapsedOnMobile?: boolean;
   hideChildrenOnMobile?: boolean;
   children?: React.ReactNode;
@@ -33,39 +34,40 @@ const InitialStatsCard = memo(({
   onUpdateGPA,
   onUpdateCredits,
   onReset,
+  defaultCollapsed,
   defaultCollapsedOnMobile = false,
   hideChildrenOnMobile = false,
   children,
 }: InitialStatsCardProps) => {
+  const shouldCollapseByDefault = defaultCollapsed ?? defaultCollapsedOnMobile;
   const [isResetOpen, setIsResetOpen] = useState(false);
-  const [isInputsExpanded, setIsInputsExpanded] = useState<boolean>(
-    () => initialGPA > 0 || initialCredits > 0 || !defaultCollapsedOnMobile
+  const [isExpanded, setIsExpanded] = useState<boolean>(
+    () => initialGPA > 0 || initialCredits > 0 || !shouldCollapseByDefault
   );
 
   const hasBaseline = initialGPA > 0 || initialCredits > 0;
-  const showInputsOnMobile = isInputsExpanded || hasBaseline || !defaultCollapsedOnMobile;
-  const showResetButton = hasBaseline || !defaultCollapsedOnMobile;
 
   return (
     <Card className="ring-0 border border-slate-300 dark:border-slate-800 bg-white dark:bg-card shadow-xl shadow-blue-500/5 dark:shadow-none py-0 overflow-hidden">
       <CardHeader
-        onClick={() => {
-          if (defaultCollapsedOnMobile) {
-            setIsInputsExpanded((prev) => !prev);
-          }
-        }}
-        className={`py-2.5 px-4 bg-slate-50/50 dark:bg-slate-800/40 flex flex-row items-center justify-between space-y-0 ${
-          showInputsOnMobile ? "border-b border-slate-200 dark:border-slate-800" : "lg:border-b lg:border-slate-200 lg:dark:border-slate-800"
-        } ${defaultCollapsedOnMobile ? "cursor-pointer lg:cursor-default" : ""}`}
+        onClick={() => setIsExpanded((prev) => !prev)}
+        className={`py-2.5 px-4 bg-slate-50/50 dark:bg-slate-800/40 flex flex-row items-center justify-between space-y-0 cursor-pointer select-none ${
+          isExpanded ? "border-b border-slate-200 dark:border-slate-800" : ""
+        }`}
       >
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="bg-blue-50/50 dark:bg-blue-500/15 backdrop-blur-sm p-1.5 rounded-lg border border-blue-100/50 dark:border-blue-500/25 shadow-sm dark:shadow-none shrink-0">
-            <LayoutDashboard className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-          </div>
+          <LayoutDashboard className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
           <div className="min-w-0">
-            <CardTitle className="text-sm text-slate-800 dark:text-slate-100 font-bold tracking-tight leading-tight">
-              Điểm nền tích lũy
-            </CardTitle>
+            <div className="flex items-center gap-2">
+              <CardTitle className="text-sm text-slate-800 dark:text-slate-100 font-bold tracking-tight leading-tight">
+                Điểm nền tích lũy
+              </CardTitle>
+              {!isExpanded && hasBaseline && (
+                <span className="inline-flex items-center rounded-md bg-blue-50 dark:bg-blue-500/15 px-1.5 py-0.5 text-[10px] font-bold text-blue-700 dark:text-blue-300 tabular-nums shrink-0">
+                  {initialGPA.toFixed(2)} · {initialCredits} TC
+                </span>
+              )}
+            </div>
             <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-tight truncate">
               Nếu bạn đã có GPA từ các kỳ trước
             </p>
@@ -73,20 +75,19 @@ const InitialStatsCard = memo(({
         </div>
 
         <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
-          {showResetButton && (
-            <Dialog open={isResetOpen} onOpenChange={setIsResetOpen}>
-              <DialogTrigger
-                render={
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label="Xóa dữ liệu điểm"
-                    className="h-7 w-7 text-slate-500 dark:text-slate-400 hover:text-red-500 dark:hover:text-rose-400 hover:bg-red-50 dark:hover:bg-rose-500/15 rounded-lg transition-all"
-                  >
-                    <RotateCcw className="h-3.5 w-3.5" />
-                  </Button>
-                }
-              />
+          <Dialog open={isResetOpen} onOpenChange={setIsResetOpen}>
+            <DialogTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Xóa dữ liệu điểm"
+                  className="h-7 w-7 text-slate-500 dark:text-slate-400 hover:text-red-500 dark:hover:text-rose-400 hover:bg-red-50 dark:hover:bg-rose-500/15 rounded-lg transition-all"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                </Button>
+              }
+            />
               <DialogContent className="w-[92vw] sm:w-[95vw] max-w-[340px] rounded-3xl p-6 border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-popover/95 backdrop-blur-xl shadow-2xl">
                 <DialogHeader className="space-y-3">
                   <div className="h-12 w-12 rounded-2xl bg-red-50 dark:bg-rose-500/15 text-red-500 dark:text-rose-400 flex items-center justify-center border border-red-100 dark:border-rose-500/25 mx-auto mb-2">
@@ -118,29 +119,27 @@ const InitialStatsCard = memo(({
                   </Button>
                 </DialogFooter>
               </DialogContent>
-            </Dialog>
-          )}
+          </Dialog>
 
-          {defaultCollapsedOnMobile && (
-            <button
-              type="button"
-              onClick={() => setIsInputsExpanded((prev) => !prev)}
-              aria-label={showInputsOnMobile ? "Thu gọn điểm nền" : "Mở rộng điểm nền"}
-              className="lg:hidden flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-90 transition-all duration-150"
-            >
-              <ChevronDown
-                className={`h-4 w-4 transition-transform duration-200 ${
-                  showInputsOnMobile ? "rotate-180" : ""
-                }`}
-              />
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => setIsExpanded((prev) => !prev)}
+            aria-label={isExpanded ? "Thu gọn điểm nền" : "Mở rộng điểm nền"}
+            aria-expanded={isExpanded}
+            className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-90 transition-all duration-150 cursor-pointer"
+          >
+            <ChevronDown
+              className={`h-4 w-4 transition-transform duration-200 ${
+                isExpanded ? "rotate-180" : ""
+              }`}
+            />
+          </button>
         </div>
       </CardHeader>
 
       <CardContent
         className={`px-4 space-y-3 ${
-          showInputsOnMobile ? "pt-2.5 pb-3 block" : "hidden lg:block lg:pt-2.5 lg:pb-3"
+          isExpanded ? "pt-2.5 pb-3 block" : "hidden"
         }`}
       >
         <div className="bg-slate-50 dark:bg-slate-900/60 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2 shadow-sm dark:shadow-none">

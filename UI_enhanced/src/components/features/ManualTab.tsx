@@ -65,30 +65,18 @@ const ManualTab = memo(({ onSwitchToRoadmap }: ManualTabProps) => {
             : "order-1 static lg:sticky lg:top-20 space-y-2.5 h-fit self-start"
         }`}
       >
-        <div className="order-2 lg:order-1">
-          <InitialStatsCard
-            initialGPA={initialGPA}
-            initialCredits={initialCredits}
-            onUpdateGPA={updateInitialGPA}
-            onUpdateCredits={updateInitialCredits}
-            onReset={resetData}
-            defaultCollapsedOnMobile={isFirstTime || !hasBaselineData}
-            hideChildrenOnMobile={isFirstTime}
-          >
-            <PortalImportDialog onImport={importFromPortal} />
-          </InitialStatsCard>
-        </div>
-
         <ManualStats
           result={result}
           semesters={semesters}
           onSwitchToRoadmap={onSwitchToRoadmap}
           className={`${
             isFirstTime && !hasBaselineData ? "hidden lg:flex" : "flex"
-          } order-1 lg:order-2`}
-        />
+          } order-1`}
+        >
+          <PortalImportDialog onImport={importFromPortal} />
+        </ManualStats>
 
-        <div className={`${isFirstTime && !hasBaselineData ? "hidden lg:block" : "block"} order-3`}>
+        <div className={`${isFirstTime && !hasBaselineData ? "hidden lg:block" : "block"} order-2`}>
           <GraduationGoalCard
             result={result}
             semesters={semesters}
@@ -96,8 +84,19 @@ const ManualTab = memo(({ onSwitchToRoadmap }: ManualTabProps) => {
           />
         </div>
 
-        <div className="order-4">
+        <div className="order-3">
           <ManualChart semesterStats={result.semesterStats} />
+        </div>
+
+        <div className="order-4">
+          <InitialStatsCard
+            initialGPA={initialGPA}
+            initialCredits={initialCredits}
+            onUpdateGPA={updateInitialGPA}
+            onUpdateCredits={updateInitialCredits}
+            onReset={resetData}
+            defaultCollapsed={!hasBaselineData}
+          />
         </div>
       </motion.div>
 
