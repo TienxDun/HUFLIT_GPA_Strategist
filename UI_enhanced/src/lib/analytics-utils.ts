@@ -1,6 +1,14 @@
 export interface DailyPoint {
   date: string; // YYYY-MM-DD
   visits: number;
+  hourly?: number[]; // 24-element array (00h-23h)
+}
+
+export interface HourlyChartBucket {
+  hour: number;
+  label: string;
+  shortLabel: string;
+  visits: number;
 }
 
 export interface HourlyPoint {
@@ -87,6 +95,24 @@ function addDaysIso(isoDate: string, days: number): string {
   if (!y || !m || !d) return isoDate;
   const date = new Date(Date.UTC(y, m - 1, d + days));
   return date.toISOString().slice(0, 10);
+}
+
+export function shiftIsoDate(isoDate: string, offsetDays: number): string {
+  return addDaysIso(isoDate, offsetDays);
+}
+
+export function getHourlySeriesForDate(
+  daily: DailyPoint[],
+  targetDate: string
+): HourlyChartBucket[] {
+  const match = daily.find((item) => item.date === targetDate);
+  const hourlyRaw = match?.hourly;
+  return Array.from({ length: 24 }, (_, hour) => ({
+    hour,
+    label: `${String(hour).padStart(2, "0")}:00`,
+    shortLabel: `${String(hour).padStart(2, "0")}h`,
+    visits: Array.isArray(hourlyRaw) ? Number(hourlyRaw[hour]) || 0 : 0,
+  }));
 }
 
 export function aggregateByDay(daily: DailyPoint[], rangeDays: number): ChartBucket[] {

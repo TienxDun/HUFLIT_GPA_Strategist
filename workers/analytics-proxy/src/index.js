@@ -77,6 +77,9 @@ async function fetchGoatCounterData(env) {
     .map((item) => ({
       date: item.day,
       visits: Number(item.daily) || 0,
+      hourly: Array.from({ length: 24 }, (_, hour) =>
+        Array.isArray(item.hourly) ? Number(item.hourly[hour]) || 0 : 0
+      ),
     }))
     .sort((a, b) => a.date.localeCompare(b.date));
 

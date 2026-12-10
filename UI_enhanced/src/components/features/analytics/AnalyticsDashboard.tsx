@@ -9,6 +9,8 @@ import {
   ArrowUpRight,
   BarChart3,
   Calendar,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   ExternalLink,
   RefreshCw,
@@ -38,6 +40,8 @@ import {
   formatFullDate,
   formatViNumber,
   getAnalyticsApiUrl,
+  getHourlySeriesForDate,
+  shiftIsoDate,
   type AnalyticsSummaryResponse,
   type ChartBucket,
   type TimeGranularity,
@@ -211,7 +215,7 @@ export function AnalyticsDashboard() {
   const [granularity, setGranularity] = useState<TimeGranularity>("day");
   const [dayRange, setDayRange] = useState<number>(30);
   const [weekRange, setWeekRange] = useState<number>(12);
-  const [hourlyDay, setHourlyDay] = useState<"today" | "yesterday">("yesterday");
+  const [selectedHourlyDate, setSelectedHourlyDate] = useState<string>("");
 
   useEffect(() => {
     setIsChartReady(true);
@@ -234,6 +238,7 @@ export function AnalyticsDashboard() {
       }
       const json: AnalyticsSummaryResponse = await response.json();
       setData(json);
+      setSelectedHourlyDate((prev) => prev || json.goatcounter.yesterdayDate);
     } catch (err) {
       setError(
         err instanceof Error
@@ -271,17 +276,54 @@ export function AnalyticsDashboard() {
     }
   }, [data, granularity, dayRange, weekRange]);
 
+  const effectiveHourlyDate = useMemo(() => {
+    if (!data) return "";
+    const min = data.goatcounter.startDate;
+    const max = data.goatcounter.todayDate;
+    const candidate = selectedHourlyDate || data.goatcounter.yesterdayDate;
+    if (candidate < min) return min;
+    if (candidate > max) return max;
+    return candidate;
+  }, [data, selectedHourlyDate]);
+
   const hourlyData = useMemo(() => {
-    if (!data) return [];
-    const source =
-      hourlyDay === "today" ? data.goatcounter.todayHourly : data.goatcounter.yesterdayHourly;
-    return source.map((h) => ({
-      hour: h.hour,
-      label: `${String(h.hour).padStart(2, "0")}:00`,
-      shortLabel: `${String(h.hour).padStart(2, "0")}h`,
-      visits: h.visits,
-    }));
-  }, [data, hourlyDay]);
+    if (!data || !effectiveHourlyDate) return [];
+    const dayMatch = data.goatcounter.daily.find((d) => d.date === effectiveHourlyDate);
+    if (dayMatch?.hourly) {
+      return getHourlySeriesForDate(data.goatcounter.daily, effectiveHourlyDate);
+    }
+
+    const fallback =
+      effectiveHourlyDate === data.goatcounter.todayDate
+        ? data.goatcounter.todayHourly
+        : effectiveHourlyDate === data.goatcounter.yesterdayDate
+          ? data.goatcounter.yesterdayHourly
+          : [];
+
+    if (fallback.length > 0) {
+      return fallback.map((h) => ({
+        hour: h.hour,
+        label: `${String(h.hour).padStart(2, "0")}:00`,
+        shortLabel: `${String(h.hour).padStart(2, "0")}h`,
+        visits: h.visits,
+      }));
+    }
+
+    return getHourlySeriesForDate(data.goatcounter.daily, effectiveHourlyDate);
+  }, [data, effectiveHourlyDate]);
+
+  const hourlySummary = useMemo(() => {
+    if (hourlyData.length === 0) return { total: 0, peak: null as { label: string; visits: number } | null };
+    let total = 0;
+    let peak: { label: string; visits: number } | null = null;
+    for (const item of hourlyData) {
+      total += item.visits;
+      if (!peak || item.visits > peak.visits) {
+        peak = { label: item.label, visits: item.visits };
+      }
+    }
+    return { total, peak: peak && peak.visits > 0 ? peak : null };
+  }, [hourlyData]);
 
   const generatedTimeText = useMemo(() => {
     if (!data?.generatedAt) return "";
@@ -646,41 +688,91 @@ export function AnalyticsDashboard() {
 
               {/* Hourly Rhythm Chart */}
               <section className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card p-4 sm:p-6 shadow-xs dark:shadow-none space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                   <div>
                     <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-slate-100">
                       Nhịp truy cập theo giờ trong ngày
                     </h2>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Phân bổ theo từng khung giờ (00h–23h UTC+7) giúp nhận biết giờ cao điểm sinh viên sử dụng
+                    <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                      Ngày <strong>{formatFullDate(effectiveHourlyDate)}</strong> · Tổng{" "}
+                      <strong>{formatViNumber(hourlySummary.total)}</strong> lượt
+                      {hourlySummary.peak && (
+                        <>
+                          {" "}
+                          · Cao điểm <strong>{hourlySummary.peak.label}</strong> (
+                          {formatViNumber(hourlySummary.peak.visits)} lượt)
+                        </>
+                      )}
                     </p>
                   </div>
 
-                  <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-800/70 p-0.5 w-fit">
-                    <button
-                      type="button"
-                      onClick={() => setHourlyDay("yesterday")}
-                      className={cn(
-                        "px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer",
-                        hourlyDay === "yesterday"
-                          ? "bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs"
-                          : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
-                      )}
-                    >
-                      Hôm qua ({formatFullDate(data.goatcounter.yesterdayDate).slice(0, 5)})
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setHourlyDay("today")}
-                      className={cn(
-                        "px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer",
-                        hourlyDay === "today"
-                          ? "bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs"
-                          : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
-                      )}
-                    >
-                      Hôm nay ({formatFullDate(data.goatcounter.todayDate).slice(0, 5)})
-                    </button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-800/70 p-0.5">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedHourlyDate(data.goatcounter.yesterdayDate)}
+                        className={cn(
+                          "px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer",
+                          effectiveHourlyDate === data.goatcounter.yesterdayDate
+                            ? "bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs"
+                            : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
+                        )}
+                      >
+                        Hôm qua
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedHourlyDate(data.goatcounter.todayDate)}
+                        className={cn(
+                          "px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer",
+                          effectiveHourlyDate === data.goatcounter.todayDate
+                            ? "bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs"
+                            : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
+                        )}
+                      >
+                        Hôm nay
+                      </button>
+                    </div>
+
+                    <div className="inline-flex items-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-0.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSelectedHourlyDate(shiftIsoDate(effectiveHourlyDate, -1))
+                        }
+                        disabled={effectiveHourlyDate <= data.goatcounter.startDate}
+                        aria-label="Ngày trước"
+                        title="Ngày trước"
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+                      >
+                        <ChevronLeft className="h-4 w-4" />
+                      </button>
+
+                      <input
+                        type="date"
+                        aria-label="Chọn ngày xem theo giờ"
+                        min={data.goatcounter.startDate}
+                        max={data.goatcounter.todayDate}
+                        value={effectiveHourlyDate}
+                        onChange={(e) => {
+                          if (e.target.value) setSelectedHourlyDate(e.target.value);
+                        }}
+                        className="bg-transparent px-1.5 py-1 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none tabular-nums cursor-pointer"
+                      />
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSelectedHourlyDate(shiftIsoDate(effectiveHourlyDate, 1))
+                        }
+                        disabled={effectiveHourlyDate >= data.goatcounter.todayDate}
+                        aria-label="Ngày tiếp theo"
+                        title="Ngày tiếp theo"
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+                      >
+                        <ChevronRight className="h-4 w-4" />
+                      </button>
+                    </div>
                   </div>
                 </div>
 

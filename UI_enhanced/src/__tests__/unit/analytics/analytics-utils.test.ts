@@ -8,6 +8,8 @@ import {
   formatDeltaPct,
   formatViNumber,
   getAnalyticsApiUrl,
+  getHourlySeriesForDate,
+  shiftIsoDate,
   type DailyPoint,
 } from "../../../lib/analytics-utils";
 
@@ -107,5 +109,24 @@ describe("analytics-utils", () => {
     expect(formatDeltaPct(12.34)).toBe("+12.3%");
     expect(formatDeltaPct(-5.5)).toBe("-5.5%");
     expect(formatDeltaPct(null)).toBe("—");
+  });
+
+  it("returns 24-hour series for a target date and zero-fills missing dates", () => {
+    const hourly24 = Array.from({ length: 24 }, (_, i) => i * 10);
+    const days: DailyPoint[] = [
+      { date: "2026-12-09", visits: 2760, hourly: hourly24 },
+    ];
+
+    const found = getHourlySeriesForDate(days, "2026-12-09");
+    expect(found).toHaveLength(24);
+    expect(found[0]).toEqual({ hour: 0, label: "00:00", shortLabel: "00h", visits: 0 });
+    expect(found[11]).toEqual({ hour: 11, label: "11:00", shortLabel: "11h", visits: 110 });
+
+    const missing = getHourlySeriesForDate(days, "2025-12-25");
+    expect(missing).toHaveLength(24);
+    expect(missing.every((h) => h.visits === 0)).toBe(true);
+
+    expect(shiftIsoDate("2026-12-10", -1)).toBe("2026-12-09");
+    expect(shiftIsoDate("2026-12-09", 1)).toBe("2026-12-10");
   });
 });
