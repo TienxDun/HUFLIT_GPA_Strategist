@@ -160,7 +160,7 @@ function DeltaBadge({ delta, label }: { delta: number | null; label: string }) {
 
   const isPositive = delta >= 0;
   return (
-    <div className="flex items-center gap-1.5 flex-wrap">
+    <div className="flex items-center gap-1 sm:gap-1.5 flex-wrap">
       <span
         className={cn(
           "inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[11px] font-bold tabular-nums",
@@ -183,21 +183,21 @@ function DeltaBadge({ delta, label }: { delta: number | null; label: string }) {
 
 function DashboardSkeleton() {
   return (
-    <div className="space-y-5 animate-pulse">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+    <div className="space-y-3.5 sm:space-y-5 animate-pulse">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
         {Array.from({ length: 4 }).map((_, idx) => (
           <div
             key={idx}
-            className="h-28 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card p-4"
+            className="h-24 sm:h-28 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card p-3 sm:p-4"
           >
-            <div className="h-3 w-24 rounded bg-slate-200 dark:bg-slate-800 mb-3" />
-            <div className="h-7 w-28 rounded bg-slate-200 dark:bg-slate-800 mb-2.5" />
-            <div className="h-3 w-32 rounded bg-slate-100 dark:bg-slate-800/70" />
+            <div className="h-3 w-20 sm:w-24 rounded bg-slate-200 dark:bg-slate-800 mb-2.5 sm:mb-3" />
+            <div className="h-6 sm:h-7 w-24 sm:w-28 rounded bg-slate-200 dark:bg-slate-800 mb-2 sm:mb-2.5" />
+            <div className="h-3 w-24 sm:w-32 rounded bg-slate-100 dark:bg-slate-800/70" />
           </div>
         ))}
       </div>
-      <div className="h-[380px] rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card p-5" />
-      <div className="h-[260px] rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card p-5" />
+      <div className="h-[340px] sm:h-[380px] rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card p-4 sm:p-5" />
+      <div className="h-[260px] rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card p-4 sm:p-5" />
     </div>
   );
 }
@@ -348,49 +348,50 @@ export function AnalyticsDashboard() {
 
   return (
     <div className="min-h-dvh bg-slate-50/70 dark:bg-background text-slate-900 dark:text-foreground">
-      <div className="max-w-5xl mx-auto px-3 sm:px-6 py-6 sm:py-9 space-y-5">
+      <div className="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-9 space-y-3.5 sm:space-y-5">
         {/* Top bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-center justify-between gap-2">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors w-fit"
+            className="inline-flex items-center gap-1.5 min-h-9 px-2 -ml-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors shrink-0"
           >
-            <ArrowLeft className="h-4 w-4" />
-            <span>Quay lại HUFLIT GPA Strategist</span>
+            <ArrowLeft className="h-4 w-4 shrink-0" />
+            <span className="sm:hidden">Trang chủ</span>
+            <span className="hidden sm:inline">Quay lại HUFLIT GPA Strategist</span>
           </Link>
 
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => loadSummary(true)}
               disabled={refreshing || loading}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-300 dark:hover:border-blue-500/40 hover:text-blue-600 dark:hover:text-blue-400 transition-colors disabled:opacity-50 cursor-pointer"
+              aria-label="Làm mới dữ liệu"
+              className="inline-flex items-center justify-center gap-1.5 min-h-9 min-w-9 sm:min-w-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-card px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-300 dark:hover:border-blue-500/40 hover:text-blue-600 dark:hover:text-blue-400 transition-colors disabled:opacity-50 cursor-pointer"
             >
               <RefreshCw className={cn("h-3.5 w-3.5", refreshing && "animate-spin")} />
-              <span>{refreshing ? "Đang làm mới..." : "Làm mới"}</span>
+              <span className="hidden sm:inline">
+                {refreshing ? "Đang làm mới..." : "Làm mới"}
+              </span>
             </button>
 
             <a
               href={data?.goatcounter.siteUrl || "https://tienxdun.goatcounter.com"}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-blue-200/80 dark:border-blue-500/30 bg-blue-50/80 dark:bg-blue-500/15 px-3 py-1.5 text-xs font-semibold text-blue-700 dark:text-blue-300 hover:bg-blue-100/80 dark:hover:bg-blue-500/25 transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-9 rounded-xl border border-blue-200/80 dark:border-blue-500/30 bg-blue-50/80 dark:bg-blue-500/15 px-3 py-1.5 text-xs font-semibold text-blue-700 dark:text-blue-300 hover:bg-blue-100/80 dark:hover:bg-blue-500/25 transition-colors"
             >
-              <span>GoatCounter gốc</span>
-              <ExternalLink className="h-3.5 w-3.5" />
+              <span className="sm:hidden">GoatCounter</span>
+              <span className="hidden sm:inline">GoatCounter gốc</span>
+              <ExternalLink className="h-3.5 w-3.5 shrink-0" />
             </a>
           </div>
         </div>
 
         {/* Page Hero */}
-        <header className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card p-5 sm:p-6 shadow-xs dark:shadow-none">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-blue-200/80 dark:border-blue-500/30 bg-blue-50 dark:bg-blue-500/15 px-2.5 py-0.5 text-[11px] font-bold text-blue-700 dark:text-blue-300">
-                <Activity className="h-3.5 w-3.5" />
-                <span>Thống kê truy cập công khai</span>
-              </div>
-              <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
+        <header className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card p-4 sm:p-6 shadow-xs dark:shadow-none">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
+            <div className="space-y-1 sm:space-y-1.5">
+              <h1 className="text-lg sm:text-2xl font-extrabold tracking-tight leading-snug text-slate-900 dark:text-slate-100">
                 Lưu lượng truy cập HUFLIT GPA Strategist
               </h1>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -399,7 +400,7 @@ export function AnalyticsDashboard() {
             </div>
 
             {data && (
-              <div className="flex flex-col sm:items-end gap-1 text-[11px] text-slate-500 dark:text-slate-400 shrink-0 tabular-nums">
+              <div className="flex flex-row flex-wrap items-center gap-x-3 gap-y-1 md:flex-col md:items-end md:gap-1 text-[11px] text-slate-500 dark:text-slate-400 shrink-0 tabular-nums">
                 <span className="inline-flex items-center gap-1.5 font-medium">
                   <Calendar className="h-3.5 w-3.5 text-blue-500" />
                   Dữ liệu từ {formatFullDate(data.goatcounter.startDate)}
@@ -440,63 +441,63 @@ export function AnalyticsDashboard() {
         ) : (
           data &&
           kpi && (
-            <div className="space-y-5">
+            <div className="space-y-3.5 sm:space-y-5">
               {/* 4 KPI Cards */}
               <section
                 aria-label="Chỉ số tổng quan"
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"
+                className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5"
               >
-                <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card p-4 shadow-xs dark:shadow-none">
-                  <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
-                    <span>Tổng lượt truy cập</span>
-                    <Users className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card p-3 sm:p-4 shadow-xs dark:shadow-none">
+                  <div className="flex items-center justify-between gap-1 text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    <span className="truncate">Tổng lượt truy cập</span>
+                    <Users className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-blue-600 dark:text-blue-400 shrink-0" />
                   </div>
-                  <p className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 tabular-nums">
+                  <p className="mt-1.5 sm:mt-2 text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 tabular-nums">
                     {formatViNumber(kpi.totalAllTime)}
                   </p>
-                  <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                    TB <strong className="text-slate-700 dark:text-slate-200">{formatViNumber(kpi.avgPerDay)}</strong> lượt/ngày từ 08/12/2025
+                  <p className="mt-1.5 sm:mt-2 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                    TB <strong className="text-slate-700 dark:text-slate-200">{formatViNumber(kpi.avgPerDay)}</strong> lượt/ngày
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card p-4 shadow-xs dark:shadow-none">
-                  <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
-                    <span>Hôm nay ({formatFullDate(data.goatcounter.todayDate).slice(0, 5)})</span>
-                    <Activity className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card p-3 sm:p-4 shadow-xs dark:shadow-none">
+                  <div className="flex items-center justify-between gap-1 text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    <span className="truncate">Hôm nay ({formatFullDate(data.goatcounter.todayDate).slice(0, 5)})</span>
+                    <Activity className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                   </div>
-                  <p className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 tabular-nums">
+                  <p className="mt-1.5 sm:mt-2 text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 tabular-nums">
                     {formatViNumber(kpi.todayVisits)}
                   </p>
-                  <div className="mt-2">
+                  <div className="mt-1.5 sm:mt-2">
                     <DeltaBadge
                       delta={kpi.dayDeltaPct}
-                      label={`so với hôm qua (${formatViNumber(kpi.yesterdayVisits)})`}
+                      label={`vs hôm qua (${formatViNumber(kpi.yesterdayVisits)})`}
                     />
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card p-4 shadow-xs dark:shadow-none">
-                  <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
-                    <span>7 ngày gần nhất</span>
-                    <TrendingUp className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+                <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card p-3 sm:p-4 shadow-xs dark:shadow-none">
+                  <div className="flex items-center justify-between gap-1 text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    <span className="truncate">7 ngày gần nhất</span>
+                    <TrendingUp className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
                   </div>
-                  <p className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 tabular-nums">
+                  <p className="mt-1.5 sm:mt-2 text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 tabular-nums">
                     {formatViNumber(kpi.last7Days)}
                   </p>
-                  <div className="mt-2">
-                    <DeltaBadge delta={kpi.weekDeltaPct} label="so với 7 ngày trước" />
+                  <div className="mt-1.5 sm:mt-2">
+                    <DeltaBadge delta={kpi.weekDeltaPct} label="vs 7 ngày trước" />
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card p-4 shadow-xs dark:shadow-none">
-                  <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
-                    <span>30 ngày gần nhất</span>
-                    <BarChart3 className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+                <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card p-3 sm:p-4 shadow-xs dark:shadow-none">
+                  <div className="flex items-center justify-between gap-1 text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    <span className="truncate">30 ngày gần nhất</span>
+                    <BarChart3 className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-amber-600 dark:text-amber-400 shrink-0" />
                   </div>
-                  <p className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 tabular-nums">
+                  <p className="mt-1.5 sm:mt-2 text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 tabular-nums">
                     {formatViNumber(kpi.last30Days)}
                   </p>
-                  <div className="mt-2">
+                  <div className="mt-1.5 sm:mt-2">
                     {kpi.peakDay ? (
                       <span className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
                         Đỉnh:{" "}
@@ -506,14 +507,14 @@ export function AnalyticsDashboard() {
                         ({formatFullDate(kpi.peakDay.date).slice(0, 5)})
                       </span>
                     ) : (
-                      <DeltaBadge delta={kpi.monthDeltaPct} label="so với 30 ngày trước" />
+                      <DeltaBadge delta={kpi.monthDeltaPct} label="vs 30 ngày trước" />
                     )}
                   </div>
                 </div>
               </section>
 
               {/* Main Time-Series Chart */}
-              <section className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card p-4 sm:p-6 shadow-xs dark:shadow-none space-y-4">
+              <section className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card p-3.5 sm:p-6 shadow-xs dark:shadow-none space-y-3 sm:space-y-4">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                   <div>
                     <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-slate-100">
@@ -522,17 +523,18 @@ export function AnalyticsDashboard() {
                     <p className="text-xs text-slate-500 dark:text-slate-400">
                       {granularity === "day" && `Hiển thị ${mainBuckets.length} ngày gần nhất`}
                       {granularity === "week" && `Hiển thị ${mainBuckets.length} tuần (Thứ 2 – Chủ nhật)`}
-                      {granularity === "month" && `Tổng hợp theo tháng từ 12/2025`}
+                      {granularity === "month" &&
+                        `Tổng hợp theo tháng từ ${formatFullDate(data.goatcounter.startDate).slice(3)}`}
                       {granularity === "year" && `Tổng hợp theo năm`}
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 w-full md:w-auto">
                     {/* Granularity Switch */}
                     <div
                       role="tablist"
                       aria-label="Chọn chu kỳ thống kê"
-                      className="inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-800/70 p-0.5"
+                      className="grid grid-cols-4 w-full sm:w-auto sm:inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-800/70 p-1 sm:p-0.5"
                     >
                       {GRANULARITY_TABS.map((tab) => {
                         const active = granularity === tab.key;
@@ -544,7 +546,7 @@ export function AnalyticsDashboard() {
                             aria-selected={active}
                             onClick={() => setGranularity(tab.key)}
                             className={cn(
-                              "px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer",
+                              "flex items-center justify-center min-h-9 sm:min-h-0 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer",
                               active
                                 ? "bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs"
                                 : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
@@ -558,14 +560,14 @@ export function AnalyticsDashboard() {
 
                     {/* Range Sub-filter */}
                     {granularity === "day" && (
-                      <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-0.5">
+                      <div className="grid grid-cols-3 w-full sm:w-auto sm:inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-1 sm:p-0.5">
                         {DAY_RANGES.map((opt) => (
                           <button
                             key={opt.value}
                             type="button"
                             onClick={() => setDayRange(opt.value)}
                             className={cn(
-                              "px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer",
+                              "flex items-center justify-center min-h-9 sm:min-h-0 px-2.5 py-1 rounded-lg text-xs sm:text-[11px] font-semibold transition-colors cursor-pointer",
                               dayRange === opt.value
                                 ? "bg-blue-50 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300"
                                 : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
@@ -578,14 +580,14 @@ export function AnalyticsDashboard() {
                     )}
 
                     {granularity === "week" && (
-                      <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-0.5">
+                      <div className="grid grid-cols-3 w-full sm:w-auto sm:inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-1 sm:p-0.5">
                         {WEEK_RANGES.map((opt) => (
                           <button
                             key={opt.value}
                             type="button"
                             onClick={() => setWeekRange(opt.value)}
                             className={cn(
-                              "px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer",
+                              "flex items-center justify-center min-h-9 sm:min-h-0 px-2.5 py-1 rounded-lg text-xs sm:text-[11px] font-semibold transition-colors cursor-pointer",
                               weekRange === opt.value
                                 ? "bg-blue-50 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300"
                                 : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
@@ -600,7 +602,7 @@ export function AnalyticsDashboard() {
                 </div>
 
                 {/* Legend */}
-                <div className="flex flex-wrap items-center gap-4 text-xs">
+                <div className="hidden sm:flex flex-wrap items-center gap-4 text-xs">
                   <span className="inline-flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-200">
                     <span className="h-2.5 w-2.5 rounded-full bg-blue-600 dark:bg-blue-400" />
                     GoatCounter Visits (lịch sử đầy đủ)
@@ -608,13 +610,13 @@ export function AnalyticsDashboard() {
                 </div>
 
                 {/* Recharts Container */}
-                <div className="h-[290px] sm:h-[330px] w-full">
+                <div className="h-[240px] sm:h-[330px] w-full">
                   {isChartReady && (
-                    <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={260}>
+                    <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={220}>
                       {granularity === "day" || granularity === "week" ? (
                         <AreaChart
                           data={mainBuckets}
-                          margin={{ top: 10, right: 12, left: -10, bottom: 0 }}
+                          margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
                         >
                           <defs>
                             <linearGradient id="gcAreaFill" x1="0" y1="0" x2="0" y2="1">
@@ -635,6 +637,7 @@ export function AnalyticsDashboard() {
                             minTickGap={18}
                           />
                           <YAxis
+                            width={36}
                             tick={{ fontSize: 11, fontWeight: 600, fill: tickColor }}
                             axisLine={false}
                             tickLine={false}
@@ -655,7 +658,7 @@ export function AnalyticsDashboard() {
                       ) : (
                         <BarChart
                           data={mainBuckets}
-                          margin={{ top: 10, right: 12, left: -10, bottom: 0 }}
+                          margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
                         >
                           <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={gridStroke} />
                           <XAxis
@@ -665,6 +668,7 @@ export function AnalyticsDashboard() {
                             tickLine={false}
                           />
                           <YAxis
+                            width={36}
                             tick={{ fontSize: 11, fontWeight: 600, fill: tickColor }}
                             axisLine={false}
                             tickLine={false}
@@ -687,32 +691,37 @@ export function AnalyticsDashboard() {
               </section>
 
               {/* Hourly Rhythm Chart */}
-              <section className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card p-4 sm:p-6 shadow-xs dark:shadow-none space-y-4">
+              <section className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-card p-3.5 sm:p-6 shadow-xs dark:shadow-none space-y-3 sm:space-y-4">
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                  <div>
+                  <div className="space-y-1.5">
                     <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-slate-100">
                       Nhịp truy cập theo giờ trong ngày
                     </h2>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-                      Ngày <strong>{formatFullDate(effectiveHourlyDate)}</strong> · Tổng{" "}
-                      <strong>{formatViNumber(hourlySummary.total)}</strong> lượt
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] sm:text-xs tabular-nums">
+                      <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg bg-slate-100/90 dark:bg-slate-800/80 px-2 py-0.5 text-slate-600 dark:text-slate-300">
+                        Tổng{" "}
+                        <strong className="font-bold text-slate-900 dark:text-slate-100">
+                          {formatViNumber(hourlySummary.total)}
+                        </strong>{" "}
+                        lượt
+                      </span>
                       {hourlySummary.peak && (
-                        <>
-                          {" "}
-                          · Cao điểm <strong>{hourlySummary.peak.label}</strong> (
+                        <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg bg-blue-50 dark:bg-blue-500/15 px-2 py-0.5 text-blue-700 dark:text-blue-300">
+                          Cao điểm{" "}
+                          <strong className="font-bold">{hourlySummary.peak.label}</strong> (
                           {formatViNumber(hourlySummary.peak.visits)} lượt)
-                        </>
+                        </span>
                       )}
-                    </p>
+                    </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2">
-                    <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-800/70 p-0.5">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 w-full lg:w-auto">
+                    <div className="grid grid-cols-2 w-full sm:w-auto sm:inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-800/70 p-1 sm:p-0.5">
                       <button
                         type="button"
                         onClick={() => setSelectedHourlyDate(data.goatcounter.yesterdayDate)}
                         className={cn(
-                          "px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer",
+                          "flex items-center justify-center min-h-9 sm:min-h-0 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer",
                           effectiveHourlyDate === data.goatcounter.yesterdayDate
                             ? "bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs"
                             : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
@@ -724,7 +733,7 @@ export function AnalyticsDashboard() {
                         type="button"
                         onClick={() => setSelectedHourlyDate(data.goatcounter.todayDate)}
                         className={cn(
-                          "px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer",
+                          "flex items-center justify-center min-h-9 sm:min-h-0 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer",
                           effectiveHourlyDate === data.goatcounter.todayDate
                             ? "bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs"
                             : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
@@ -734,7 +743,7 @@ export function AnalyticsDashboard() {
                       </button>
                     </div>
 
-                    <div className="inline-flex items-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-0.5">
+                    <div className="flex items-center justify-between w-full sm:w-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-1 sm:p-0.5 gap-1">
                       <button
                         type="button"
                         onClick={() =>
@@ -743,22 +752,35 @@ export function AnalyticsDashboard() {
                         disabled={effectiveHourlyDate <= data.goatcounter.startDate}
                         aria-label="Ngày trước"
                         title="Ngày trước"
-                        className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+                        className="inline-flex h-9 w-9 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
                       >
                         <ChevronLeft className="h-4 w-4" />
                       </button>
 
-                      <input
-                        type="date"
-                        aria-label="Chọn ngày xem theo giờ"
-                        min={data.goatcounter.startDate}
-                        max={data.goatcounter.todayDate}
-                        value={effectiveHourlyDate}
-                        onChange={(e) => {
-                          if (e.target.value) setSelectedHourlyDate(e.target.value);
-                        }}
-                        className="bg-transparent px-1.5 py-1 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none tabular-nums cursor-pointer"
-                      />
+                      <div className="relative flex-1 sm:flex-initial min-h-9 sm:min-h-7 flex items-center justify-center px-2.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors">
+                        <Calendar className="h-3.5 w-3.5 text-slate-400 mr-1.5 shrink-0" />
+                        <span className="text-xs font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
+                          {formatFullDate(effectiveHourlyDate)}
+                        </span>
+                        <input
+                          type="date"
+                          aria-label="Chọn ngày xem theo giờ"
+                          min={data.goatcounter.startDate}
+                          max={data.goatcounter.todayDate}
+                          value={effectiveHourlyDate}
+                          onChange={(e) => {
+                            if (e.target.value) setSelectedHourlyDate(e.target.value);
+                          }}
+                          onClick={(e) => {
+                            try {
+                              e.currentTarget.showPicker?.();
+                            } catch {
+                              // Ignore if browser restricts programmatic picker
+                            }
+                          }}
+                          className="absolute inset-0 h-full w-full opacity-0 cursor-pointer text-base"
+                        />
+                      </div>
 
                       <button
                         type="button"
@@ -768,7 +790,7 @@ export function AnalyticsDashboard() {
                         disabled={effectiveHourlyDate >= data.goatcounter.todayDate}
                         aria-label="Ngày tiếp theo"
                         title="Ngày tiếp theo"
-                        className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+                        className="inline-flex h-9 w-9 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
                       >
                         <ChevronRight className="h-4 w-4" />
                       </button>
@@ -776,12 +798,12 @@ export function AnalyticsDashboard() {
                   </div>
                 </div>
 
-                <div className="h-[220px] w-full">
+                <div className="h-[210px] sm:h-[220px] w-full">
                   {isChartReady && (
                     <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={200}>
                       <BarChart
                         data={hourlyData}
-                        margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
+                        margin={{ top: 8, right: 6, left: 0, bottom: 0 }}
                       >
                         <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={gridStroke} />
                         <XAxis
@@ -792,6 +814,7 @@ export function AnalyticsDashboard() {
                           interval={2}
                         />
                         <YAxis
+                          width={32}
                           tick={{ fontSize: 10, fontWeight: 600, fill: tickColor }}
                           axisLine={false}
                           tickLine={false}
