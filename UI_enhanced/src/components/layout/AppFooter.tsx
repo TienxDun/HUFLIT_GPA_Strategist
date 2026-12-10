@@ -14,7 +14,7 @@ export const AppFooter = memo(() => {
 
   return (
     <>
-      <footer className="w-full mt-6 border-t border-slate-200/60 dark:border-slate-800/80 py-4 text-center px-4">
+      <footer className="w-full mt-4 border-t border-slate-200/60 dark:border-slate-800/80 py-3 text-center px-4">
         <div className="max-w-[1074px] mx-auto flex flex-col md:flex-row items-center justify-between gap-2.5 md:gap-3 text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
           {/* Vế trái: Thông tin quy chế */}
           <p className="text-slate-600 dark:text-slate-300 font-medium text-center md:text-left flex flex-col md:flex-row items-center justify-center md:justify-start gap-1 md:gap-2">

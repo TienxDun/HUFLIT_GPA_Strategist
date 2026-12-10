@@ -37,7 +37,7 @@ export function RetakeList({
     <div className="pt-1 border-t border-slate-100 dark:border-slate-800 space-y-2">
       {/* Suggestions Section */}
       {manualImprovableCourses.length > 0 && (
-        <div className="bg-blue-50/30 dark:bg-blue-500/10 p-2.5 rounded-2xl border border-blue-100/50 dark:border-blue-500/20 space-y-2">
+        <div className="bg-blue-50/30 dark:bg-blue-500/10 p-2 rounded-2xl border border-blue-100/50 dark:border-blue-500/20 space-y-1.5">
           <div className="flex items-center justify-between gap-2">
             <Label className="text-[9px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-tight">
               Gợi ý từ bảng điểm ({manualImprovableCourses.length})
@@ -48,14 +48,14 @@ export function RetakeList({
               onToggle={onToggleFromManual} 
             />
           </div>
-          <div className="flex flex-col gap-1.5 max-h-[100px] overflow-y-auto pr-1 custom-scrollbar">
+          <div className="flex flex-col gap-1 max-h-[76px] overflow-y-auto pr-1 custom-scrollbar">
             {manualImprovableCourses.map((c, i) => {
               const isAdded = retakes.some(r => r.name === c.name);
               return (
                 <button
                   key={i}
                   onClick={() => onToggleFromManual(c)}
-                  className={`flex items-center justify-between px-3 py-2 rounded-xl border text-[10px] font-bold transition-all w-full group/btn cursor-pointer ${
+                  className={`flex items-center justify-between px-2.5 py-1.5 rounded-xl border text-[10px] font-bold transition-all w-full group/btn cursor-pointer ${
                     isAdded
                       ? "bg-blue-600 border-blue-600 text-white shadow-md shadow-blue-200 dark:shadow-none -translate-y-0.5"
                       : "bg-white dark:bg-slate-900/70 border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-blue-200 dark:hover:border-blue-500/40 hover:bg-blue-50/50 dark:hover:bg-blue-500/15 hover:shadow-sm"
@@ -85,7 +85,7 @@ export function RetakeList({
       )}
 
       {/* Manual Retake List */}
-      <div className="space-y-2">
+      <div className="space-y-1.5">
         <div className="flex items-center justify-between">
           <Label className="text-[9px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-tight">
             Môn đã chọn ({retakes.length})
@@ -112,7 +112,7 @@ export function RetakeList({
               <RetakeTotalRow retakes={retakes} />
             </>
           ) : (
-            <div className="p-2 text-center border border-dashed border-slate-100 dark:border-slate-800 rounded-xl bg-slate-50/30 dark:bg-slate-900/40">
+            <div className="py-1.5 px-2 text-center border border-dashed border-slate-100 dark:border-slate-800 rounded-xl bg-slate-50/30 dark:bg-slate-900/40">
               <p className="text-[11px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-tighter italic opacity-70">
                 Chưa có môn cải thiện
               </p>

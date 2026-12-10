@@ -26,8 +26,8 @@ export const ScenarioCard = memo(({
   scenarioText, combinations, result, retakeSuggestions, hasManualData, missingScenarios, targetGPA, totalPointsGap, onAddRetakeSuggestion, onSwitchTab,
 }: ScenarioCardProps) => {
   return (
-    <Card className="border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none overflow-hidden bg-white dark:bg-card rounded-2xl py-0 gap-0">
-      <CardContent className="p-2.5 sm:p-3 space-y-2.5">
+    <Card className="border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none overflow-hidden bg-white dark:bg-card rounded-2xl py-0 gap-0 lg:flex-1 flex flex-col">
+      <CardContent className="p-2.5 sm:p-3 space-y-2.5 flex-1 flex flex-col">
         <RecommendedScenario scenarioText={scenarioText} />
         {combinations.length > 1 && (
           <AlternativeCombinations combinations={combinations} result={result} targetGPA={targetGPA} />
@@ -77,7 +77,7 @@ interface AlternativeCombinationsProps {
 
 const AlternativeCombinations = memo(({ combinations, result, targetGPA }: AlternativeCombinationsProps) => {
   return (
-    <div className="space-y-3 pt-4 pb-2 border-t border-slate-50 dark:border-slate-800">
+    <div className="space-y-2 pt-2.5 pb-0.5 border-t border-slate-50 dark:border-slate-800 flex-1 flex flex-col">
       <div className="flex items-center gap-3">
         <div className="h-px flex-1 bg-slate-100 dark:bg-slate-800" />
         <div className="flex items-center gap-2 shrink-0">
@@ -88,7 +88,7 @@ const AlternativeCombinations = memo(({ combinations, result, targetGPA }: Alter
         </div>
         <div className="h-px flex-1 bg-slate-100 dark:bg-slate-800" />
       </div>
-      <div className="grid grid-cols-1 gap-2 max-h-[320px] overflow-y-auto pr-2 custom-scrollbar">
+      <div className="grid grid-cols-1 gap-2 max-h-[320px] lg:max-h-[385px] lg:flex-1 overflow-y-auto pr-2 custom-scrollbar">
         {combinations.map((combo, i) => (
           <CombinationCard key={i} combo={combo} index={i} result={result} targetGPA={targetGPA} />
         ))}
@@ -260,7 +260,7 @@ const RescueSuggestions = memo(({ suggestions, hasManualData, missingScenarios, 
   const primaryMissing = missingScenarios.length > 0 ? missingScenarios[0].credits : 0;
 
   return (
-    <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+    <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800 flex-1 flex flex-col">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
           <AlertCircle className="h-4 w-4" strokeWidth={2} />
@@ -269,7 +269,7 @@ const RescueSuggestions = memo(({ suggestions, hasManualData, missingScenarios, 
       </div>
 
       {missingScenarios.length > 0 ? (
-        <div className="bg-slate-50/50 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm dark:shadow-none">
+        <div className="bg-slate-50/50 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm dark:shadow-none flex-1 flex flex-col">
           <div className="p-2.5 border-b border-slate-100 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Khoảng cách mục tiêu</span>
@@ -306,14 +306,21 @@ const RescueSuggestions = memo(({ suggestions, hasManualData, missingScenarios, 
             </p>
           </div>
 
-          <div className="p-2.5 space-y-2 bg-slate-50/30 dark:bg-slate-900/30">
+          <div className="p-2.5 space-y-2 bg-slate-50/30 dark:bg-slate-900/30 flex-1 flex flex-col">
             <div className="text-[10px] font-bold text-indigo-600/70 dark:text-indigo-400/80 uppercase tracking-wider flex items-center gap-2">
               <div className="h-px flex-1 bg-indigo-100 dark:bg-indigo-500/20" />
-              Phương án đề xuất
+              <div className="flex items-center gap-1.5 shrink-0">
+                <span>Phương án đề xuất</span>
+                {suggestions.length > 0 && (
+                  <Badge variant="secondary" className="bg-indigo-100/80 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-[9px] font-black h-4 px-1.5 border-none rounded-md">
+                    {suggestions.length}
+                  </Badge>
+                )}
+              </div>
               <div className="h-px flex-1 bg-indigo-100 dark:bg-indigo-500/20" />
             </div>
 
-            <div className="space-y-2">
+            <div className={suggestions.length > 0 ? "space-y-2 lg:flex-1 lg:min-h-[200px] lg:max-h-[275px] lg:overflow-y-auto lg:pr-1.5 custom-scrollbar" : "space-y-2"}>
               {suggestions.length > 0 ? (
                 suggestions.map((s, idx) => (
                   <RescueSuggestionRow key={idx} suggestion={s} onAdd={onAdd} index={idx} />
@@ -332,7 +339,7 @@ const RescueSuggestions = memo(({ suggestions, hasManualData, missingScenarios, 
               )}
             </div>
 
-            <div className="flex items-start gap-2 p-2.5 bg-blue-50/50 dark:bg-blue-500/10 border border-blue-100/50 dark:border-blue-500/20 rounded-xl">
+            <div className="mt-auto flex items-start gap-2 p-2.5 bg-blue-50/50 dark:bg-blue-500/10 border border-blue-100/50 dark:border-blue-500/20 rounded-xl">
               <div className="mt-1 h-1 w-1 rounded-full bg-blue-400 shrink-0" />
               <p className="text-[10px] font-medium text-blue-700/80 dark:text-blue-300/90 leading-relaxed">
                 Nếu không muốn học lại, hãy cân nhắc <span className="font-bold text-blue-800 dark:text-blue-200">giảm mục tiêu GPA</span> hoặc <span className="font-bold text-blue-800 dark:text-blue-200">tăng số tín chỉ</span> dự kiến ở phần thiết lập.

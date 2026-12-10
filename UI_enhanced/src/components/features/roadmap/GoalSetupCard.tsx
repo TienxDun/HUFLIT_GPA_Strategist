@@ -30,7 +30,7 @@ export const GoalSetupCard = memo(({ state, actions, computed, expandedSteps, on
 
   return (
     <Card className="border-slate-200 dark:border-slate-800 bg-white dark:bg-card shadow-xl shadow-blue-500/5 dark:shadow-none rounded-3xl overflow-hidden border gap-0 py-0">
-      <CardHeader className="py-2.5 px-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
+      <CardHeader className="py-2 px-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <div className="hidden xs:flex bg-blue-50/50 dark:bg-blue-500/15 backdrop-blur-sm p-1.5 rounded-lg border border-blue-100/50 dark:border-blue-500/25 shadow-sm dark:shadow-none shrink-0">
@@ -78,7 +78,7 @@ export const GoalSetupCard = memo(({ state, actions, computed, expandedSteps, on
         </div>
       </CardHeader>
 
-      <CardContent className="px-2 pb-2 pt-3 space-y-1.5 relative">
+      <CardContent className="px-2 pb-2 pt-2 space-y-1.5 relative">
         <StartingPointStep
           currentGPA={currentGPA}
           currentCredits={currentCredits}
@@ -207,7 +207,7 @@ const StartingPointStep = memo(({ currentGPA, currentCredits, onGPAChange, onCre
   };
 
   return (
-    <div className={`bg-white dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-[1.5rem] shadow-sm dark:shadow-none relative z-10 transition-all duration-300 overflow-hidden ${isExpanded ? "p-2.5" : "p-2.5"}`}>
+    <div className={`bg-white dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-[1.5rem] shadow-sm dark:shadow-none relative z-10 transition-all duration-300 overflow-hidden ${isExpanded ? "p-2" : "p-2"}`}>
       <div
         className="flex items-center justify-between cursor-pointer hover:opacity-80 transition-opacity"
         onClick={onToggle}
@@ -261,13 +261,13 @@ const StartingPointStep = memo(({ currentGPA, currentCredits, onGPAChange, onCre
         {isExpanded && (
           <motion.div
             initial={{ height: 0, opacity: 0, marginTop: 0 }}
-            animate={{ height: "auto", opacity: 1, marginTop: 8 }}
+            animate={{ height: "auto", opacity: 1, marginTop: 6 }}
             exit={{ height: 0, opacity: 0, marginTop: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <div className="grid grid-cols-2 gap-3 bg-slate-50/50 dark:bg-slate-800/40 p-2.5 rounded-2xl border border-slate-100/50 dark:border-slate-800">
-              <div className="space-y-1.5">
+            <div className="grid grid-cols-2 gap-3 bg-slate-50/50 dark:bg-slate-800/40 p-2 rounded-2xl border border-slate-100/50 dark:border-slate-800">
+              <div className="space-y-1">
                 <Input
                   type="text"
                   inputMode="decimal"
@@ -279,11 +279,11 @@ const StartingPointStep = memo(({ currentGPA, currentCredits, onGPAChange, onCre
                   onBlur={handleGpaBlur}
                   onChange={e => handleGpaChange(e.target.value)}
                   placeholder="0.00"
-                  className="h-9 text-[13px] font-black text-blue-600 dark:text-blue-400 bg-white dark:bg-slate-900/80 border-slate-200 dark:border-slate-700 rounded-xl focus:ring-blue-500/20 text-center"
+                  className="h-8 text-[13px] font-black text-blue-600 dark:text-blue-400 bg-white dark:bg-slate-900/80 border-slate-200 dark:border-slate-700 rounded-xl focus:ring-blue-500/20 text-center"
                 />
                 <div className="text-[9px] font-bold text-slate-400 dark:text-slate-500 text-center uppercase tracking-wider leading-tight">Điểm GPA hiện tại</div>
               </div>
-              <div className="space-y-1.5">
+              <div className="space-y-1">
                 <Input
                   type="text"
                   inputMode="numeric"
@@ -295,7 +295,7 @@ const StartingPointStep = memo(({ currentGPA, currentCredits, onGPAChange, onCre
                   onBlur={handleCreditsBlur}
                   onChange={e => handleCreditsChange(e.target.value)}
                   placeholder="0"
-                  className="h-9 text-[13px] font-black text-blue-600 dark:text-blue-400 bg-white dark:bg-slate-900/80 border-slate-200 dark:border-slate-700 rounded-xl focus:ring-blue-500/20 text-center"
+                  className="h-8 text-[13px] font-black text-blue-600 dark:text-blue-400 bg-white dark:bg-slate-900/80 border-slate-200 dark:border-slate-700 rounded-xl focus:ring-blue-500/20 text-center"
                 />
                 <div className="text-[9px] font-bold text-slate-400 dark:text-slate-500 text-center uppercase tracking-wider leading-tight">Số tín chỉ tích lũy</div>
               </div>
@@ -355,7 +355,7 @@ const TargetGPAStep = memo(({ targetGPA, onSelect, isExpanded, onToggle }: Targe
   };
 
   return (
-    <div className={`bg-blue-50/30 dark:bg-blue-500/10 border border-blue-100/50 dark:border-blue-500/20 rounded-[1.5rem] shadow-sm dark:shadow-none relative z-10 transition-all duration-300 overflow-hidden ${isExpanded ? "p-2.5" : "p-2.5"}`}>
+    <div className={`bg-blue-50/30 dark:bg-blue-500/10 border border-blue-100/50 dark:border-blue-500/20 rounded-[1.5rem] shadow-sm dark:shadow-none relative z-10 transition-all duration-300 overflow-hidden ${isExpanded ? "p-2" : "p-2"}`}>
       <div
         className="flex items-center justify-between cursor-pointer hover:opacity-80 transition-opacity"
         onClick={onToggle}
@@ -386,12 +386,12 @@ const TargetGPAStep = memo(({ targetGPA, onSelect, isExpanded, onToggle }: Targe
         {isExpanded && (
           <motion.div
             initial={{ height: 0, opacity: 0, marginTop: 0 }}
-            animate={{ height: "auto", opacity: 1, marginTop: 8 }}
+            animate={{ height: "auto", opacity: 1, marginTop: 6 }}
             exit={{ height: 0, opacity: 0, marginTop: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <div className="bg-white/60 dark:bg-slate-900/50 p-2 pt-3.5 rounded-2xl border border-blue-100/30 dark:border-blue-500/20 space-y-3">
+            <div className="bg-white/60 dark:bg-slate-900/50 p-2 pt-3 rounded-2xl border border-blue-100/30 dark:border-blue-500/20 space-y-2">
               <div className="relative group">
                 <Input
                   type="text"
@@ -404,12 +404,12 @@ const TargetGPAStep = memo(({ targetGPA, onSelect, isExpanded, onToggle }: Targe
                   onBlur={handleBlur}
                   onChange={e => handleInputChange(e.target.value)}
                   placeholder="GPA mục tiêu"
-                  className="text-center text-lg font-black text-blue-700 dark:text-blue-300 bg-white dark:bg-slate-900/90 border-2 border-blue-100 dark:border-blue-500/30 focus:ring-blue-500/20 rounded-xl h-10 shadow-sm dark:shadow-none transition-all group-hover:border-blue-200 dark:group-hover:border-blue-400/50"
+                  className="text-center text-lg font-black text-blue-700 dark:text-blue-300 bg-white dark:bg-slate-900/90 border-2 border-blue-100 dark:border-blue-500/30 focus:ring-blue-500/20 rounded-xl h-9 shadow-sm dark:shadow-none transition-all group-hover:border-blue-200 dark:group-hover:border-blue-400/50"
                 />
                 <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-white dark:bg-slate-800 px-2.5 py-0.5 rounded-full border border-blue-100 dark:border-blue-500/30 text-[9px] font-black text-blue-600 dark:text-blue-300 uppercase tracking-widest whitespace-nowrap pointer-events-none shadow-sm dark:shadow-none">GPA mục tiêu</div>
               </div>
 
-              <div className="grid grid-cols-4 h-8 bg-white/50 dark:bg-slate-800/70 rounded-lg p-0.5 border border-slate-200/50 dark:border-slate-700/70">
+              <div className="grid grid-cols-4 h-7 bg-white/50 dark:bg-slate-800/70 rounded-lg p-0.5 border border-slate-200/50 dark:border-slate-700/70">
                 {GPA_MILESTONES.map(val => (
                   <button
                     key={val}
@@ -487,7 +487,7 @@ const EffortPlanStep = memo(({ currentCredits, remainingCredits, onTotalChange, 
   };
 
   return (
-    <div className={`bg-white dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-[1.5rem] shadow-sm dark:shadow-none relative z-10 transition-all duration-300 overflow-hidden ${isExpanded ? "p-2.5" : "p-2.5"}`}>
+    <div className={`bg-white dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-[1.5rem] shadow-sm dark:shadow-none relative z-10 transition-all duration-300 overflow-hidden ${isExpanded ? "p-2" : "p-2"}`}>
       <div
         className="flex items-center justify-between cursor-pointer hover:opacity-80 transition-opacity"
         onClick={onToggle}
@@ -518,12 +518,12 @@ const EffortPlanStep = memo(({ currentCredits, remainingCredits, onTotalChange, 
         {isExpanded && (
           <motion.div
             initial={{ height: 0, opacity: 0, marginTop: 0 }}
-            animate={{ height: "auto", opacity: 1, marginTop: 8 }}
+            animate={{ height: "auto", opacity: 1, marginTop: 6 }}
             exit={{ height: 0, opacity: 0, marginTop: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <div className="bg-slate-50/50 dark:bg-slate-800/40 p-2.5 rounded-2xl border border-slate-100/50 dark:border-slate-800 space-y-3">
+            <div className="bg-slate-50/50 dark:bg-slate-800/40 p-2 rounded-2xl border border-slate-100/50 dark:border-slate-800 space-y-2">
               {/* Segmented Mode Switcher (Text only, no icons) */}
               <div className="grid grid-cols-2 h-7 bg-white dark:bg-slate-900/80 rounded-xl p-0.5 border border-slate-200/60 dark:border-slate-700/70 shadow-2xs">
                 <button
@@ -552,7 +552,7 @@ const EffortPlanStep = memo(({ currentCredits, remainingCredits, onTotalChange, 
 
               {/* Mode 1: Theo chuẩn toàn khóa */}
               {mode === "preset" ? (
-                <div className="space-y-3 pt-1">
+                <div className="space-y-2 pt-0.5">
                   {/* Ô số trung tâm */}
                   <div className="relative group">
                     <Input
@@ -582,7 +582,7 @@ const EffortPlanStep = memo(({ currentCredits, remainingCredits, onTotalChange, 
                         }
                       }}
                       placeholder="135"
-                      className="text-center text-lg font-black text-blue-700 dark:text-blue-300 bg-white dark:bg-slate-900/90 border-2 border-blue-100 dark:border-blue-500/30 focus:ring-blue-500/20 rounded-xl h-10 shadow-sm dark:shadow-none transition-all group-hover:border-blue-200 dark:group-hover:border-blue-400/50"
+                      className="text-center text-lg font-black text-blue-700 dark:text-blue-300 bg-white dark:bg-slate-900/90 border-2 border-blue-100 dark:border-blue-500/30 focus:ring-blue-500/20 rounded-xl h-9 shadow-sm dark:shadow-none transition-all group-hover:border-blue-200 dark:group-hover:border-blue-400/50"
                     />
                     <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-white dark:bg-slate-800 px-2.5 py-0.5 rounded-full border border-blue-100 dark:border-blue-500/30 text-[9px] font-black text-blue-600 dark:text-blue-300 uppercase tracking-widest whitespace-nowrap pointer-events-none shadow-xs dark:shadow-none">
                       Tổng tín chỉ toàn khóa
@@ -590,7 +590,7 @@ const EffortPlanStep = memo(({ currentCredits, remainingCredits, onTotalChange, 
                   </div>
 
                   {/* Dải nút bấm nhanh chuẩn HUFLIT (130 / 135 / 140) */}
-                  <div className="grid grid-cols-3 h-8 bg-white/60 dark:bg-slate-900/60 rounded-lg p-0.5 border border-slate-200/60 dark:border-slate-700/70 shadow-2xs">
+                  <div className="grid grid-cols-3 h-7 bg-white/60 dark:bg-slate-900/60 rounded-lg p-0.5 border border-slate-200/60 dark:border-slate-700/70 shadow-2xs">
                     {CREDIT_PRESETS.map((p) => {
                       const isSelected = totalVal === p.value;
                       return (
@@ -615,7 +615,7 @@ const EffortPlanStep = memo(({ currentCredits, remainingCredits, onTotalChange, 
                   </div>
 
                   {/* Khung tóm tắt kết quả */}
-                  <div className="py-1.5 px-2.5 bg-white dark:bg-slate-900/70 rounded-xl border border-blue-100/60 dark:border-slate-700/70 flex items-center justify-between text-[11px] font-bold text-slate-600 dark:text-slate-300 shadow-2xs">
+                  <div className="py-1 px-2.5 bg-white dark:bg-slate-900/70 rounded-xl border border-blue-100/60 dark:border-slate-700/70 flex items-center justify-between text-[11px] font-bold text-slate-600 dark:text-slate-300 shadow-2xs">
                     <span>Đã tích lũy: <b className="text-slate-900 dark:text-slate-100">{currentCredits} TC</b></span>
                     <span className="text-slate-300 dark:text-slate-600">|</span>
                     <span>Cần học thêm: <b className="text-blue-600 dark:text-blue-400 font-extrabold">{remainingCredits} TC</b></span>
@@ -676,7 +676,7 @@ interface ImprovementStepProps {
 
 const ImprovementStep = memo(({ retakes, onAddRetake, onRemoveRetake, onUpdateRetake, manualImprovableCourses, onToggleFromManual, isExpanded, onToggle }: ImprovementStepProps) => {
   return (
-    <div className={`bg-white dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-[1.5rem] shadow-sm dark:shadow-none relative z-10 transition-all duration-300 overflow-hidden ${isExpanded ? "p-2.5" : "p-2.5"}`}>
+    <div className={`bg-white dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 rounded-[1.5rem] shadow-sm dark:shadow-none relative z-10 transition-all duration-300 overflow-hidden ${isExpanded ? "p-2" : "p-2"}`}>
       <div
         className="flex items-center justify-between cursor-pointer hover:opacity-80 transition-opacity"
         onClick={onToggle}
@@ -707,12 +707,12 @@ const ImprovementStep = memo(({ retakes, onAddRetake, onRemoveRetake, onUpdateRe
         {isExpanded && (
           <motion.div
             initial={{ height: 0, opacity: 0, marginTop: 0 }}
-            animate={{ height: "auto", opacity: 1, marginTop: 8 }}
+            animate={{ height: "auto", opacity: 1, marginTop: 6 }}
             exit={{ height: 0, opacity: 0, marginTop: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <div className="pt-1">
+            <div className="pt-0.5">
               <RetakeList
                 retakes={retakes}
                 onAdd={onAddRetake}

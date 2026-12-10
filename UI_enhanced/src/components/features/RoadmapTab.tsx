@@ -118,7 +118,7 @@ export function RoadmapTab({ initialData, onSwitchTab }: RoadmapTabProps) {
   }, [state, copyToClipboard]);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start lg:items-stretch">
       <SuccessCelebration active={status === "achieved"} />
       <motion.div 
         initial={{ opacity: 0, x: -20 }}
@@ -141,7 +141,7 @@ export function RoadmapTab({ initialData, onSwitchTab }: RoadmapTabProps) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.2 }}
-        className="lg:col-span-8 space-y-3"
+        className="lg:col-span-8 flex flex-col gap-3"
       >
         <ResultHeroCard
           result={result}
@@ -164,10 +164,11 @@ export function RoadmapTab({ initialData, onSwitchTab }: RoadmapTabProps) {
           {status !== "achieved" && (
             <motion.div
               key="scenario-card"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.3 }}
+              className="lg:flex-1 lg:flex lg:flex-col"
             >
               <ScenarioCard
                 scenarioText={scenarioText}
