@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "huflit-analytics-proxy",
+  "main": "src/index.js",
+  "compatibility_date": "2025-12-01",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "vars": {
+    "GOATCOUNTER_SITE": "tienxdun",
+    "GOATCOUNTER_START_DATE": "2025-12-08"
+  }
+}
