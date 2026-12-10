@@ -206,6 +206,16 @@ export const SCHOLARSHIP_ENTRIES: HandbookEntry[] = [
         tone: "warning",
         text: "Thời gian nộp hồ sơ: Trước ngày 20/9/2026. Địa điểm: Văn phòng Khoa đang theo học (Cơ sở Sư Vạn Hạnh: Lầu 2 Khu A, riêng Khoa Ngoại ngữ và Khoa NN&VHPĐ tại Lầu 1 Khu A; Cơ sở Hóc Môn: Lầu 11 Khu A). Nhà trường không giải quyết hồ sơ nộp trễ hạn.",
       },
+      {
+        type: "links",
+        items: [
+          {
+            label: "Tải Mẫu đơn liên quan Học bổng (Portal HUFLIT)",
+            url: "https://portal.huflit.edu.vn/News/Detail/3539/Mau-don-lien-quan-Hoc-bong",
+            description: "Mẫu đơn xét Học bổng Tự hào Sinh viên HUFLIT",
+          },
+        ],
+      },
     ],
   },
   {
@@ -309,6 +319,16 @@ export const SCHOLARSHIP_ENTRIES: HandbookEntry[] = [
           "Tải và điền Đơn xin gia hạn đóng học phí theo mẫu trên Website trường (Sinh viên => Biểu mẫu => Mẫu đơn gia hạn đóng học phí), có xác nhận của địa phương.",
           "Nộp Đơn tại Văn phòng Khoa đang theo học.",
           "Thời gian gia hạn tối đa 01 tháng so với thời hạn đóng học phí quy định.",
+        ],
+      },
+      {
+        type: "links",
+        items: [
+          {
+            label: "Tải Mẫu đơn gia hạn đóng học phí (Portal HUFLIT)",
+            url: "https://portal.huflit.edu.vn/News/Detail/3318/Mau-don-Gia-han-dong-hoc-phi-sinh-vien",
+            description: "Mẫu đơn xin gia hạn đóng học phí dành cho sinh viên HUFLIT",
+          },
         ],
       },
     ],

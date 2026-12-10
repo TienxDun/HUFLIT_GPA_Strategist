@@ -84,4 +84,36 @@ describe("HUFLIT Student Handbook 2026 data & search", () => {
     const plain = findHighlightRanges("Quy chế đào tạo", "   ");
     expect(plain).toEqual([{ text: "Quy chế đào tạo", match: false }]);
   });
+
+  it("includes the tuition extension form link in dong-hoc-phi", () => {
+    const dongHocPhi = HANDBOOK_ENTRIES.find((entry) => entry.id === "dong-hoc-phi");
+    expect(dongHocPhi).toBeDefined();
+    const linksBlock = dongHocPhi?.blocks.find((block) => block.type === "links");
+    expect(linksBlock?.type).toBe("links");
+    if (linksBlock?.type === "links") {
+      expect(
+        linksBlock.items.some(
+          (item) =>
+            item.url ===
+            "https://portal.huflit.edu.vn/News/Detail/3318/Mau-don-Gia-han-dong-hoc-phi-sinh-vien"
+        )
+      ).toBe(true);
+    }
+  });
+
+  it("includes the scholarship form link in hoc-bong-tu-hao", () => {
+    const hocBongTuHao = HANDBOOK_ENTRIES.find((entry) => entry.id === "hoc-bong-tu-hao");
+    expect(hocBongTuHao).toBeDefined();
+    const linksBlock = hocBongTuHao?.blocks.find((block) => block.type === "links");
+    expect(linksBlock?.type).toBe("links");
+    if (linksBlock?.type === "links") {
+      expect(
+        linksBlock.items.some(
+          (item) =>
+            item.url ===
+            "https://portal.huflit.edu.vn/News/Detail/3539/Mau-don-lien-quan-Hoc-bong"
+        )
+      ).toBe(true);
+    }
+  });
 });
