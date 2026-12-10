@@ -56,7 +56,7 @@ export function GradeRequirementCard({ grade, gpa, requiredFinal }: GradeRequire
   }, [isAlreadyAchieved, isImpossible, percentage, requiredFinal]);
 
   return (
-    <div className={`p-2.5 rounded-2xl border flex flex-col gap-2 hover:scale-[1.01] hover:shadow-md dark:hover:shadow-none transition-all duration-300 ${styles.cardClass}`}>
+    <div className={`p-2 rounded-2xl border flex flex-col justify-center gap-1.5 hover:scale-[1.01] hover:shadow-md dark:hover:shadow-none transition-all duration-300 ${styles.cardClass}`}>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <span className={`flex items-center justify-center h-8 w-8 shrink-0 rounded-full font-semibold text-[11px] bg-white dark:bg-slate-800 shadow-sm dark:shadow-none border-2 ${styles.gradeRingClass}`}>

@@ -17,7 +17,7 @@ export const RoomCodeTable = memo(() => {
               Ký hiệu Phòng học &amp; Cơ sở
             </CardTitle>
           </div>
-          <span className="inline-flex items-center gap-1 rounded-full bg-white dark:bg-slate-800/80 px-2.5 py-0.5 text-[10px] font-semibold text-slate-500 dark:text-slate-400 ring-1 ring-slate-200/70 dark:ring-slate-700">
+          <span className="inline-flex items-center gap-1 rounded-full bg-white dark:bg-slate-800/80 px-2.5 py-0.5 text-[10px] font-semibold text-slate-500 dark:text-slate-400">
             <CalendarRange className="h-3 w-3 text-slate-400 dark:text-slate-500" aria-hidden="true" />
             Cập nhật 15/09/2025 · 4 cơ sở
           </span>

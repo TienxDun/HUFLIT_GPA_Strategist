@@ -23,17 +23,18 @@ export function SubjectTab() {
     accumulatedScore,
     minFinalToPass,
     calculateRequiredFinal,
-    validScales
+    validScales,
+    finalRatio
   } = useSubjectCalculator();
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start w-full">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch w-full">
       {/* Left Column: Configuration and General Info */}
       <motion.div 
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.5, delay: 0.1 }}
-        className="lg:col-span-4 static lg:sticky lg:top-20 h-fit self-start z-20 space-y-4 w-full flex flex-col"
+        className="lg:col-span-4 z-20 w-full flex flex-col gap-4 lg:h-full"
       >
         <SubjectConfigCard
           ratio={ratio}
@@ -45,15 +46,17 @@ export function SubjectTab() {
         />
 
         {/* Hướng dẫn sử dụng Tab */}
-        <Card className="hidden lg:flex flex-col flex-1 border-white/20 dark:border-slate-800 bg-white/40 dark:bg-card/85 backdrop-blur-xl shadow-lg shadow-blue-500/5 dark:shadow-none rounded-3xl overflow-hidden mt-2 py-0 gap-0">
-          <CardContent className="p-3.5 space-y-2">
-            <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100 uppercase tracking-tight flex items-center justify-start gap-2">
-              <span className="w-7 h-7 rounded-full bg-blue-100 dark:bg-blue-500/15 flex items-center justify-center text-blue-600 dark:text-blue-400">
-                <HelpCircle className="w-4 h-4" />
-              </span>
-              Mẹo sử dụng
-            </h3>
-            <ul className="text-[12px] text-slate-600 dark:text-slate-300 space-y-1.5 list-none p-0 m-0">
+        <Card className="hidden lg:flex flex-col flex-1 border-white/20 dark:border-slate-800 bg-white/40 dark:bg-card/85 backdrop-blur-xl shadow-lg shadow-blue-500/5 dark:shadow-none rounded-3xl overflow-hidden py-0 gap-0">
+          <CardHeader className="flex items-center py-2.5 px-4 [.border-b]:pb-2.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
+            <div className="flex items-center gap-2.5">
+              <HelpCircle className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
+              <CardTitle className="text-sm text-slate-800 dark:text-slate-100 font-bold tracking-tight">
+                Mẹo sử dụng
+              </CardTitle>
+            </div>
+          </CardHeader>
+          <CardContent className="p-4 flex-1 flex flex-col justify-between gap-3">
+            <ul className="text-[12px] leading-relaxed text-slate-600 dark:text-slate-300 space-y-2 list-none p-0 m-0">
               <li className="flex items-start gap-2">
                 <span className="text-blue-500 dark:text-blue-400 mt-0.5">•</span>
                 <span>Chọn tỷ lệ phần trăm tương ứng với môn học.</span>
@@ -67,6 +70,27 @@ export function SubjectTab() {
                 <span>Bảng mục tiêu giúp bạn biết điểm cuối kỳ cần thi để đạt được GPA mong muốn.</span>
               </li>
             </ul>
+
+            <div className="pt-3 border-t border-slate-200/70 dark:border-slate-800 space-y-1">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+                  Công thức áp dụng
+                </span>
+                <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums">
+                  Qua môn ≥ 4.0
+                </span>
+              </div>
+              <p className="text-[12px] text-slate-600 dark:text-slate-300 tabular-nums">
+                Tổng ={" "}
+                <span className="font-semibold text-slate-800 dark:text-slate-100">
+                  QT × {Math.round(ratio * 100)}%
+                </span>{" "}
+                +{" "}
+                <span className="font-semibold text-slate-800 dark:text-slate-100">
+                  CK × {Math.round(finalRatio * 100)}%
+                </span>
+              </p>
+            </div>
           </CardContent>
         </Card>
       </motion.div>
@@ -76,14 +100,12 @@ export function SubjectTab() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.2 }}
-        className="lg:col-span-8 space-y-4 w-full"
+        className="lg:col-span-8 w-full flex flex-col lg:h-full"
       >
-        <Card className="w-full border-white/20 dark:border-slate-800 bg-white/40 dark:bg-card/85 backdrop-blur-xl shadow-xl shadow-blue-500/5 dark:shadow-none transition-all duration-300 hover:shadow-blue-500/10 rounded-3xl overflow-hidden gap-0 py-0">
-          <CardHeader className="py-2.5 px-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
+        <Card className="w-full h-full flex flex-col border-white/20 dark:border-slate-800 bg-white/40 dark:bg-card/85 backdrop-blur-xl shadow-xl shadow-blue-500/5 dark:shadow-none transition-all duration-300 hover:shadow-blue-500/10 rounded-3xl overflow-hidden gap-0 py-0">
+          <CardHeader className="flex items-center py-3 px-4 [.border-b]:pb-3 min-h-[60px] border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
             <div className="flex items-center gap-2.5">
-              <div className="bg-blue-50/50 dark:bg-blue-500/15 backdrop-blur-sm p-1.5 rounded-lg border border-blue-100/50 dark:border-blue-500/25 shadow-sm dark:shadow-none">
-                <Trophy className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-              </div>
+              <Trophy className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
               <div>
                 <CardTitle className="text-sm text-slate-800 dark:text-slate-100 font-bold tracking-tight">
                   Mục tiêu Điểm thi
@@ -94,8 +116,8 @@ export function SubjectTab() {
               </div>
             </div>
           </CardHeader>
-          <CardContent className="pt-4 pb-4">
-            <div className="grid grid-cols-1 gap-2">
+          <CardContent className="p-4 flex-1 flex flex-col">
+            <div className="grid grid-cols-1 gap-2 flex-1">
               {validScales.map((scale) => (
                 <GradeRequirementCard
                   key={scale.grade}
