@@ -15,6 +15,7 @@ import {
   ShieldCheck,
   Moon,
   Sun,
+  Snowflake,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -24,6 +25,7 @@ import { ChangelogDialog } from "./ChangelogDialog";
 import { NewPill } from "./NewFeatureBadge";
 import { getLatestVersion } from "@/constants/changelog";
 import { useTheme } from "@/components/providers/ThemeProvider";
+import { useSnow } from "@/components/providers/SnowProvider";
 import { useThemeTransition } from "@/hooks/useThemeTransition";
 import { consumeNewFeature, useIsFeatureNew } from "@/hooks/useWhatsNew";
 import { cn } from "@/lib/utils";
@@ -36,9 +38,16 @@ export const AuthorInfoDialog = memo(({ children }: { children: React.ReactEleme
   const [isChangelogOpen, setIsChangelogOpen] = useState(false);
   const latest = getLatestVersion();
   const { theme, resolvedTheme, mounted } = useTheme();
+  const { snowEnabled, toggleSnow, mounted: snowMounted } = useSnow();
   const runThemeTransition = useThemeTransition();
   const isThemeNew = useIsFeatureNew("darkMode");
   const isDark = mounted && resolvedTheme === "dark";
+  const isSnowOn = snowMounted && snowEnabled;
+  const snowStatus = !snowMounted
+    ? "Đang tải…"
+    : isSnowOn
+      ? "Đang bật"
+      : "Đang tắt";
 
   const themeStatus = !mounted
     ? "Đang tải…"
@@ -152,6 +161,42 @@ export const AuthorInfoDialog = memo(({ children }: { children: React.ReactEleme
                     className={cn(
                       "block h-4 w-4 rounded-full bg-white dark:bg-slate-100 shadow-lg transition-transform",
                       isDark ? "translate-x-5" : "translate-x-0.5"
+                    )}
+                  />
+                </span>
+              </button>
+
+              {/* Item 2b: Hiệu ứng tuyết rơi */}
+              <button
+                type="button"
+                role="switch"
+                aria-checked={isSnowOn}
+                aria-label="Bật hoặc tắt hiệu ứng tuyết rơi"
+                onClick={toggleSnow}
+                className="group flex w-full items-center gap-3 px-3.5 py-3 text-left transition-colors hover:bg-white dark:hover:bg-slate-800/70 active:bg-slate-100/70 dark:active:bg-slate-800 cursor-pointer"
+              >
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-50 dark:bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-100/70 dark:border-sky-500/25 transition-transform group-hover:scale-105">
+                  <Snowflake className="h-4 w-4" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                    Hiệu ứng tuyết rơi
+                  </span>
+                  <p className="truncate text-[10px] font-medium text-slate-400 dark:text-slate-500">
+                    {snowStatus}
+                  </p>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "relative inline-flex h-5 w-10 shrink-0 items-center rounded-full transition-colors",
+                    isSnowOn ? "bg-sky-500" : "bg-slate-200 dark:bg-slate-700"
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "block h-4 w-4 rounded-full bg-white dark:bg-slate-100 shadow-lg transition-transform",
+                      isSnowOn ? "translate-x-5" : "translate-x-0.5"
                     )}
                   />
                 </span>

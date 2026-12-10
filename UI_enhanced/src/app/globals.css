@@ -706,3 +706,133 @@ summary {
 .dark [data-sonner-toaster] [data-sonner-toast][data-type="warning"] [data-icon] {
   color: #fbbf24 !important;
 }
+
+@keyframes xmas-tree-shake {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  18% {
+    transform: rotate(-5.5deg) scale(1.06, 0.96);
+  }
+  42% {
+    transform: rotate(4.5deg) scale(0.98, 1.04);
+  }
+  66% {
+    transform: rotate(-2.5deg) scale(1.02, 0.99);
+  }
+  84% {
+    transform: rotate(1.2deg) scale(1);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes xmas-click-flash {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.65);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.28);
+  }
+}
+
+@keyframes xmas-bokeh-twinkle {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes xmas-bokeh-party {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scale(0.82);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.24);
+  }
+}
+
+@keyframes xmas-tree-sway {
+  0%,
+  100% {
+    transform: rotate(-1.6deg) skewX(-0.7deg) scaleY(1);
+  }
+  50% {
+    transform: rotate(1.8deg) skewX(0.8deg) scaleY(1.016);
+  }
+}
+
+@keyframes xmas-sparkle-float {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.5);
+  }
+  35% {
+    opacity: 0.95;
+    transform: translateY(-4px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.6);
+  }
+}
+
+.xmas-tree-swaying {
+  transform-origin: bottom center;
+  animation: xmas-tree-sway 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.xmas-tree-shaking {
+  transform-origin: bottom center;
+  animation: xmas-tree-shake 520ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.xmas-click-flash {
+  animation: xmas-click-flash 420ms ease-out forwards;
+  will-change: transform, opacity;
+}
+
+.xmas-sparkle-float {
+  animation: xmas-sparkle-float 3.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.xmas-bokeh-warm {
+  animation: xmas-bokeh-twinkle 2.8s ease-in-out infinite;
+}
+
+.xmas-bokeh-party {
+  animation: xmas-bokeh-party 1.05s ease-in-out infinite;
+}
+
+.xmas-bokeh-calm {
+  animation: none;
+  opacity: 0.25;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-tree-swaying,
+  .xmas-tree-shaking,
+  .xmas-click-flash,
+  .xmas-sparkle-float,
+  .xmas-bokeh-warm,
+  .xmas-bokeh-party {
+    animation: none;
+  }
+}
