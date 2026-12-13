@@ -20,12 +20,12 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { memo, useState } from "react";
-import { FeedbackDialog } from "../features/community/FeedbackDialog";
 import { ChangelogDialog } from "./ChangelogDialog";
 import { NewPill } from "./NewFeatureBadge";
 import { getLatestVersion } from "@/constants/changelog";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import { useSnow } from "@/components/providers/SnowProvider";
+import { useFeedbackDialog } from "@/components/providers/FeedbackProvider";
 import { useThemeTransition } from "@/hooks/useThemeTransition";
 import { consumeNewFeature, useIsFeatureNew } from "@/hooks/useWhatsNew";
 import { cn } from "@/lib/utils";
@@ -34,8 +34,8 @@ export const AuthorInfoDialog = memo(({ children }: { children: React.ReactEleme
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   const avatarSrc = `${basePath}/ava.jpg`;
   const [isOpen, setIsOpen] = useState(false);
-  const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
   const [isChangelogOpen, setIsChangelogOpen] = useState(false);
+  const { openFeedback } = useFeedbackDialog();
   const latest = getLatestVersion();
   const { theme, resolvedTheme, mounted } = useTheme();
   const { snowEnabled, toggleSnow, mounted: snowMounted } = useSnow();
@@ -107,7 +107,31 @@ export const AuthorInfoDialog = memo(({ children }: { children: React.ReactEleme
 
             {/* Inset Grouped List (iOS / Apple Style) */}
             <div className="overflow-hidden rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/60 shadow-xs divide-y divide-slate-100 dark:divide-slate-800">
-              {/* Item 1: Nhật ký cập nhật (Ưu tiên số 1) */}
+              {/* Item 1 (Featured): Góp ý tính năng */}
+              <button
+                type="button"
+                onClick={openFeedback}
+                className="relative group flex w-full items-center gap-3 px-3.5 py-3.5 text-left cursor-pointer bg-white dark:bg-slate-800/80 hover:bg-slate-50/80 dark:hover:bg-slate-800 active:bg-slate-100/70 dark:active:bg-slate-800/95 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-500"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_90%_at_0%_0%,rgba(16,185,129,0.10),transparent_65%)] dark:bg-[radial-gradient(ellipse_80%_90%_at_0%_0%,rgba(16,185,129,0.16),transparent_65%)]"
+                />
+                <div className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-600 dark:bg-emerald-500 text-white shadow-[0_4px_12px_rgba(16,185,129,0.32)] transition-transform duration-200 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+                  <Lightbulb className="h-4 w-4" strokeWidth={2.25} />
+                </div>
+                <div className="relative z-10 flex-1 min-w-0">
+                  <span className="block text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+                    Góp ý tính năng
+                  </span>
+                  <p className="truncate text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">
+                    Đề xuất ý tưởng & báo lỗi
+                  </p>
+                </div>
+                <ChevronRight className="relative z-10 h-4 w-4 shrink-0 text-emerald-600/80 dark:text-emerald-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-300 group-hover:translate-x-0.5 transition-all motion-reduce:transition-none" />
+              </button>
+
+              {/* Item 2: Nhật ký cập nhật */}
               <button
                 type="button"
                 onClick={() => setIsChangelogOpen(true)}
@@ -202,23 +226,6 @@ export const AuthorInfoDialog = memo(({ children }: { children: React.ReactEleme
                 </span>
               </button>
 
-              {/* Item 3: Góp ý tính năng */}
-              <button
-                type="button"
-                onClick={() => setIsFeedbackOpen(true)}
-                className="group flex w-full items-center gap-3 px-3.5 py-3 text-left transition-colors hover:bg-white dark:hover:bg-slate-800/70 active:bg-slate-100/70 dark:active:bg-slate-800 cursor-pointer"
-              >
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-100/70 dark:border-emerald-500/25 transition-transform group-hover:scale-105">
-                  <Lightbulb className="h-4 w-4" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                    Góp ý tính năng
-                  </span>
-                </div>
-                <ChevronRight className="h-4 w-4 text-slate-400 dark:text-slate-500 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 group-hover:translate-x-0.5 transition-all" />
-              </button>
-
               {/* Item 4: Mở trang tính điểm GPA cũ (Công cụ cũ) */}
               <a
                 href={`${basePath}/legacy/index.html`}
@@ -266,11 +273,6 @@ export const AuthorInfoDialog = memo(({ children }: { children: React.ReactEleme
           </div>
         </DialogContent>
       </Dialog>
-
-      <FeedbackDialog
-        isOpen={isFeedbackOpen}
-        onClose={() => setIsFeedbackOpen(false)}
-      />
 
       <ChangelogDialog
         isOpen={isChangelogOpen}

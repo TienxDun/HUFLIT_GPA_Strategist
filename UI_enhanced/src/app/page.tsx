@@ -6,6 +6,7 @@ import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { StudentPromoBanner } from "@/components/layout/StudentPromoBanner";
 import { BottomNav } from "@/components/layout/BottomNav";
+import { FloatingFeedbackButton } from "@/components/layout/FloatingFeedbackButton";
 import { PWAInstallGuide } from "@/components/layout/PWAInstallGuide";
 import { AppFooter } from "@/components/layout/AppFooter";
 import { TabSkeleton } from "@/components/features/TabSkeleton";
@@ -207,6 +208,9 @@ export default function Home() {
 
       {/* Bottom Navigation — Mobile only */}
       <BottomNav activeTab={activeTab} onTabChange={handleTabChange} />
+
+      {/* Floating Feedback Pill — Desktop only */}
+      <FloatingFeedbackButton />
     </main>
   );
 }

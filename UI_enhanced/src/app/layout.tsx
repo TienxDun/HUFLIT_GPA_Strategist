@@ -91,6 +91,7 @@ export const viewport: Viewport = {
 
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { SnowProvider } from "@/components/providers/SnowProvider";
+import { FeedbackProvider } from "@/components/providers/FeedbackProvider";
 import { getThemeInitScript } from "@/lib/theme";
 
 // JSON-LD Structured Data - Moved outside for performance
@@ -142,9 +143,11 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col font-sans overflow-x-hidden">
         <ThemeProvider>
           <SnowProvider>
-            <ServiceWorkerRegister basePath={basePath} />
-            <AndroidBackHandler />
-            {children}
+            <FeedbackProvider>
+              <ServiceWorkerRegister basePath={basePath} />
+              <AndroidBackHandler />
+              {children}
+            </FeedbackProvider>
           </SnowProvider>
         </ThemeProvider>
         {process.env.NODE_ENV === "production" && (
