@@ -610,7 +610,7 @@ export function SnowfallOverlay() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-40 h-full w-full"
+      className="fixed inset-0 pointer-events-none z-30 h-full w-full"
     />
   );
 }

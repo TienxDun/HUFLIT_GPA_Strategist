@@ -222,7 +222,7 @@ export const StudentPromoBanner = memo(() => {
           animate={{ height: "auto", opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
           transition={{ duration: 0.35, ease: "easeInOut" }}
-          className={`relative z-40 w-full overflow-hidden ${currentItem.theme.bgGradient} ${currentItem.theme.borderBottom} shadow-[0_2px_12px_rgba(0,0,0,0.18)] text-white transition-colors duration-500 select-none touch-pan-y group`}
+          className={`relative z-30 w-full overflow-hidden ${currentItem.theme.bgGradient} ${currentItem.theme.borderBottom} shadow-[0_2px_12px_rgba(0,0,0,0.18)] text-white transition-colors duration-500 select-none touch-pan-y group`}
           aria-label="Thông báo ưu đãi đặc quyền cho sinh viên"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}

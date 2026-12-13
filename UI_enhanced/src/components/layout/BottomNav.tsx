@@ -36,7 +36,7 @@ export const BottomNav = memo(({ activeTab, onTabChange }: BottomNavProps) => {
 
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-50 block sm:hidden bg-white/80 dark:bg-slate-900/85 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800/80 shadow-[0_-10px_30px_rgba(0,0,0,0.08)] dark:shadow-[0_-10px_30px_rgba(0,0,0,0.45)] bottom-nav-safe"
+      className="fixed bottom-0 left-0 right-0 z-40 block sm:hidden bg-white/80 dark:bg-slate-900/85 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800/80 shadow-[0_-10px_30px_rgba(0,0,0,0.08)] dark:shadow-[0_-10px_30px_rgba(0,0,0,0.45)] bottom-nav-safe"
       aria-label="Điều hướng chính"
     >
       <div className="bottom-nav-content flex items-stretch justify-around w-full px-1 pt-1.5 pb-1">

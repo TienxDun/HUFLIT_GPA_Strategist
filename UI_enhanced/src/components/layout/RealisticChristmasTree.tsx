@@ -158,7 +158,7 @@ export const RealisticChristmasTree = memo(() => {
   );
 
   return (
-    <div className="group fixed bottom-1 left-2 xl:left-5 2xl:left-8 z-[45] hidden lg:flex flex-col items-center select-none pointer-events-auto">
+    <div className="group fixed bottom-1 left-2 xl:left-5 2xl:left-8 z-40 hidden lg:flex flex-col items-center select-none pointer-events-auto">
       {/* Tactile hover/active wrapper separated from keyframe transform */}
       <div
         role="button"
