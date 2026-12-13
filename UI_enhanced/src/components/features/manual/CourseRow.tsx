@@ -10,10 +10,17 @@ import {
   Select,
   SelectContent,
   SelectItem,
+  SelectSeparator,
   SelectTrigger,
   SelectValue
 } from "@/components/ui/select";
-import { Course, GRADE_SCALE } from "@/lib/gpa-engine";
+import {
+  Course,
+  GRADE_SCALE,
+  UNSET_GRADE_VALUE,
+  isUnsetGrade,
+  normalizeGradeValue,
+} from "@/lib/gpa-engine";
 
 interface CourseRowProps {
   course: Course;
@@ -30,7 +37,7 @@ const CourseRow = memo(({
   onUpdate,
   onRemove,
 }: CourseRowProps) => {
-  const hasNoGrade = !course.grade || course.grade.trim() === "" || course.grade === "-";
+  const hasNoGrade = isUnsetGrade(course.grade);
 
   return (
     <TableRow className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 group transition-colors border-b border-slate-200 dark:border-slate-800 last:border-0">
@@ -62,8 +69,8 @@ const CourseRow = memo(({
       </TableCell>
       <TableCell className="text-center py-1.5 px-1">
         <Select
-          value={course.grade || ""}
-          onValueChange={(val) => onUpdate(sIdx, cIdx, "grade", val)}
+          value={hasNoGrade ? UNSET_GRADE_VALUE : course.grade}
+          onValueChange={(val) => onUpdate(sIdx, cIdx, "grade", normalizeGradeValue(val))}
         >
           <SelectTrigger 
             className={`h-8 w-14 sm:w-20 text-xs sm:text-sm font-bold transition-all shadow-xs dark:shadow-none mx-auto cursor-pointer px-1 ${
@@ -72,11 +79,15 @@ const CourseRow = memo(({
                 : "bg-white dark:bg-slate-900/70 border-slate-300 dark:border-slate-700 text-blue-600 dark:text-blue-400 focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
             }`}
             aria-label={course.isRetake ? "Chọn điểm mới sau khi học lại" : "Chọn điểm chữ"}
-            title={course.isRetake ? "Điểm dự kiến đạt được sau khi học lại" : (hasNoGrade ? "Chưa có điểm môn này" : `Điểm: ${course.grade}`)}
+            title={course.isRetake ? "Điểm dự kiến đạt được sau khi học lại" : (hasNoGrade ? "Chưa có điểm (không tính vào GPA)" : `Điểm: ${course.grade}`)}
           >
-            <SelectValue placeholder="-" />
+            <SelectValue placeholder={UNSET_GRADE_VALUE} />
           </SelectTrigger>
           <SelectContent>
+            <SelectItem value={UNSET_GRADE_VALUE} className="font-semibold text-slate-500 dark:text-slate-400">
+              {UNSET_GRADE_VALUE}
+            </SelectItem>
+            <SelectSeparator />
             {GRADE_SCALE.map(g => (
               <SelectItem key={g.grade} value={g.grade} className="font-semibold">{g.grade}</SelectItem>
             ))}

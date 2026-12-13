@@ -43,7 +43,7 @@ const SemesterCard = memo(({
 
   return (
     <div className="space-y-4">
-      <Card className="ring-0 border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-card/90 backdrop-blur-xl shadow-xl shadow-blue-500/5 dark:shadow-none hover:shadow-blue-500/10 transition-all duration-500 overflow-hidden animate-in fade-in slide-in-from-bottom-2 duration-300 gap-0 py-0">
+      <Card className="ring-0 border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-card/90 backdrop-blur-xl shadow-xl shadow-blue-500/5 dark:shadow-none hover:shadow-blue-500/10 transition-all duration-500 overflow-hidden gap-0 py-0">
         <CardHeader className="bg-white dark:bg-card border-b border-slate-100 dark:border-slate-800 py-3 !pb-3 px-4 flex flex-row items-center justify-between group/header transition-all hover:bg-slate-50/30 dark:hover:bg-slate-800/40">
           <div className="flex items-center gap-3 flex-1 min-w-0">
             <div className="h-8 w-8 rounded-lg bg-blue-50/50 dark:bg-blue-500/15 backdrop-blur-sm border border-blue-100/50 dark:border-blue-500/25 flex items-center justify-center text-blue-600 dark:text-blue-400 shadow-sm dark:shadow-none shrink-0 group-hover/header:scale-105 transition-transform duration-300">

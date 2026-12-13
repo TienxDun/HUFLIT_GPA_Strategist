@@ -3,9 +3,12 @@ import {
   roundGPA,
   classifyGPA,
   findGradeInfo,
+  isUnsetGrade,
+  normalizeGradeValue,
   calculateManualGPA,
   calculateTargetResult
 } from '../../../lib/gpa/calculators';
+import { UNSET_GRADE_VALUE } from '../../../lib/gpa/constants';
 import { Semester } from '../../../lib/gpa/types';
 
 // ============================================================================
@@ -630,5 +633,74 @@ describe('Integration - Portal Data Verification', () => {
     expect(result.gpa).toBe(2.0);
     expect(result.totalCredits).toBe(2); // credits don't change on improvement
     expect(result.totalPoints).toBe(4);  // 3 original + 1 delta
+  });
+});
+
+describe('Unset / Reset grade (--)', () => {
+  it('isUnsetGrade detects empty, dash, double-dash, null, and undefined', () => {
+    expect(isUnsetGrade('')).toBe(true);
+    expect(isUnsetGrade('   ')).toBe(true);
+    expect(isUnsetGrade('-')).toBe(true);
+    expect(isUnsetGrade(UNSET_GRADE_VALUE)).toBe(true);
+    expect(isUnsetGrade(undefined)).toBe(true);
+    expect(isUnsetGrade(null)).toBe(true);
+  });
+
+  it('isUnsetGrade returns false for valid letter grades', () => {
+    expect(isUnsetGrade('A')).toBe(false);
+    expect(isUnsetGrade('B')).toBe(false);
+    expect(isUnsetGrade('F')).toBe(false);
+  });
+
+  it('normalizeGradeValue resets unset tokens to empty string and trims valid grades', () => {
+    expect(normalizeGradeValue(UNSET_GRADE_VALUE)).toBe('');
+    expect(normalizeGradeValue('-')).toBe('');
+    expect(normalizeGradeValue('')).toBe('');
+    expect(normalizeGradeValue(null)).toBe('');
+    expect(normalizeGradeValue(undefined)).toBe('');
+    expect(normalizeGradeValue(' B+ ')).toBe('B+');
+  });
+
+  it('excludes course from semester and cumulative GPA after resetting grade to --', () => {
+    const withGrade: Semester[] = [
+      {
+        name: 'HK1',
+        courses: [
+          { name: 'Giải tích', credits: 3, grade: 'A' },   // 4.0 * 3 = 12
+          { name: 'Tư tưởng HCM', credits: 2, grade: 'B' }, // 3.0 * 2 = 6
+        ],
+      },
+    ];
+    const resultWithGrade = calculateManualGPA(withGrade);
+    expect(resultWithGrade.totalCredits).toBe(5);
+    expect(resultWithGrade.gpa).toBe(3.6);
+
+    const resetViaHelper: Semester[] = [
+      {
+        name: 'HK1',
+        courses: [
+          { name: 'Giải tích', credits: 3, grade: 'A' },
+          { name: 'Tư tưởng HCM', credits: 2, grade: normalizeGradeValue(UNSET_GRADE_VALUE) },
+        ],
+      },
+    ];
+    const resultAfterReset = calculateManualGPA(resetViaHelper);
+    expect(resultAfterReset.totalCredits).toBe(3);
+    expect(resultAfterReset.gpa).toBe(4.0);
+    expect(resultAfterReset.semesterStats[0].credits).toBe(3);
+    expect(resultAfterReset.semesterStats[0].gpa).toBe(4.0);
+
+    const rawUnsetValue: Semester[] = [
+      {
+        name: 'HK1',
+        courses: [
+          { name: 'Giải tích', credits: 3, grade: 'A' },
+          { name: 'Tư tưởng HCM', credits: 2, grade: UNSET_GRADE_VALUE },
+        ],
+      },
+    ];
+    const resultWithRawUnset = calculateManualGPA(rawUnsetValue);
+    expect(resultWithRawUnset.totalCredits).toBe(3);
+    expect(resultWithRawUnset.gpa).toBe(4.0);
   });
 });

@@ -17,7 +17,7 @@ import {
   getRecommendedGraduationTarget,
   type GraduationAnalysis,
 } from "@/lib/gpa/graduation-calculator";
-import { GPAResult, Semester, findGradeInfo } from "@/lib/gpa-engine";
+import { GPAResult, Semester, findGradeInfo, isUnsetGrade } from "@/lib/gpa-engine";
 import { type InitialRoadmapData } from "@/hooks/useRoadmapState";
 import { AnimatedNumber } from "@/components/ui/animated-number";
 
@@ -164,7 +164,7 @@ const GraduationGoalCard = memo(({
     if (semesters && semesters.length > 0) {
       semesters.forEach((sem) => {
         sem.courses?.forEach((c) => {
-          const isPending = !c.grade || c.grade.trim() === "" || c.grade === "-";
+          const isPending = isUnsetGrade(c.grade);
           if (isPending && c.isRetake) {
             const gInfo = findGradeInfo(c.oldGrade || "D");
             manualRetakes.push({

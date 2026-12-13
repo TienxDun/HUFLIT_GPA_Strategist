@@ -1,5 +1,16 @@
-import { GPA_RANKS, GRADE_MAP } from "./constants";
+import { GPA_RANKS, GRADE_MAP, UNSET_GRADE_VALUE } from "./constants";
 import { Semester, GPAResult } from "./types";
+
+export function isUnsetGrade(grade?: string | null): boolean {
+  if (!grade) return true;
+  const trimmed = grade.trim();
+  return trimmed === "" || trimmed === "-" || trimmed === UNSET_GRADE_VALUE;
+}
+
+export function normalizeGradeValue(grade?: string | null): string {
+  if (!grade || isUnsetGrade(grade)) return "";
+  return grade.trim();
+}
 
 export function findGradeInfo(grade: string) {
   return GRADE_MAP[grade];

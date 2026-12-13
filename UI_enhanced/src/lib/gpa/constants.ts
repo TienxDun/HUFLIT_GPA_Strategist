@@ -29,4 +29,6 @@ export const GPA_RANKS = {
   POOR: { label: 'Kém', min: 0.0, max: 0.99, color: 'danger' },
 };
 
+export const UNSET_GRADE_VALUE = '--';
+
 export const NON_IMPROVABLE_GRADES = ['A+', 'A', 'B+', 'B'];
