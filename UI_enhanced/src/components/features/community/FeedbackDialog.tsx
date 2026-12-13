@@ -6,8 +6,8 @@ import {
   DialogTitle,
   DialogClose
 } from "@/components/ui/dialog";
-import { MessageSquare, X } from "lucide-react";
-import { memo } from "react";
+import { Lock, LogOut, MessageSquare, ShieldCheck, X } from "lucide-react";
+import { memo, useState } from "react";
 import { FeedbackForm } from "./FeedbackForm";
 import { FeedbackList } from "./FeedbackList";
 import { useFeedback } from "@/hooks/useFeedback";
@@ -18,7 +18,30 @@ interface FeedbackDialogProps {
 }
 
 export const FeedbackDialog = memo(({ isOpen, onClose }: FeedbackDialogProps) => {
-  const { feedbacks, isLoading, isSubmitting, sendFeedback, refreshFeedbacks } = useFeedback();
+  const {
+    feedbacks,
+    isLoading,
+    isSubmitting,
+    isAdminMode,
+    isVerifyingAdmin,
+    sendFeedback,
+    refreshFeedbacks,
+    loginAdmin,
+    logoutAdmin,
+    replyFeedback,
+  } = useFeedback();
+
+  const [showAdminPrompt, setShowAdminPrompt] = useState(false);
+  const [adminKeyInput, setAdminKeyInput] = useState("");
+
+  const handleAdminSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const ok = await loginAdmin(adminKeyInput);
+    if (ok) {
+      setAdminKeyInput("");
+      setShowAdminPrompt(false);
+    }
+  };
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
@@ -71,20 +94,80 @@ export const FeedbackDialog = memo(({ isOpen, onClose }: FeedbackDialogProps) =>
               feedbacks={feedbacks} 
               isLoading={isLoading} 
               onRefresh={refreshFeedbacks}
+              isAdminMode={isAdminMode}
+              onReply={replyFeedback}
             />
           </section>
         </div>
 
-        <div className="flex shrink-0 items-center justify-center border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 px-5 py-2.5 sm:px-6">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 px-5 py-2.5 sm:px-6">
           <span className="text-[9px] font-black text-slate-300 dark:text-slate-500 uppercase tracking-[0.2em]">
             Phát triển bởi <span className="text-slate-400 dark:text-slate-400">Tiến Dũng (TienxDun)</span>
           </span>
+
+          <div className="flex items-center gap-2">
+            {isAdminMode ? (
+              <div className="flex items-center gap-1.5">
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200/80 dark:border-emerald-500/30 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                  <ShieldCheck className="h-3 w-3" />
+                  Admin
+                </span>
+                <button
+                  type="button"
+                  onClick={logoutAdmin}
+                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-semibold text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                  aria-label="Thoát chế độ Admin"
+                >
+                  <LogOut className="h-3 w-3" />
+                  Thoát
+                </button>
+              </div>
+            ) : showAdminPrompt ? (
+              <form onSubmit={handleAdminSubmit} className="flex items-center gap-1.5">
+                <input
+                  type="password"
+                  value={adminKeyInput}
+                  onChange={(e) => setAdminKeyInput(e.target.value)}
+                  placeholder="Nhập mã Admin..."
+                  autoFocus
+                  disabled={isVerifyingAdmin}
+                  className="h-7 w-36 sm:w-44 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2 text-[11px] font-medium text-slate-700 dark:text-slate-200 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={isVerifyingAdmin || !adminKeyInput.trim()}
+                  className="h-7 rounded-lg bg-blue-600 hover:bg-blue-700 px-2.5 text-[11px] font-bold text-white transition-colors disabled:opacity-50 cursor-pointer"
+                >
+                  {isVerifyingAdmin ? "..." : "Xác nhận"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowAdminPrompt(false);
+                    setAdminKeyInput("");
+                  }}
+                  disabled={isVerifyingAdmin}
+                  className="h-7 rounded-lg px-2 text-[11px] font-semibold text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 cursor-pointer"
+                >
+                  Hủy
+                </button>
+              </form>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setShowAdminPrompt(true)}
+                aria-label="Đăng nhập chế độ Admin để phản hồi góp ý"
+                title="Chế độ Admin"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-md text-slate-300 dark:text-slate-600 hover:text-slate-500 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              >
+                <Lock className="h-3 w-3" />
+              </button>
+            )}
+          </div>
         </div>
       </DialogContent>
     </Dialog>
   );
 });
-
-
 
 FeedbackDialog.displayName = "FeedbackDialog";
