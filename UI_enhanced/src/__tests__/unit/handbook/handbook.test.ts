@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  countEntryBodyMatches,
   countHandbookByCategory,
   filterHandbookEntries,
   findHighlightRanges,
+  getEntryMatchSnippet,
   HANDBOOK_CATEGORIES,
   HANDBOOK_ENTRIES,
+  hasTextMatch,
   normalizeVietnameseText,
 } from "../../../constants/handbook";
 
@@ -114,6 +117,35 @@ describe("HUFLIT Student Handbook 2026 data & search", () => {
             "https://portal.huflit.edu.vn/News/Detail/3539/Mau-don-lien-quan-Hoc-bong"
         )
       ).toBe(true);
+    }
+  });
+
+  it("detects, counts, and extracts body match snippets across blocks", () => {
+    expect(hasTextMatch("Đơn phúc khảo bài thi", "phuc khao")).toBe(true);
+    expect(hasTextMatch("Đơn phúc khảo bài thi", "")).toBe(false);
+    expect(hasTextMatch(undefined, "phuc khao")).toBe(false);
+
+    const quyChe = HANDBOOK_ENTRIES.find((entry) => entry.id === "quy-che-dao-tao");
+    expect(quyChe).toBeDefined();
+    if (quyChe) {
+      expect(countEntryBodyMatches(quyChe, "")).toBe(0);
+      expect(getEntryMatchSnippet(quyChe, "")).toBeNull();
+
+      const count = countEntryBodyMatches(quyChe, "hoc lai");
+      expect(count).toBeGreaterThan(0);
+
+      const snippet = getEntryMatchSnippet(quyChe, "hoc lai");
+      expect(snippet).toBeTruthy();
+      expect(normalizeVietnameseText(snippet ?? "")).toContain("hoc lai");
+    }
+
+    const contacts = HANDBOOK_ENTRIES.find((entry) => entry.id === "lien-he-cac-don-vi");
+    expect(contacts).toBeDefined();
+    if (contacts) {
+      const tableSnippet = getEntryMatchSnippet(contacts, "cong tac sinh vien");
+      expect(tableSnippet).toBeTruthy();
+      expect(normalizeVietnameseText(tableSnippet ?? "")).toContain("cong tac sinh vien");
+      expect(getEntryMatchSnippet(contacts, "tu khoa khong ton tai xyz")).toBeNull();
     }
   });
 });

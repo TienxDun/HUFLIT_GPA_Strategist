@@ -125,7 +125,76 @@ function collectBlockText(block: HandbookBlock): string[] {
   }
 }
 
+export function hasTextMatch(text: string | undefined, query?: string): boolean {
+  if (!text || !query || !query.trim()) return false;
+  return findHighlightRanges(text, query).some((segment) => segment.match);
+}
+
+export function countEntryBodyMatches(entry: HandbookEntry, query: string): number {
+  if (!query.trim()) return 0;
+  let total = 0;
+  for (const chunk of entry.blocks.flatMap(collectBlockText)) {
+    if (!chunk) continue;
+    for (const segment of findHighlightRanges(chunk, query)) {
+      if (segment.match) total += 1;
+    }
+  }
+  return total;
+}
+
+export function getEntryMatchSnippet(
+  entry: HandbookEntry,
+  query: string,
+  radius = 52
+): string | null {
+  if (!query.trim()) return null;
+
+  for (const chunk of entry.blocks.flatMap(collectBlockText)) {
+    if (!chunk) continue;
+    const segments = findHighlightRanges(chunk, query);
+    const firstMatchIdx = segments.findIndex((segment) => segment.match);
+    if (firstMatchIdx === -1) continue;
+
+    let matchStart = 0;
+    for (let i = 0; i < firstMatchIdx; i++) {
+      matchStart += segments[i].text.length;
+    }
+    const matchEnd = matchStart + segments[firstMatchIdx].text.length;
+
+    let sliceStart = Math.max(0, matchStart - radius);
+    let sliceEnd = Math.min(chunk.length, matchEnd + radius);
+
+    if (sliceStart > 0) {
+      const nextSpace = chunk.indexOf(" ", sliceStart);
+      if (nextSpace !== -1 && nextSpace < matchStart) {
+        sliceStart = nextSpace + 1;
+      }
+    }
+
+    if (sliceEnd < chunk.length) {
+      const prevSpace = chunk.lastIndexOf(" ", sliceEnd);
+      if (prevSpace > matchEnd) {
+        sliceEnd = prevSpace;
+      }
+    }
+
+    const excerpt = chunk.slice(sliceStart, sliceEnd).trim();
+    const prefix = sliceStart > 0 ? "…" : "";
+    const suffix = sliceEnd < chunk.length ? "…" : "";
+    return `${prefix}${excerpt}${suffix}`;
+  }
+
+  return null;
+}
+
+const SEARCHABLE_TEXT_CACHE = new WeakMap<HandbookEntry, string>();
+
 export function getEntrySearchableText(entry: HandbookEntry): string {
+  const cached = SEARCHABLE_TEXT_CACHE.get(entry);
+  if (cached !== undefined) {
+    return cached;
+  }
+
   const parts = [
     entry.title,
     entry.summary,
@@ -133,7 +202,9 @@ export function getEntrySearchableText(entry: HandbookEntry): string {
     ...entry.keywords,
     ...entry.blocks.flatMap(collectBlockText),
   ];
-  return normalizeVietnameseText(parts.join(" "));
+  const normalized = normalizeVietnameseText(parts.join(" "));
+  SEARCHABLE_TEXT_CACHE.set(entry, normalized);
+  return normalized;
 }
 
 export function filterHandbookEntries(

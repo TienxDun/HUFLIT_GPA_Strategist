@@ -1,9 +1,11 @@
 "use client";
 
-import { Bookmark, ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
+import { useMemo } from "react";
+import { Bookmark, ChevronDown, ChevronUp, ExternalLink, Search } from "lucide-react";
 
 import {
-  findHighlightRanges,
+  countEntryBodyMatches,
+  getEntryMatchSnippet,
   HANDBOOK_CATEGORIES,
   HANDBOOK_SOURCE_URL,
   type HandbookEntry,
@@ -13,30 +15,7 @@ import { cn } from "@/lib/utils";
 import { openExternalUrl } from "../news/news-utils";
 import { HandbookBlockRenderer } from "./HandbookBlockRenderer";
 import { HANDBOOK_CATEGORY_UI } from "./handbook-ui-config";
-
-function HighlightedText({ text, query }: { text: string; query?: string }) {
-  if (!query || !query.trim()) {
-    return <>{text}</>;
-  }
-
-  const segments = findHighlightRanges(text, query);
-  return (
-    <>
-      {segments.map((segment, index) =>
-        segment.match ? (
-          <mark
-            key={index}
-            className="rounded bg-amber-100/90 dark:bg-amber-500/25 px-0.5 font-semibold text-amber-950 dark:text-amber-200"
-          >
-            {segment.text}
-          </mark>
-        ) : (
-          <span key={index}>{segment.text}</span>
-        )
-      )}
-    </>
-  );
-}
+import { HighlightedText } from "./HighlightedText";
 
 export function HandbookAccordionItem({
   entry,
@@ -68,6 +47,34 @@ export function HandbookAccordionItem({
   const CategoryIcon = categoryUi.icon;
   const isGrouped = variant === "grouped";
   const shouldRenderBody = isOpen || hasBeenOpened;
+
+  const bodyMatchCount = useMemo(
+    () => (highlightQuery ? countEntryBodyMatches(entry, highlightQuery) : 0),
+    [entry, highlightQuery]
+  );
+
+  const matchSnippet = useMemo(
+    () => (highlightQuery && !isOpen ? getEntryMatchSnippet(entry, highlightQuery) : null),
+    [entry, highlightQuery, isOpen]
+  );
+
+  const handleJumpToFirstMatch = () => {
+    const scrollToMatch = () => {
+      const panel = document.getElementById(`handbook-panel-${entry.id}`);
+      const firstMatch = panel?.querySelector('[data-handbook-match="true"]');
+      if (firstMatch instanceof HTMLElement) {
+        firstMatch.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    };
+
+    if (isOpen) {
+      scrollToMatch();
+      return;
+    }
+
+    onToggle();
+    window.setTimeout(scrollToMatch, 180);
+  };
 
   return (
     <div
@@ -131,7 +138,7 @@ export function HandbookAccordionItem({
             )}
 
             <h4 className="text-[13.5px] font-bold leading-snug text-slate-900 dark:text-slate-100 sm:text-[14px]">
-              <HighlightedText text={entry.title} query={highlightQuery} />
+              <HighlightedText text={entry.title} query={highlightQuery} markDataAttr={false} />
               {entry.badge && (
                 <span className="ml-1.5 inline-flex align-middle rounded-md bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-slate-600 dark:text-slate-300">
                   {entry.badge}
@@ -140,12 +147,35 @@ export function HandbookAccordionItem({
             </h4>
 
             <p className="line-clamp-1 text-[11px] font-medium leading-relaxed text-slate-500 dark:text-slate-400">
-              <HighlightedText text={entry.summary} query={highlightQuery} />
+              <HighlightedText text={entry.summary} query={highlightQuery} markDataAttr={false} />
             </p>
+
+            {matchSnippet && (
+              <div className="mt-1.5 rounded-lg border border-amber-200/70 dark:border-amber-500/25 bg-amber-50/50 dark:bg-amber-500/10 px-2.5 py-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-2">
+                <HighlightedText text={matchSnippet} query={highlightQuery} markDataAttr={false} />
+              </div>
+            )}
           </div>
         </button>
 
-        <div className="mt-0.5 flex shrink-0 items-center gap-0.5">
+        <div className="mt-0.5 flex shrink-0 items-center gap-1">
+          {bodyMatchCount > 0 && (
+            <button
+              type="button"
+              onClick={handleJumpToFirstMatch}
+              title={
+                isOpen
+                  ? "Cuộn tới từ khóa khớp đầu tiên trong nội dung"
+                  : "Mở và cuộn tới từ khóa khớp trong nội dung"
+              }
+              aria-label={`${bodyMatchCount} kết quả khớp trong nội dung ${entry.title}`}
+              className="inline-flex h-7 items-center gap-1 rounded-full border border-amber-200/80 dark:border-amber-500/35 bg-amber-100/90 dark:bg-amber-500/20 px-2 text-[10px] font-bold text-amber-800 dark:text-amber-300 hover:bg-amber-200/80 dark:hover:bg-amber-500/30 transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <Search className="h-2.5 w-2.5 shrink-0" />
+              <span>{bodyMatchCount} khớp</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={onToggleBookmark}
@@ -193,7 +223,7 @@ export function HandbookAccordionItem({
                 "space-y-3 border-t border-slate-100 dark:border-slate-800 bg-slate-100 dark:bg-slate-900/40 px-3.5 py-3 sm:px-4 sm:py-3.5"
               )}
             >
-              <HandbookBlockRenderer blocks={entry.blocks} />
+              <HandbookBlockRenderer blocks={entry.blocks} highlightQuery={highlightQuery} />
 
               <div className="flex items-center justify-between gap-2 border-t border-slate-100/80 dark:border-slate-800 pt-2">
                 <button

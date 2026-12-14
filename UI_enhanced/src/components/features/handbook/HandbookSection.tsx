@@ -23,7 +23,48 @@ import { HandbookAccordionItem } from "./HandbookAccordionItem";
 import { HANDBOOK_CATEGORY_UI } from "./handbook-ui-config";
 
 const BOOKMARKS_STORAGE_KEY = "huflit_handbook_bookmarks";
+const SEARCH_DEBOUNCE_MS = 280;
 const CATEGORY_KEYS = Object.keys(HANDBOOK_CATEGORIES) as HandbookCategoryKey[];
+
+function HandbookSearchSkeleton() {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      aria-label="Đang tìm kiếm trong sổ tay"
+      className="space-y-2.5 animate-pulse motion-reduce:animate-none"
+    >
+      {[0, 1, 2].map((idx) => (
+        <div
+          key={idx}
+          className="overflow-hidden rounded-2xl border border-slate-200/75 dark:border-slate-800 bg-white dark:bg-card px-3.5 py-3 sm:px-4"
+        >
+          <div className="flex items-start gap-2.5">
+            <div className="mt-0.5 h-8 w-8 shrink-0 rounded-lg bg-slate-100 dark:bg-slate-800" />
+            <div className="min-w-0 flex-1 space-y-2">
+              <div className="h-4 w-20 rounded-full bg-slate-100 dark:bg-slate-800" />
+              <div
+                className={cn(
+                  "h-4 rounded-md bg-slate-200/80 dark:bg-slate-700/80",
+                  idx === 0 ? "w-3/4" : idx === 1 ? "w-2/3" : "w-4/5"
+                )}
+              />
+              <div className="h-3 w-11/12 rounded-md bg-slate-100 dark:bg-slate-800" />
+              <div className="mt-1.5 rounded-lg border border-amber-200/40 dark:border-amber-500/15 bg-amber-50/40 dark:bg-amber-500/5 px-2.5 py-2">
+                <div className="h-2.5 w-5/6 rounded bg-amber-200/50 dark:bg-amber-500/20" />
+              </div>
+            </div>
+            <div className="mt-0.5 flex shrink-0 items-center gap-1">
+              <div className="h-7 w-14 rounded-full bg-amber-100/70 dark:bg-amber-500/15" />
+              <div className="h-7 w-7 rounded-lg bg-slate-100 dark:bg-slate-800" />
+              <div className="h-7 w-7 rounded-lg bg-slate-100 dark:bg-slate-800" />
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 // Pin the toggled item's top edge while its panel height animates (~150ms).
 // The browser's scroll anchoring otherwise latches onto a node below the
@@ -51,7 +92,9 @@ function pinItemTop(id: string, top: number) {
 export function HandbookSection() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [openIds, setOpenIds] = useState<Set<string>>(() => new Set());
+  const [collapsedInSearchIds, setCollapsedInSearchIds] = useState<Set<string>>(() => new Set());
   const [openedOnceIds, setOpenedOnceIds] = useState<Set<string>>(() => new Set());
   const [bookmarkedIds, setBookmarkedIds] = useState<Set<string>>(() => new Set());
   const [showSavedOnly, setShowSavedOnly] = useState(false);
@@ -78,14 +121,27 @@ export function HandbookSection() {
     }
   };
 
+  useEffect(() => {
+    if (!search.trim()) return;
+    const timer = window.setTimeout(() => {
+      setDebouncedSearch(search);
+      setCollapsedInSearchIds(new Set());
+    }, SEARCH_DEBOUNCE_MS);
+    return () => window.clearTimeout(timer);
+  }, [search]);
+
+  const rawTrimmedSearch = search.trim();
+  const trimmedSearch = debouncedSearch.trim();
+  const isSearching = rawTrimmedSearch.length > 0 && rawTrimmedSearch !== trimmedSearch;
+
   const categoryCounts = useMemo(() => countHandbookByCategory(HANDBOOK_ENTRIES), []);
 
   const filteredEntries = useMemo(() => {
     const base = showSavedOnly
       ? HANDBOOK_ENTRIES.filter((entry) => bookmarkedIds.has(entry.id))
       : HANDBOOK_ENTRIES;
-    return filterHandbookEntries(base, activeCategory, search);
-  }, [activeCategory, bookmarkedIds, search, showSavedOnly]);
+    return filterHandbookEntries(base, activeCategory, trimmedSearch);
+  }, [activeCategory, bookmarkedIds, showSavedOnly, trimmedSearch]);
 
   const groupedEntries = useMemo(() => {
     const groups = new Map<HandbookCategoryKey, HandbookEntry[]>();
@@ -101,16 +157,29 @@ export function HandbookSection() {
     })).filter((group) => group.entries.length > 0);
   }, [filteredEntries]);
 
-  const trimmedSearch = search.trim();
-  const useUnifiedGroupLayout = !trimmedSearch && !showSavedOnly;
-  const isAutoExpandSearch = trimmedSearch.length > 0 && filteredEntries.length <= 3;
+  const useUnifiedGroupLayout = !rawTrimmedSearch && !showSavedOnly;
+  const isAutoExpandSearch = !isSearching && trimmedSearch.length > 0 && filteredEntries.length <= 3;
+
+  const isEntryOpen = (id: string) =>
+    (isAutoExpandSearch && !collapsedInSearchIds.has(id)) || openIds.has(id);
 
   const openVisibleCount = useMemo(
-    () => filteredEntries.filter((entry) => openIds.has(entry.id)).length,
-    [filteredEntries, openIds]
+    () =>
+      filteredEntries.filter(
+        (entry) => (isAutoExpandSearch && !collapsedInSearchIds.has(entry.id)) || openIds.has(entry.id)
+      ).length,
+    [collapsedInSearchIds, filteredEntries, isAutoExpandSearch, openIds]
   );
 
   const canExpandAll = openVisibleCount === 0 && filteredEntries.length > 0 && filteredEntries.length <= 8;
+
+  const handleSearchChange = (value: string) => {
+    setSearch(value);
+    if (!value.trim()) {
+      setDebouncedSearch("");
+      setCollapsedInSearchIds(new Set());
+    }
+  };
 
   const markOpenedOnce = (ids: string[]) => {
     setOpenedOnceIds((prev) => {
@@ -132,15 +201,28 @@ export function HandbookSection() {
       pinItemTop(id, el.getBoundingClientRect().top);
     }
 
-    setOpenIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) {
+    const currentlyOpen = isEntryOpen(id);
+    if (currentlyOpen) {
+      setOpenIds((prev) => {
+        const next = new Set(prev);
         next.delete(id);
-      } else {
-        next.add(id);
+        return next;
+      });
+      if (isAutoExpandSearch) {
+        setCollapsedInSearchIds((prev) => new Set(prev).add(id));
       }
-      return next;
-    });
+      return;
+    }
+
+    setOpenIds((prev) => new Set(prev).add(id));
+    if (isAutoExpandSearch) {
+      setCollapsedInSearchIds((prev) => {
+        if (!prev.has(id)) return prev;
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      });
+    }
     markOpenedOnce([id]);
   };
 
@@ -153,6 +235,9 @@ export function HandbookSection() {
       next.delete(id);
       return next;
     });
+    if (isAutoExpandSearch) {
+      setCollapsedInSearchIds((prev) => new Set(prev).add(id));
+    }
 
     if (!el || top === null) return;
     if (top < 84) {
@@ -183,16 +268,22 @@ export function HandbookSection() {
 
   const handleCollapseAll = () => {
     setOpenIds(new Set());
+    if (isAutoExpandSearch) {
+      setCollapsedInSearchIds(new Set(filteredEntries.map((entry) => entry.id)));
+    }
   };
 
   const handleExpandAll = () => {
     const ids = filteredEntries.map((entry) => entry.id);
     setOpenIds(new Set(ids));
+    setCollapsedInSearchIds(new Set());
     markOpenedOnce(ids);
   };
 
   const handleResetFilters = () => {
     setSearch("");
+    setDebouncedSearch("");
+    setCollapsedInSearchIds(new Set());
     setActiveCategory("all");
     setShowSavedOnly(false);
   };
@@ -238,7 +329,7 @@ export function HandbookSection() {
             </Button>
           )}
 
-          {openVisibleCount > 0 ? (
+          {!isSearching && openVisibleCount > 0 ? (
             <Button
               type="button"
               variant="outline"
@@ -250,7 +341,7 @@ export function HandbookSection() {
               <ChevronsDownUp className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
               <span>Thu gọn ({openVisibleCount})</span>
             </Button>
-          ) : canExpandAll ? (
+          ) : !isSearching && canExpandAll ? (
             <Button
               type="button"
               variant="outline"
@@ -283,7 +374,7 @@ export function HandbookSection() {
         label="Tìm kiếm trong sổ tay sinh viên"
         placeholder="Tìm nhanh: quy chế, giờ 12 tiết, SĐT khoa, học bổng, bãi xe..."
         value={search}
-        onChange={setSearch}
+        onChange={handleSearchChange}
       />
 
       {/* Category filters with right fade mask */}
@@ -300,18 +391,31 @@ export function HandbookSection() {
         />
       </div>
 
-      {(trimmedSearch || showSavedOnly) && (
+      {(rawTrimmedSearch || showSavedOnly) && (
         <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/70 dark:border-slate-800 bg-white/80 dark:bg-card/80 px-3 py-1.5 text-[11px] text-slate-600 dark:text-slate-300">
-          <span>
-            {showSavedOnly ? "Đang xem mục đã lưu · " : ""}
-            Tìm thấy <strong className="text-slate-900 dark:text-slate-100">{filteredEntries.length}</strong> mục
-            {trimmedSearch ? (
-              <>
-                {" "}
-                cho <strong className="text-blue-700 dark:text-blue-400">&ldquo;{trimmedSearch}&rdquo;</strong>
-              </>
-            ) : null}
-          </span>
+          {isSearching ? (
+            <span className="inline-flex items-center gap-2 min-w-0">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500 animate-pulse motion-reduce:animate-none"
+              />
+              <span className="truncate">
+                Đang tìm kiếm cho{" "}
+                <strong className="text-blue-700 dark:text-blue-400">&ldquo;{rawTrimmedSearch}&rdquo;</strong>…
+              </span>
+            </span>
+          ) : (
+            <span>
+              {showSavedOnly ? "Đang xem mục đã lưu · " : ""}
+              Tìm thấy <strong className="text-slate-900 dark:text-slate-100">{filteredEntries.length}</strong> mục
+              {trimmedSearch ? (
+                <>
+                  {" "}
+                  cho <strong className="text-blue-700 dark:text-blue-400">&ldquo;{trimmedSearch}&rdquo;</strong>
+                </>
+              ) : null}
+            </span>
+          )}
           <button
             type="button"
             onClick={handleResetFilters}
@@ -323,7 +427,9 @@ export function HandbookSection() {
         </div>
       )}
 
-      {filteredEntries.length === 0 ? (
+      {isSearching ? (
+        <HandbookSearchSkeleton />
+      ) : filteredEntries.length === 0 ? (
         <EmptyState
           icon={<BookOpenCheck className="mb-3 h-10 w-10 text-slate-300 dark:text-slate-600 opacity-60" />}
           title="Không tìm thấy mục phù hợp"
@@ -386,21 +492,24 @@ export function HandbookSection() {
         </div>
       ) : (
         <div className="space-y-2.5 [overflow-anchor:none]">
-          {filteredEntries.map((entry) => (
-            <HandbookAccordionItem
-              key={entry.id}
-              entry={entry}
-              variant="standalone"
-              isOpen={isAutoExpandSearch || openIds.has(entry.id)}
-              hasBeenOpened={openedOnceIds.has(entry.id)}
-              onToggle={() => toggleItem(entry.id)}
-              onCollapseFromBottom={() => handleCollapseFromBottom(entry.id)}
-              showCategoryBadge
-              isBookmarked={bookmarkedIds.has(entry.id)}
-              onToggleBookmark={() => toggleBookmark(entry.id)}
-              highlightQuery={trimmedSearch}
-            />
-          ))}
+          {filteredEntries.map((entry) => {
+            const entryOpen = isEntryOpen(entry.id);
+            return (
+              <HandbookAccordionItem
+                key={entry.id}
+                entry={entry}
+                variant="standalone"
+                isOpen={entryOpen}
+                hasBeenOpened={entryOpen || openedOnceIds.has(entry.id)}
+                onToggle={() => toggleItem(entry.id)}
+                onCollapseFromBottom={() => handleCollapseFromBottom(entry.id)}
+                showCategoryBadge
+                isBookmarked={bookmarkedIds.has(entry.id)}
+                onToggleBookmark={() => toggleBookmark(entry.id)}
+                highlightQuery={trimmedSearch}
+              />
+            );
+          })}
         </div>
       )}
     </section>
