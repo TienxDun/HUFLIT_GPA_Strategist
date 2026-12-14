@@ -1,6 +1,7 @@
 "use client";
 
 import React, { memo, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
 import { BookOpen, Megaphone } from "lucide-react";
 
@@ -10,11 +11,27 @@ import { useNewsState } from "@/hooks/useNewsState";
 import { cn } from "@/lib/utils";
 
 import { HandbookSection } from "./handbook/HandbookSection";
-import { FanpageSection } from "./news/FanpageSection";
-import { ManageFanpagesModal } from "./news/ManageFanpagesModal";
-import { NewsFormModal } from "./news/NewsFormModal";
+import { SectionLoadingSkeleton } from "./news/SectionLoadingSkeleton";
 import { countByCategory } from "./news/news-utils";
 import { useNewsForm } from "./news/useNewsForm";
+
+const FanpageSection = dynamic(
+  () => import("./news/FanpageSection").then((mod) => mod.FanpageSection),
+  {
+    ssr: false,
+    loading: () => <SectionLoadingSkeleton />,
+  }
+);
+
+const ManageFanpagesModal = dynamic(
+  () => import("./news/ManageFanpagesModal").then((mod) => mod.ManageFanpagesModal),
+  { ssr: false }
+);
+
+const NewsFormModal = dynamic(
+  () => import("./news/NewsFormModal").then((mod) => mod.NewsFormModal),
+  { ssr: false }
+);
 
 type ActiveSection = "handbook" | "fanpages";
 
@@ -29,7 +46,10 @@ export const NewsTab = memo(() => {
     editFanpageItem,
     removeFanpageItem,
     refreshFanpages,
-  } = useNewsState({ loadNewsOnMount: false });
+  } = useNewsState({
+    loadNewsOnMount: false,
+    loadFanpagesOnMount: activeSection === "fanpages",
+  });
 
   const form = useNewsForm();
   const [activeFanpageCategory, setActiveFanpageCategory] = useState<string>("all");
@@ -174,22 +194,26 @@ export const NewsTab = memo(() => {
         </motion.div>
       </AnimatePresence>
 
-      <NewsFormModal
-        form={form}
-        isSubmitting={isSubmitting}
-        onSubmitFanpage={handleSubmitFanpage}
-        hideNewsTab
-      />
+      {form.isOpen && (
+        <NewsFormModal
+          form={form}
+          isSubmitting={isSubmitting}
+          onSubmitFanpage={handleSubmitFanpage}
+          hideNewsTab
+        />
+      )}
 
-      <ManageFanpagesModal
-        isOpen={isManageFanpagesOpen}
-        onClose={() => setIsManageFanpagesOpen(false)}
-        fanpages={fanpageItems}
-        onEdit={form.openFanpageEdit}
-        onDelete={removeFanpageItem}
-        onAdd={() => form.openCreate("fanpage")}
-        isSubmitting={isSubmitting}
-      />
+      {isManageFanpagesOpen && (
+        <ManageFanpagesModal
+          isOpen={isManageFanpagesOpen}
+          onClose={() => setIsManageFanpagesOpen(false)}
+          fanpages={fanpageItems}
+          onEdit={form.openFanpageEdit}
+          onDelete={removeFanpageItem}
+          onAdd={() => form.openCreate("fanpage")}
+          isSubmitting={isSubmitting}
+        />
+      )}
 
       <ScrollToTop />
     </div>

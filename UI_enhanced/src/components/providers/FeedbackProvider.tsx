@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import {
   createContext,
   useCallback,
@@ -7,7 +8,14 @@ import {
   useMemo,
   useState,
 } from "react";
-import { FeedbackDialog } from "@/components/features/community/FeedbackDialog";
+
+const FeedbackDialog = dynamic(
+  () =>
+    import("@/components/features/community/FeedbackDialog").then(
+      (mod) => mod.FeedbackDialog
+    ),
+  { ssr: false }
+);
 
 interface FeedbackContextValue {
   isFeedbackOpen: boolean;
@@ -25,8 +33,10 @@ export function FeedbackProvider({
   children: React.ReactNode;
 }) {
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
 
   const openFeedback = useCallback(() => {
+    setHasOpened(true);
     setIsFeedbackOpen(true);
   }, []);
 
@@ -46,7 +56,9 @@ export function FeedbackProvider({
   return (
     <FeedbackContext.Provider value={value}>
       {children}
-      <FeedbackDialog isOpen={isFeedbackOpen} onClose={closeFeedback} />
+      {hasOpened && (
+        <FeedbackDialog isOpen={isFeedbackOpen} onClose={closeFeedback} />
+      )}
     </FeedbackContext.Provider>
   );
 }

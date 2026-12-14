@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import {
   createContext,
   useCallback,
@@ -8,13 +9,27 @@ import {
   useMemo,
   useState,
 } from "react";
-import { SnowfallOverlay } from "@/components/layout/SnowfallOverlay";
-import { RealisticChristmasTree } from "@/components/layout/RealisticChristmasTree";
 import {
   DEFAULT_SNOW_ENABLED,
   parseSnowPreference,
   SNOW_STORAGE_KEY,
 } from "@/lib/snow";
+
+const SnowfallOverlay = dynamic(
+  () =>
+    import("@/components/layout/SnowfallOverlay").then(
+      (mod) => mod.SnowfallOverlay
+    ),
+  { ssr: false }
+);
+
+const RealisticChristmasTree = dynamic(
+  () =>
+    import("@/components/layout/RealisticChristmasTree").then(
+      (mod) => mod.RealisticChristmasTree
+    ),
+  { ssr: false }
+);
 
 interface SnowContextValue {
   snowEnabled: boolean;
@@ -30,6 +45,7 @@ export function SnowProvider({ children }: { children: React.ReactNode }) {
     DEFAULT_SNOW_ENABLED
   );
   const [mounted, setMounted] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
     let stored: string | null = null;
@@ -40,6 +56,17 @@ export function SnowProvider({ children }: { children: React.ReactNode }) {
     }
     setSnowEnabledState(parseSnowPreference(stored));
     setMounted(true);
+
+    const mediaQuery = window.matchMedia("(min-width: 1024px)");
+    setIsDesktop(mediaQuery.matches);
+    const handleMediaChange = (event: MediaQueryListEvent) => {
+      setIsDesktop(event.matches);
+    };
+    mediaQuery.addEventListener("change", handleMediaChange);
+
+    return () => {
+      mediaQuery.removeEventListener("change", handleMediaChange);
+    };
   }, []);
 
   const setSnowEnabled = useCallback((enabled: boolean) => {
@@ -71,7 +98,7 @@ export function SnowProvider({ children }: { children: React.ReactNode }) {
       {mounted && snowEnabled && (
         <>
           <SnowfallOverlay />
-          <RealisticChristmasTree />
+          {isDesktop && <RealisticChristmasTree />}
         </>
       )}
     </SnowContext.Provider>

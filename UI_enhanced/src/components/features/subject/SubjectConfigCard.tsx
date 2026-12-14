@@ -34,7 +34,7 @@ export function SubjectConfigCard({
     const scoreToPassDisplay = isImpossible ? "Không thể" : isPassed ? "Đã đạt" : minFinalToPass.toFixed(1);
 
     return (
-      <Card className="w-full border-white/20 dark:border-slate-800 bg-white/40 dark:bg-card/85 backdrop-blur-xl shadow-xl shadow-blue-500/5 dark:shadow-none transition-all duration-300 hover:shadow-blue-500/10 rounded-3xl overflow-hidden gap-0 py-0">
+      <Card className="w-full border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-card shadow-xl shadow-blue-500/5 dark:shadow-none transition-all duration-300 hover:shadow-blue-500/10 rounded-3xl overflow-hidden gap-0 py-0">
         <CardHeader className="flex items-center py-3 px-4 [.border-b]:pb-3 min-h-[60px] border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
           <div className="flex items-center gap-2.5">
             <Settings2 className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
@@ -53,7 +53,7 @@ export function SubjectConfigCard({
               <Label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest ps-1 flex items-center gap-2">
                 Tỷ lệ (Quá trình / Cuối kỳ)
               </Label>
-              <div className="flex p-1 bg-slate-100/50 dark:bg-slate-800/70 backdrop-blur-md border border-slate-200/50 dark:border-slate-700/70 rounded-xl">
+              <div className="flex p-1 bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200/50 dark:border-slate-700/70 rounded-xl">
               {RATIO_OPTIONS.map((option) => (
                 <button
                   key={option.value}
@@ -76,7 +76,7 @@ export function SubjectConfigCard({
                 Điểm quá trình (Hệ 10)
               </Label>
             </div>
-            <div className="p-2.5 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md border border-white/40 dark:border-slate-800 rounded-2xl space-y-2.5 shadow-inner dark:shadow-none">
+            <div className="p-2.5 bg-slate-50/70 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 rounded-2xl space-y-2.5 shadow-inner dark:shadow-none">
               <input
                 type="range"
                 min="0"

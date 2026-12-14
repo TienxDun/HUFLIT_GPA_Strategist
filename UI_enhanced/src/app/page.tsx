@@ -124,18 +124,22 @@ export default function Home() {
       window.history.replaceState({ tab: initialTab }, "", getTabUrl(initialTab));
     }
 
-    // 2. Preload heavy components after initial render to make tab switching instant
-    const preload = async () => {
-      await new Promise(resolve => setTimeout(resolve, 1500));
+    // 2. Preload secondary tabs when the browser is idle so tab switching feels instant
+    const runPreload = () => {
       Promise.all([
         import("@/components/features/ScaleTab"),
         import("@/components/features/SubjectTab"),
-        import("@/components/features/ManualTab"),
-        import("@/components/features/RoadmapTab")
-      ]).catch(err => console.error("Preload failed", err));
+        import("@/components/features/RoadmapTab"),
+      ]).catch((err) => console.error("Preload failed", err));
     };
-    
-    preload();
+
+    if (typeof window.requestIdleCallback === "function") {
+      const idleId = window.requestIdleCallback(runPreload, { timeout: 2500 });
+      return () => window.cancelIdleCallback(idleId);
+    }
+
+    const timerId = window.setTimeout(runPreload, 2000);
+    return () => window.clearTimeout(timerId);
   }, []);
 
   useEffect(() => {
@@ -160,11 +164,11 @@ export default function Home() {
       {/* SEO H1 - Visually Hidden */}
       <h1 className="sr-only">HUFLIT GPA Strategist - Công cụ tính điểm GPA và lập lộ trình học tập thông minh cho sinh viên HUFLIT</h1>
       
-      {/* Background Blobs for Glassmorphism - Wrapped to contain overflow without breaking sticky */}
+      {/* Lightweight Ambient Background Gradients */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-200/40 dark:bg-blue-900/20 blur-[120px] animate-pulse"></div>
-        <div className="absolute bottom-[10%] right-[-5%] w-[35%] h-[35%] rounded-full bg-cyan-100/40 dark:bg-cyan-900/15 blur-[100px]"></div>
-        <div className="absolute top-[20%] right-[10%] w-[25%] h-[25%] rounded-full bg-sky-100/30 dark:bg-indigo-900/15 blur-[80px]"></div>
+        <div className="absolute -top-[18%] -left-[16%] h-[58%] w-[58%] rounded-full bg-[radial-gradient(closest-side,rgba(191,219,254,0.45),transparent)] dark:bg-[radial-gradient(closest-side,rgba(30,58,138,0.22),transparent)]" />
+        <div className="absolute bottom-[4%] -right-[12%] h-[50%] w-[50%] rounded-full bg-[radial-gradient(closest-side,rgba(207,250,254,0.45),transparent)] dark:bg-[radial-gradient(closest-side,rgba(22,78,99,0.18),transparent)]" />
+        <div className="absolute top-[14%] right-[4%] h-[38%] w-[38%] rounded-full bg-[radial-gradient(closest-side,rgba(224,242,254,0.38),transparent)] dark:bg-[radial-gradient(closest-side,rgba(49,46,129,0.16),transparent)]" />
       </div>
 
       <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full relative z-10 flex-1 flex flex-col">

@@ -104,9 +104,13 @@ export function useRoadmapState(initialData?: InitialRoadmapData | null) {
   useEffect(() => {
     if (!isLoaded) return;
     const timeoutId = setTimeout(() => {
-      localStorage.setItem(ROADMAP_STORAGE_KEY, JSON.stringify({
-        currentGPA, currentCredits, exactPoints, targetGPA, remainingCredits, retakes,
-      }));
+      try {
+        localStorage.setItem(ROADMAP_STORAGE_KEY, JSON.stringify({
+          currentGPA, currentCredits, exactPoints, targetGPA, remainingCredits, retakes,
+        }));
+      } catch {
+        // Ignore storage quota / restricted context errors
+      }
     }, 300);
     return () => clearTimeout(timeoutId);
   }, [isLoaded, currentGPA, currentCredits, exactPoints, targetGPA, remainingCredits, retakes]);

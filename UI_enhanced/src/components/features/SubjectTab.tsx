@@ -46,7 +46,7 @@ export function SubjectTab() {
         />
 
         {/* Hướng dẫn sử dụng Tab */}
-        <Card className="hidden lg:flex flex-col flex-1 border-white/20 dark:border-slate-800 bg-white/40 dark:bg-card/85 backdrop-blur-xl shadow-lg shadow-blue-500/5 dark:shadow-none rounded-3xl overflow-hidden py-0 gap-0">
+        <Card className="hidden lg:flex flex-col flex-1 border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-card shadow-lg shadow-blue-500/5 dark:shadow-none rounded-3xl overflow-hidden py-0 gap-0">
           <CardHeader className="flex items-center py-2.5 px-4 [.border-b]:pb-2.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
             <div className="flex items-center gap-2.5">
               <HelpCircle className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
@@ -102,7 +102,7 @@ export function SubjectTab() {
         transition={{ duration: 0.5, delay: 0.2 }}
         className="lg:col-span-8 w-full flex flex-col lg:h-full"
       >
-        <Card className="w-full h-full flex flex-col border-white/20 dark:border-slate-800 bg-white/40 dark:bg-card/85 backdrop-blur-xl shadow-xl shadow-blue-500/5 dark:shadow-none transition-all duration-300 hover:shadow-blue-500/10 rounded-3xl overflow-hidden gap-0 py-0">
+        <Card className="w-full h-full flex flex-col border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-card shadow-xl shadow-blue-500/5 dark:shadow-none transition-all duration-300 hover:shadow-blue-500/10 rounded-3xl overflow-hidden gap-0 py-0">
           <CardHeader className="flex items-center py-3 px-4 [.border-b]:pb-3 min-h-[60px] border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
             <div className="flex items-center gap-2.5">
               <Trophy className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
