@@ -61,9 +61,9 @@ export const FeedbackCard = memo(({ feedback, isAdminMode = false, onReply }: Fe
   };
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200/75 dark:border-slate-800 bg-white dark:bg-slate-900/65 shadow-[0_1px_3px_rgba(15,23,42,0.04)] dark:shadow-none transition-all duration-200 hover:border-slate-300/80 dark:hover:border-slate-700">
+    <div className="min-w-0 w-full overflow-hidden rounded-2xl border border-slate-200/75 dark:border-slate-800 bg-white dark:bg-slate-900/65 shadow-[0_1px_3px_rgba(15,23,42,0.04)] dark:shadow-none transition-all duration-200 hover:border-slate-300/80 dark:hover:border-slate-700">
       {/* User Feedback Body */}
-      <div className="p-4">
+      <div className="p-3.5 sm:p-4">
         <div className="mb-2.5 flex items-start justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200/70 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-400 dark:text-slate-500">
@@ -84,14 +84,14 @@ export const FeedbackCard = memo(({ feedback, isAdminMode = false, onReply }: Fe
           </div>
         </div>
 
-        <p className="text-[13px] leading-relaxed text-slate-600 dark:text-slate-300 whitespace-pre-line">
+        <p className="text-[13px] leading-relaxed text-slate-600 dark:text-slate-300 whitespace-pre-line break-words">
           {feedback.content}
         </p>
       </div>
 
       {/* Flush Admin Reply Band */}
       {feedback.reply && !isEditingReply && (
-        <div className="border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/75 dark:bg-slate-800/35 px-4 py-3">
+        <div className="border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/75 dark:bg-slate-800/35 px-3.5 py-3 sm:px-4">
           <div className="flex items-start gap-2.5">
             <div className="relative shrink-0 mt-0.5">
               <Image
@@ -137,7 +137,7 @@ export const FeedbackCard = memo(({ feedback, isAdminMode = false, onReply }: Fe
                 )}
               </div>
 
-              <p className="mt-1 text-[13px] leading-relaxed text-slate-700 dark:text-slate-200 whitespace-pre-line">
+              <p className="mt-1 text-[13px] leading-relaxed text-slate-700 dark:text-slate-200 whitespace-pre-line break-words">
                 {feedback.reply}
               </p>
             </div>
@@ -147,7 +147,7 @@ export const FeedbackCard = memo(({ feedback, isAdminMode = false, onReply }: Fe
 
       {/* Admin Empty-Reply Trigger */}
       {!feedback.reply && isAdminMode && onReply && !isEditingReply && (
-        <div className="border-t border-slate-100 dark:border-slate-800/80 px-4 py-2 flex justify-end">
+        <div className="border-t border-slate-100 dark:border-slate-800/80 px-3.5 py-2 sm:px-4 flex justify-end">
           <button
             type="button"
             onClick={handleOpenEditor}
@@ -161,7 +161,7 @@ export const FeedbackCard = memo(({ feedback, isAdminMode = false, onReply }: Fe
 
       {/* Admin Inline Reply Editor Band */}
       {isAdminMode && onReply && isEditingReply && (
-        <div className="border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/75 dark:bg-slate-800/35 px-4 py-3">
+        <div className="border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/75 dark:bg-slate-800/35 px-3.5 py-3 sm:px-4">
           <form onSubmit={handleSaveReply} className="space-y-2">
             <textarea
               rows={2}

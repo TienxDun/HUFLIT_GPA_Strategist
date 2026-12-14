@@ -39,7 +39,7 @@ export const FeedbackList = memo(
     }
 
     return (
-      <div className="flex min-h-0 flex-col gap-3 lg:h-full">
+      <div className="flex min-h-0 min-w-0 w-full flex-col gap-3 lg:h-full">
         <div className="flex shrink-0 items-center justify-between px-1">
           <div className="flex items-center gap-2">
             <div className="h-1 w-1 rounded-full bg-slate-300 dark:bg-slate-600" />
@@ -64,7 +64,7 @@ export const FeedbackList = memo(
           </div>
         </div>
 
-        <div className="pr-1 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:scrollbar-thin lg:scrollbar-track-transparent lg:scrollbar-thumb-slate-200 dark:lg:scrollbar-thumb-slate-700">
+        <div className="min-w-0 lg:pr-1 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:scrollbar-thin lg:scrollbar-track-transparent lg:scrollbar-thumb-slate-200 dark:lg:scrollbar-thumb-slate-700">
           <AnimatePresence mode="popLayout">
             {feedbacks.map((fb, idx) => (
               <motion.div

@@ -26,9 +26,9 @@ export const FeedbackForm = memo(({ onSend, isSubmitting }: FeedbackFormProps) =
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-2.5">
+    <form onSubmit={handleSubmit} className="min-w-0 space-y-2.5">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div className="group relative">
+        <div className="group relative min-w-0">
           <div className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-300 dark:text-slate-500 group-focus-within:text-blue-500 dark:group-focus-within:text-blue-400 transition-colors">
             <User className="h-3.5 w-3.5" />
           </div>
@@ -41,11 +41,11 @@ export const FeedbackForm = memo(({ onSend, isSubmitting }: FeedbackFormProps) =
           />
         </div>
 
-        <div className="group relative">
+        <div className="group relative min-w-0">
           <select
             value={formData.type}
             onChange={(e) => setFormData({ ...formData, type: e.target.value as any })}
-            className="h-9 w-full cursor-pointer appearance-none rounded-xl border border-slate-200/60 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 px-3 text-[13px] font-bold text-slate-700 dark:text-slate-100 shadow-sm dark:shadow-none outline-none transition-all focus:border-blue-300 dark:focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900"
+            className="h-9 w-full cursor-pointer appearance-none rounded-xl border border-slate-200/60 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 pl-3 pr-8 text-[13px] font-bold text-slate-700 dark:text-slate-100 shadow-sm dark:shadow-none outline-none transition-all focus:border-blue-300 dark:focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900"
           >
             <option value="improvement">Cải tiến</option>
             <option value="feature_request">Tính năng mới</option>
@@ -64,7 +64,7 @@ export const FeedbackForm = memo(({ onSend, isSubmitting }: FeedbackFormProps) =
           value={formData.content}
           onChange={(e) => setFormData({ ...formData, content: e.target.value })}
           rows={2}
-          className="max-h-28 min-h-[72px] w-full resize-y rounded-xl border border-slate-200/60 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 p-3 text-[13px] font-medium text-slate-600 dark:text-slate-200 shadow-sm dark:shadow-none outline-none transition-all placeholder:text-slate-300 dark:placeholder:text-slate-500 focus:border-blue-300 dark:focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900"
+          className="max-h-28 min-h-[72px] w-full resize-none sm:resize-y rounded-xl border border-slate-200/60 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 p-3 text-[13px] font-medium text-slate-600 dark:text-slate-200 shadow-sm dark:shadow-none outline-none transition-all placeholder:text-slate-300 dark:placeholder:text-slate-500 focus:border-blue-300 dark:focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900"
         />
       </div>
 
