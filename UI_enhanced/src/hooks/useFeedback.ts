@@ -3,14 +3,17 @@
 import { useState, useEffect, useCallback } from "react";
 import {
   Feedback,
+  SendFeedbackInput,
+  createFeedbackId,
+  deleteFeedback,
   fetchFeedbacks,
   replyToFeedback,
   submitFeedback,
-  verifyAdminKey,
+  uploadFeedbackImage,
 } from "@/lib/api/feedback";
+import { MAX_FEEDBACK_IMAGES, imageBase64Payload } from "@/lib/image-attach";
+import { useAdminSession } from "@/hooks/useAdminSession";
 import { toast } from "sonner";
-
-const ADMIN_KEY_STORAGE = "huflit_feedback_admin_key";
 
 function isSameFeedback(a: Feedback, b: Feedback): boolean {
   if (a.id && b.id) return a.id === b.id;
@@ -21,20 +24,11 @@ function isSameFeedback(a: Feedback, b: Feedback): boolean {
 }
 
 export function useFeedback() {
+  const { isAdmin, adminKey, isVerifying, login, logout } = useAdminSession();
   const [feedbacks, setFeedbacks] = useState<Feedback[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [adminKey, setAdminKey] = useState("");
-  const [isVerifyingAdmin, setIsVerifyingAdmin] = useState(false);
-
-  useEffect(() => {
-    try {
-      const saved = sessionStorage.getItem(ADMIN_KEY_STORAGE);
-      if (saved) setAdminKey(saved);
-    } catch {
-      // Ignore storage access errors in restricted contexts
-    }
-  }, []);
+  const [submitHint, setSubmitHint] = useState("");
 
   const loadFeedbacks = useCallback(async () => {
     setIsLoading(true);
@@ -55,15 +49,48 @@ export function useFeedback() {
   }, [loadFeedbacks]);
 
   const sendFeedback = useCallback(
-    async (data: Pick<Feedback, "name" | "type" | "content">) => {
+    async (data: SendFeedbackInput) => {
       if (!data.content || data.content.length < 10) {
         toast.error("Nội dung góp ý phải có ít nhất 10 ký tự");
         return false;
       }
 
+      const images = data.images ?? [];
+      if (images.length > MAX_FEEDBACK_IMAGES) {
+        toast.error(`Chỉ đính kèm tối đa ${MAX_FEEDBACK_IMAGES} ảnh`);
+        return false;
+      }
+
       setIsSubmitting(true);
       try {
-        const success = await submitFeedback(data);
+        const feedbackId = createFeedbackId();
+        const fileIds: string[] = [];
+
+        for (let i = 0; i < images.length; i++) {
+          setSubmitHint(`Đang tải ảnh ${i + 1}/${images.length}...`);
+          const uploaded = await uploadFeedbackImage({
+            feedbackId,
+            index: i,
+            mimeType: images[i].mimeType,
+            imageBase64: imageBase64Payload(images[i].dataUrl),
+          });
+
+          if (!uploaded.fileId) {
+            toast.error(uploaded.error || `Không tải được ảnh ${i + 1}. Vui lòng thử lại.`);
+            return false;
+          }
+          fileIds.push(uploaded.fileId);
+        }
+
+        setSubmitHint(images.length > 0 ? "Đang lưu góp ý..." : "");
+        const success = await submitFeedback({
+          id: feedbackId,
+          name: data.name,
+          type: data.type,
+          content: data.content,
+          images: fileIds,
+        });
+
         if (success) {
           toast.success("Cảm ơn bạn đã đóng góp ý kiến!");
           setTimeout(loadFeedbacks, 1000);
@@ -76,47 +103,11 @@ export function useFeedback() {
         return false;
       } finally {
         setIsSubmitting(false);
+        setSubmitHint("");
       }
     },
     [loadFeedbacks]
   );
-
-  const loginAdmin = useCallback(async (key: string) => {
-    const trimmed = key.trim();
-    if (!trimmed) {
-      toast.error("Vui lòng nhập mã Admin");
-      return false;
-    }
-
-    setIsVerifyingAdmin(true);
-    try {
-      const res = await verifyAdminKey(trimmed);
-      if (res.success) {
-        setAdminKey(trimmed);
-        try {
-          sessionStorage.setItem(ADMIN_KEY_STORAGE, trimmed);
-        } catch {
-          // Ignore storage errors
-        }
-        toast.success("Đã bật chế độ Admin");
-        return true;
-      }
-      toast.error(res.error || "Mã Admin không chính xác");
-      return false;
-    } finally {
-      setIsVerifyingAdmin(false);
-    }
-  }, []);
-
-  const logoutAdmin = useCallback(() => {
-    setAdminKey("");
-    try {
-      sessionStorage.removeItem(ADMIN_KEY_STORAGE);
-    } catch {
-      // Ignore storage errors
-    }
-    toast.info("Đã thoát chế độ Admin");
-  }, []);
 
   const replyFeedback = useCallback(
     async (target: Feedback, replyText: string) => {
@@ -159,16 +150,38 @@ export function useFeedback() {
     [adminKey, loadFeedbacks]
   );
 
+  const removeFeedback = useCallback(
+    async (target: Feedback) => {
+      if (!adminKey) {
+        toast.error("Bạn cần bật chế độ Admin trước khi xóa góp ý");
+        return false;
+      }
+
+      const res = await deleteFeedback({ id: target.id, adminKey });
+      if (res.success) {
+        setFeedbacks((prev) => prev.filter((item) => !isSameFeedback(item, target)));
+        toast.success("Đã xóa góp ý!");
+        return true;
+      }
+
+      toast.error(res.error || "Không thể xóa góp ý");
+      return false;
+    },
+    [adminKey]
+  );
+
   return {
     feedbacks,
     isLoading,
     isSubmitting,
-    isAdminMode: Boolean(adminKey),
-    isVerifyingAdmin,
+    submitHint,
+    isAdminMode: isAdmin,
+    isVerifyingAdmin: isVerifying,
     sendFeedback,
     refreshFeedbacks: loadFeedbacks,
-    loginAdmin,
-    logoutAdmin,
+    loginAdmin: login,
+    logoutAdmin: logout,
     replyFeedback,
+    removeFeedback,
   };
 }

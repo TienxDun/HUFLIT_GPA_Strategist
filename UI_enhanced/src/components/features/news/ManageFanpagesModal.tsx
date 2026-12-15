@@ -12,7 +12,6 @@ import {
   Compass,
   RotateCcw
 } from "lucide-react";
-import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -31,52 +30,6 @@ function formatDisplayUrl(rawUrl: string): string {
     const clean = rawUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
     return clean.length > 32 ? clean.slice(0, 30) + "..." : clean;
   }
-}
-
-function handleValidateAction(
-  itemId: string,
-  itemTitle: string,
-  actionName: "sửa" | "xóa",
-  callback: () => void
-) {
-  const hasPin = itemId.includes("_pin_");
-  const promptMessage = hasPin
-    ? `Nhập mã PIN chỉnh sửa (hoặc mật khẩu admin) để xác nhận ${actionName} liên kết "${itemTitle}":`
-    : `Liên kết này không có mã PIN riêng. Nhập mật khẩu admin để xác nhận ${actionName} liên kết "${itemTitle}":`;
-
-  const password = prompt(promptMessage);
-  if (password === null) return; // Người dùng nhấn hủy
-
-  if (hasPin) {
-    const match = itemId.match(/_pin_([A-Za-z0-9+/=]+)$/);
-    let decoded = "";
-    if (match) {
-      try {
-        let padded = match[1];
-        while (padded.length % 4 !== 0) {
-          padded += "=";
-        }
-        decoded = atob(padded);
-      } catch {
-        decoded = match[1];
-      }
-    }
-    if (password !== "adminne" && password !== decoded) {
-      toast.error("Mật mã chỉnh sửa hoặc mật khẩu admin không chính xác!", {
-        description: "Vui lòng kiểm tra lại mã PIN của bạn.",
-      });
-      return;
-    }
-  } else {
-    if (password !== "adminne") {
-      toast.error("Mật khẩu admin không chính xác!", {
-        description: "Bạn cần có quyền quản trị để thao tác liên kết này.",
-      });
-      return;
-    }
-  }
-
-  callback();
 }
 
 interface ManageFanpagesModalProps {
@@ -99,6 +52,7 @@ export function ManageFanpagesModal({
   isSubmitting,
 }: ManageFanpagesModalProps) {
   const [searchQuery, setSearchQuery] = useState("");
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
 
   // Đếm số lượng theo từng phân loại
@@ -354,10 +308,8 @@ export function ManageFanpagesModal({
                       variant="outline"
                       size="sm"
                       onClick={() => {
-                        handleValidateAction(page.id, page.name, "sửa", () => {
-                          onClose();
-                          onEdit(page);
-                        });
+                        onClose();
+                        onEdit(page);
                       }}
                       className="h-8.5 w-8.5 rounded-xl border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-800 p-0 text-blue-600 dark:text-blue-400 hover:border-blue-300 dark:hover:border-blue-500/40 hover:bg-blue-50 dark:hover:bg-blue-500/15 active:scale-95 transition-all shadow-2xs"
                       title="Chỉnh sửa kênh này"
@@ -366,21 +318,34 @@ export function ManageFanpagesModal({
                       <Pencil className="h-3.5 w-3.5" />
                     </Button>
 
-                    {/* Xóa */}
+                    {/* Xóa: bấm lần 1 để chốt, lần 2 để xóa hẳn */}
                     <Button
                       variant="outline"
                       size="sm"
                       disabled={isSubmitting}
                       onClick={() => {
-                        handleValidateAction(page.id, page.name, "xóa", () => {
-                          onDelete(page.id);
-                        });
+                        if (pendingDeleteId !== page.id) {
+                          setPendingDeleteId(page.id);
+                          return;
+                        }
+                        setPendingDeleteId(null);
+                        onDelete(page.id);
                       }}
-                      className="h-8.5 w-8.5 rounded-xl border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-800 p-0 text-rose-600 dark:text-rose-400 hover:border-rose-300 dark:hover:border-rose-500/40 hover:bg-rose-50 dark:hover:bg-rose-500/15 active:scale-95 transition-all shadow-2xs"
-                      title="Xóa kênh này"
-                      aria-label={`Xóa ${page.name}`}
+                      onBlur={() => setPendingDeleteId(null)}
+                      className={`${
+                        pendingDeleteId === page.id
+                          ? "h-8.5 gap-1 rounded-xl border-rose-300 dark:border-rose-500/45 bg-rose-50 dark:bg-rose-500/20 px-2.5 p-0 text-[11px] font-extrabold text-rose-700 dark:text-rose-200"
+                          : "h-8.5 w-8.5 rounded-xl border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-800 p-0 text-rose-600 dark:text-rose-400 hover:border-rose-300 dark:hover:border-rose-500/40 hover:bg-rose-50 dark:hover:bg-rose-500/15"
+                      } active:scale-95 transition-all shadow-2xs`}
+                      title={pendingDeleteId === page.id ? "Bấm lại để xóa hẳn" : "Xóa kênh này"}
+                      aria-label={
+                        pendingDeleteId === page.id
+                          ? `Xác nhận xóa ${page.name}`
+                          : `Xóa ${page.name}`
+                      }
                     >
                       <Trash2 className="h-3.5 w-3.5" />
+                      {pendingDeleteId === page.id && <span>Xác nhận</span>}
                     </Button>
                   </div>
                 </div>

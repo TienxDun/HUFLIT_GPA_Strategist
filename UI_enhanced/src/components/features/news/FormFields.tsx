@@ -1,7 +1,7 @@
 "use client";
 
-import { type ReactNode, useState } from "react";
-import { Loader2, Eye, EyeOff } from "lucide-react";
+import { type ReactNode } from "react";
+import { Loader2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -38,9 +38,6 @@ export function TextInputField({
   type?: string;
   value: string;
 }) {
-  const [showPassword, setShowPassword] = useState(false);
-  const isPasswordType = type === "password";
-
   return (
     <div className={cn(FIELD_SHELL_CLASS, className)}>
       <Label htmlFor={id} className={FIELD_LABEL_CLASS}>
@@ -54,22 +51,13 @@ export function TextInputField({
         )}
         <Input
           id={id}
-          type={isPasswordType ? (showPassword ? "text" : "password") : type}
+          type={type}
           required={required}
           placeholder={placeholder}
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          className={cn(FIELD_CONTROL_CLASS, icon && "pl-10", isPasswordType && "pr-10")}
+          className={cn(FIELD_CONTROL_CLASS, icon && "pl-10")}
         />
-        {isPasswordType && (
-          <button
-            type="button"
-            onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 dark:text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-600 dark:hover:text-slate-200 active:scale-90 focus-visible:outline-none transition-all duration-150 cursor-pointer"
-          >
-            {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-          </button>
-        )}
       </div>
       {helpText && <p className="text-[10px] font-medium leading-snug text-slate-500 dark:text-slate-400">{helpText}</p>}
     </div>
@@ -124,48 +112,6 @@ export function TextareaField({
             hasHeight && "h-full"
           )}
         />
-      </div>
-    </div>
-  );
-}
-
-export function ChoiceGrid<T extends string>({
-  className,
-  columnsClassName,
-  itemClassName,
-  items,
-  label,
-  onSelect,
-  selected,
-}: {
-  className?: string;
-  columnsClassName: string;
-  itemClassName?: string;
-  items: CategoryMap<T>;
-  label: string;
-  onSelect: (key: T) => void;
-  selected: T;
-}) {
-  return (
-    <div className={cn(FIELD_SHELL_CLASS, className)}>
-      <Label className={FIELD_LABEL_CLASS}>{label}</Label>
-      <div className={cn("grid gap-2", columnsClassName)}>
-        {Object.entries(items).map(([key, config]) => (
-          <button
-            key={key}
-            type="button"
-            onClick={() => onSelect(key as T)}
-            className={cn(
-              "min-h-9 cursor-pointer rounded-xl border px-3 py-1.5 text-center text-xs font-semibold transition-all duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30",
-              selected === key
-                ? "border-slate-900 bg-slate-900 text-white shadow-sm shadow-slate-200 dark:border-blue-500 dark:bg-blue-600 dark:shadow-none"
-                : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 shadow-sm shadow-slate-100/70 dark:shadow-none hover:border-blue-200 dark:hover:border-blue-500/40 hover:bg-blue-50/50 dark:hover:bg-blue-500/15 hover:text-blue-700 dark:hover:text-blue-300",
-              itemClassName
-            )}
-          >
-            {(config as { label: string }).label}
-          </button>
-        ))}
       </div>
     </div>
   );

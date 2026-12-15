@@ -7,13 +7,15 @@ import { BookOpen, Megaphone } from "lucide-react";
 
 import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import { HANDBOOK_ENTRIES } from "@/constants/handbook";
-import { useNewsState } from "@/hooks/useNewsState";
+import { useAdminSession } from "@/hooks/useAdminSession";
+import { useFanpageState } from "@/hooks/useFanpageState";
 import { cn } from "@/lib/utils";
 
+import { AdminGate } from "./news/AdminGate";
 import { HandbookSection } from "./handbook/HandbookSection";
 import { SectionLoadingSkeleton } from "./news/SectionLoadingSkeleton";
 import { countByCategory } from "./news/news-utils";
-import { useNewsForm } from "./news/useNewsForm";
+import { useFanpageForm } from "./news/useFanpageForm";
 
 const FanpageSection = dynamic(
   () => import("./news/FanpageSection").then((mod) => mod.FanpageSection),
@@ -28,8 +30,8 @@ const ManageFanpagesModal = dynamic(
   { ssr: false }
 );
 
-const NewsFormModal = dynamic(
-  () => import("./news/NewsFormModal").then((mod) => mod.NewsFormModal),
+const FanpageFormModal = dynamic(
+  () => import("./news/FanpageFormModal").then((mod) => mod.FanpageFormModal),
   { ssr: false }
 );
 
@@ -38,6 +40,7 @@ type ActiveSection = "handbook" | "fanpages";
 export const NewsTab = memo(() => {
   const [activeSection, setActiveSection] = useState<ActiveSection>("handbook");
   const [isManageFanpagesOpen, setIsManageFanpagesOpen] = useState(false);
+  const { isAdmin } = useAdminSession();
   const {
     fanpageItems,
     isLoadingFanpages,
@@ -46,12 +49,11 @@ export const NewsTab = memo(() => {
     editFanpageItem,
     removeFanpageItem,
     refreshFanpages,
-  } = useNewsState({
-    loadNewsOnMount: false,
+  } = useFanpageState({
     loadFanpagesOnMount: activeSection === "fanpages",
   });
 
-  const form = useNewsForm();
+  const form = useFanpageForm();
   const [activeFanpageCategory, setActiveFanpageCategory] = useState<string>("all");
   const [fanpageSearch, setFanpageSearch] = useState("");
 
@@ -84,7 +86,7 @@ export const NewsTab = memo(() => {
     };
     const success = form.editingId
       ? await editFanpageItem(form.editingId, payload)
-      : await publishFanpage(payload, form.pin);
+      : await publishFanpage(payload);
 
     if (success) form.close();
   };
@@ -182,11 +184,11 @@ export const NewsTab = memo(() => {
               filteredFanpages={filteredFanpages}
               isLoading={isLoadingFanpages}
               items={fanpageItems}
-              layout="grid"
               search={fanpageSearch}
-              onAdd={() => form.openCreate("fanpage")}
+              adminSlot={<AdminGate />}
+              onAdd={isAdmin ? () => form.openCreate() : undefined}
               onCategoryChange={setActiveFanpageCategory}
-              onManage={() => setIsManageFanpagesOpen(true)}
+              onManage={isAdmin ? () => setIsManageFanpagesOpen(true) : undefined}
               onRefresh={refreshFanpages}
               onSearchChange={setFanpageSearch}
             />
@@ -195,22 +197,21 @@ export const NewsTab = memo(() => {
       </AnimatePresence>
 
       {form.isOpen && (
-        <NewsFormModal
+        <FanpageFormModal
           form={form}
           isSubmitting={isSubmitting}
           onSubmitFanpage={handleSubmitFanpage}
-          hideNewsTab
         />
       )}
 
-      {isManageFanpagesOpen && (
+      {isManageFanpagesOpen && isAdmin && (
         <ManageFanpagesModal
           isOpen={isManageFanpagesOpen}
           onClose={() => setIsManageFanpagesOpen(false)}
           fanpages={fanpageItems}
           onEdit={form.openFanpageEdit}
           onDelete={removeFanpageItem}
-          onAdd={() => form.openCreate("fanpage")}
+          onAdd={() => form.openCreate()}
           isSubmitting={isSubmitting}
         />
       )}

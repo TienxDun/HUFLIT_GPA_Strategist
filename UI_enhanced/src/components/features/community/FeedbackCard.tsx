@@ -2,20 +2,28 @@
 
 import { memo, useState } from "react";
 import Image from "next/image";
-import { Feedback } from "@/lib/api/feedback";
+import { Feedback, driveImageUrl } from "@/lib/api/feedback";
+import { FeedbackImageViewer } from "./FeedbackImageViewer";
 import { User, Bug, Lightbulb, Zap, HelpCircle, Check, Reply, Pencil, Trash2 } from "lucide-react";
 
 interface FeedbackCardProps {
   feedback: Feedback;
   isAdminMode?: boolean;
   onReply?: (feedback: Feedback, reply: string) => Promise<boolean>;
+  onDelete?: (feedback: Feedback) => Promise<boolean>;
 }
 
-export const FeedbackCard = memo(({ feedback, isAdminMode = false, onReply }: FeedbackCardProps) => {
+export const FeedbackCard = memo(({ feedback, isAdminMode = false, onReply, onDelete }: FeedbackCardProps) => {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   const [isEditingReply, setIsEditingReply] = useState(false);
   const [replyDraft, setReplyDraft] = useState(feedback.reply ?? "");
   const [isSaving, setIsSaving] = useState(false);
+  const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [viewerIndex, setViewerIndex] = useState<number | null>(null);
+  const [brokenImageIds, setBrokenImageIds] = useState<string[]>([]);
+
+  const imageIds = (feedback.images ?? []).filter((id) => !brokenImageIds.includes(id));
 
   const getBadgeConfig = (type: string) => {
     switch (type) {
@@ -60,6 +68,43 @@ export const FeedbackCard = memo(({ feedback, isAdminMode = false, onReply }: Fe
     }
   };
 
+  const handleDelete = async () => {
+    if (!onDelete || isDeleting) return;
+    if (!isConfirmingDelete) {
+      setIsConfirmingDelete(true);
+      return;
+    }
+    setIsDeleting(true);
+    await onDelete(feedback);
+    setIsDeleting(false);
+    setIsConfirmingDelete(false);
+  };
+
+  const deleteControl = isAdminMode && onDelete ? (
+    <button
+      type="button"
+      onClick={handleDelete}
+      onBlur={() => {
+        if (!isDeleting) setIsConfirmingDelete(false);
+      }}
+      disabled={isDeleting}
+      aria-label={
+        isConfirmingDelete
+          ? `Xác nhận xóa góp ý của ${feedback.name}`
+          : `Xóa góp ý của ${feedback.name}`
+      }
+      title={isConfirmingDelete ? "Bấm lại để xóa hẳn" : "Xóa góp ý này"}
+      className={`inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[11px] font-semibold transition-colors cursor-pointer disabled:opacity-50 ${
+        isConfirmingDelete
+          ? "bg-rose-600 text-white hover:bg-rose-700"
+          : "text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 hover:bg-white dark:hover:bg-slate-800"
+      }`}
+    >
+      <Trash2 className="h-2.5 w-2.5" />
+      {isDeleting ? "Đang xóa..." : isConfirmingDelete ? "Xác nhận xóa" : "Xóa góp ý"}
+    </button>
+  ) : null;
+
   return (
     <div className="min-w-0 w-full overflow-hidden rounded-2xl border border-slate-200/75 dark:border-slate-800 bg-white dark:bg-slate-900/65 shadow-[0_1px_3px_rgba(15,23,42,0.04)] dark:shadow-none transition-all duration-200 hover:border-slate-300/80 dark:hover:border-slate-700">
       {/* User Feedback Body */}
@@ -87,6 +132,29 @@ export const FeedbackCard = memo(({ feedback, isAdminMode = false, onReply }: Fe
         <p className="text-[13px] leading-relaxed text-slate-600 dark:text-slate-300 whitespace-pre-line break-words">
           {feedback.content}
         </p>
+
+        {imageIds.length > 0 && (
+          <div className="mt-2.5 flex flex-wrap gap-1.5">
+            {imageIds.map((fileId, idx) => (
+              <button
+                key={fileId}
+                type="button"
+                onClick={() => setViewerIndex(idx)}
+                aria-label={`Mở ảnh ${(idx + 1).toString()}`}
+                className="h-20 w-20 shrink-0 cursor-pointer overflow-hidden rounded-xl border border-slate-200/70 dark:border-slate-700 transition-all duration-150 hover:border-blue-400 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30 sm:h-[88px] sm:w-[88px]"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={driveImageUrl(fileId, 400)}
+                  alt={`Ảnh đính kèm ${(idx + 1).toString()}`}
+                  loading="lazy"
+                  onError={() => setBrokenImageIds((prev) => [...prev, fileId])}
+                  className="h-full w-full object-cover"
+                />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Flush Admin Reply Band */}
@@ -125,16 +193,19 @@ export const FeedbackCard = memo(({ feedback, isAdminMode = false, onReply }: Fe
                   )}
                 </div>
 
-                {isAdminMode && onReply && (
-                  <button
-                    type="button"
-                    onClick={handleOpenEditor}
-                    className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 hover:bg-white dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
-                  >
-                    <Pencil className="h-2.5 w-2.5" />
-                    Sửa
-                  </button>
-                )}
+                <div className="flex items-center gap-1 shrink-0">
+                  {isAdminMode && onReply && (
+                    <button
+                      type="button"
+                      onClick={handleOpenEditor}
+                      className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 hover:bg-white dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
+                    >
+                      <Pencil className="h-2.5 w-2.5" />
+                      Sửa
+                    </button>
+                  )}
+                  {deleteControl}
+                </div>
               </div>
 
               <p className="mt-1 text-[13px] leading-relaxed text-slate-700 dark:text-slate-200 whitespace-pre-line break-words">
@@ -146,16 +217,19 @@ export const FeedbackCard = memo(({ feedback, isAdminMode = false, onReply }: Fe
       )}
 
       {/* Admin Empty-Reply Trigger */}
-      {!feedback.reply && isAdminMode && onReply && !isEditingReply && (
-        <div className="border-t border-slate-100 dark:border-slate-800/80 px-3.5 py-2 sm:px-4 flex justify-end">
-          <button
-            type="button"
-            onClick={handleOpenEditor}
-            className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-500/15 transition-colors cursor-pointer"
-          >
-            <Reply className="h-3 w-3" />
-            Phản hồi
-          </button>
+      {!feedback.reply && isAdminMode && !isEditingReply && (onReply || onDelete) && (
+        <div className="border-t border-slate-100 dark:border-slate-800/80 px-3.5 py-2 sm:px-4 flex items-center justify-between gap-2">
+          <div>{deleteControl}</div>
+          {onReply && (
+            <button
+              type="button"
+              onClick={handleOpenEditor}
+              className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-500/15 transition-colors cursor-pointer"
+            >
+              <Reply className="h-3 w-3" />
+              Phản hồi
+            </button>
+          )}
         </div>
       )}
 
@@ -206,6 +280,14 @@ export const FeedbackCard = memo(({ feedback, isAdminMode = false, onReply }: Fe
             </div>
           </form>
         </div>
+      )}
+      {viewerIndex !== null && imageIds.length > 0 && (
+        <FeedbackImageViewer
+          fileIds={imageIds}
+          index={Math.min(viewerIndex, imageIds.length - 1)}
+          onIndexChange={setViewerIndex}
+          onClose={() => setViewerIndex(null)}
+        />
       )}
     </div>
   );

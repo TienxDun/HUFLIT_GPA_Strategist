@@ -57,31 +57,36 @@ async function apiFetch<T>(sheet: string): Promise<T[]> {
   return res.json();
 }
 
-async function apiPost(body: Record<string, unknown>): Promise<boolean> {
+export interface WriteResult {
+  success: boolean;
+  error?: string;
+}
+
+async function apiPost(body: Record<string, unknown>): Promise<WriteResult> {
   try {
-    // Attempt standard CORS POST request to read success response
     const res = await fetch(GOOGLE_SCRIPT_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain" },
       body: JSON.stringify(body),
     });
-    if (res.ok) {
-      const data = await res.json();
-      return !!(data && data.success);
-    }
-  } catch (error) {
-    console.warn("CORS/network error on POST. Falling back to opaque request:", error);
-  }
 
-  // Fallback for older Google Apps Script deployments without CORS headers:
-  // Send with mode: 'no-cors' so the database write still succeeds in background
-  await fetch(GOOGLE_SCRIPT_URL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "text/plain" },
-    body: JSON.stringify(body),
-  });
-  return true;
+    const data = (await res.json().catch(() => null)) as
+      | { success?: boolean; error?: string }
+      | null;
+
+    if (res.ok && data?.success) return { success: true };
+    return { success: false, error: data?.error || "Apps Script từ chối yêu cầu." };
+  } catch (error) {
+    console.error("Apps Script POST failed:", error);
+    return { success: false, error: "Không kết nối được Apps Script." };
+  }
+}
+
+// Mọi thao tác ghi news/fanpages đều phải có mã Admin đã được server xác minh
+async function adminPost(adminKey: string, body: Record<string, unknown>): Promise<WriteResult> {
+  const trimmed = adminKey.trim();
+  if (!trimmed) return { success: false, error: "Bạn cần đăng nhập Admin." };
+  return apiPost({ ...body, adminKey: trimmed });
 }
 
 function generateId(prefix: string): string {
@@ -123,84 +128,51 @@ export async function fetchNews(): Promise<NewsItem[]> {
   }
 }
 
-export function encodePin(pin: string): string {
-  try {
-    return btoa(pin).replace(/=/g, "");
-  } catch {
-    return pin;
-  }
-}
-
-export function decodePin(encoded: string): string {
-  try {
-    let padded = encoded;
-    while (padded.length % 4 !== 0) {
-      padded += "=";
-    }
-    return atob(padded);
-  } catch {
-    return encoded;
-  }
+export interface CreateResult<T> extends WriteResult {
+  item?: T;
 }
 
 export async function addNews(
   item: Omit<NewsItem, "id" | "date">,
-  pin?: string
-): Promise<NewsItem | null> {
-  try {
-    let id = generateId("news");
-    if (pin) {
-      id = `${id}_pin_${encodePin(pin)}`;
-    }
-    const createdAt = new Date().toLocaleString("vi-VN");
+  adminKey: string
+): Promise<CreateResult<NewsItem>> {
+  const id = generateId("news");
+  const createdAt = new Date().toLocaleString("vi-VN");
 
-    await apiPost({
-      sheet: "news",
-      action: "create",
-      id,
-      title: item.title,
-      description: item.description,
-      facebook_url: item.facebookUrl,
-      thumbnail_url: item.thumbnailUrl,
-      category: item.category,
-      created_at: createdAt,
-    });
+  const res = await adminPost(adminKey, {
+    sheet: "news",
+    action: "create",
+    id,
+    title: item.title,
+    description: item.description,
+    facebook_url: item.facebookUrl,
+    thumbnail_url: item.thumbnailUrl,
+    category: item.category,
+    created_at: createdAt,
+  });
 
-    return { ...item, id, date: createdAt };
-  } catch (error) {
-    console.error("addNews error:", error);
-    return null;
-  }
+  return res.success ? { ...res, item: { ...item, id, date: createdAt } } : res;
 }
 
-export async function updateNews(
+export function updateNews(
   id: string,
-  item: Omit<NewsItem, "id" | "date">
-): Promise<boolean> {
-  try {
-    return apiPost({
-      sheet: "news",
-      action: "update",
-      id,
-      title: item.title,
-      description: item.description,
-      facebook_url: item.facebookUrl,
-      thumbnail_url: item.thumbnailUrl,
-      category: item.category,
-    });
-  } catch (error) {
-    console.error("updateNews error:", error);
-    return false;
-  }
+  item: Omit<NewsItem, "id" | "date">,
+  adminKey: string
+): Promise<WriteResult> {
+  return adminPost(adminKey, {
+    sheet: "news",
+    action: "update",
+    id,
+    title: item.title,
+    description: item.description,
+    facebook_url: item.facebookUrl,
+    thumbnail_url: item.thumbnailUrl,
+    category: item.category,
+  });
 }
 
-export async function deleteNews(id: string): Promise<boolean> {
-  try {
-    return apiPost({ sheet: "news", action: "delete", id });
-  } catch (error) {
-    console.error("deleteNews error:", error);
-    return false;
-  }
+export function deleteNews(id: string, adminKey: string): Promise<WriteResult> {
+  return adminPost(adminKey, { sheet: "news", action: "delete", id });
 }
 
 // ── Fanpages CRUD ─────────────────────────────────────────────────────────────
@@ -241,58 +213,41 @@ export async function fetchFanpages(): Promise<FanpageItem[]> {
 
 export async function addFanpage(
   item: Omit<FanpageItem, "id" | "date">,
-  pin?: string
-): Promise<FanpageItem | null> {
-  try {
-    let id = generateId("page");
-    if (pin) {
-      id = `${id}_pin_${encodePin(pin)}`;
-    }
-    const createdAt = new Date().toLocaleString("vi-VN");
+  adminKey: string
+): Promise<CreateResult<FanpageItem>> {
+  const id = generateId("page");
+  const createdAt = new Date().toLocaleString("vi-VN");
 
-    await apiPost({
-      sheet: "fanpages",
-      action: "create",
-      id,
-      name: item.name,
-      url: item.url,
-      category: item.category.join(","),
-      description: item.description,
-      created_at: createdAt,
-    });
+  const res = await adminPost(adminKey, {
+    sheet: "fanpages",
+    action: "create",
+    id,
+    name: item.name,
+    url: item.url,
+    category: item.category.join(","),
+    description: item.description,
+    created_at: createdAt,
+  });
 
-    return { ...item, id, date: createdAt };
-  } catch (error) {
-    console.error("addFanpage error:", error);
-    return null;
-  }
+  return res.success ? { ...res, item: { ...item, id, date: createdAt } } : res;
 }
 
-export async function updateFanpage(
+export function updateFanpage(
   id: string,
-  item: Omit<FanpageItem, "id" | "date">
-): Promise<boolean> {
-  try {
-    return apiPost({
-      sheet: "fanpages",
-      action: "update",
-      id,
-      name: item.name,
-      url: item.url,
-      category: item.category.join(","),
-      description: item.description,
-    });
-  } catch (error) {
-    console.error("updateFanpage error:", error);
-    return false;
-  }
+  item: Omit<FanpageItem, "id" | "date">,
+  adminKey: string
+): Promise<WriteResult> {
+  return adminPost(adminKey, {
+    sheet: "fanpages",
+    action: "update",
+    id,
+    name: item.name,
+    url: item.url,
+    category: item.category.join(","),
+    description: item.description,
+  });
 }
 
-export async function deleteFanpage(id: string): Promise<boolean> {
-  try {
-    return apiPost({ sheet: "fanpages", action: "delete", id });
-  } catch (error) {
-    console.error("deleteFanpage error:", error);
-    return false;
-  }
+export function deleteFanpage(id: string, adminKey: string): Promise<WriteResult> {
+  return adminPost(adminKey, { sheet: "fanpages", action: "delete", id });
 }

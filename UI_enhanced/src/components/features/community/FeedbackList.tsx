@@ -12,10 +12,11 @@ interface FeedbackListProps {
   onRefresh?: () => void;
   isAdminMode?: boolean;
   onReply?: (feedback: Feedback, reply: string) => Promise<boolean>;
+  onDelete?: (feedback: Feedback) => Promise<boolean>;
 }
 
 export const FeedbackList = memo(
-  ({ feedbacks, isLoading, onRefresh, isAdminMode = false, onReply }: FeedbackListProps) => {
+  ({ feedbacks, isLoading, onRefresh, isAdminMode = false, onReply, onDelete }: FeedbackListProps) => {
     if (isLoading && feedbacks.length === 0) {
       return (
         <div className="flex flex-col items-center justify-center py-12 gap-3 opacity-60">
@@ -82,6 +83,7 @@ export const FeedbackList = memo(
                   feedback={fb}
                   isAdminMode={isAdminMode}
                   onReply={onReply}
+                  onDelete={onDelete}
                 />
               </motion.div>
             ))}

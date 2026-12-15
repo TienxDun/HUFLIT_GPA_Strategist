@@ -15,11 +15,45 @@ export interface Feedback {
   timestamp: string;
   reply?: string;
   replyAt?: string;
+  images?: string[];
 }
 
 export interface VerifyAdminResult {
   success: boolean;
   error?: string;
+}
+
+export interface UploadImageResult {
+  success: boolean;
+  fileId?: string;
+  error?: string;
+}
+
+export interface UploadFeedbackImagePayload {
+  feedbackId: string;
+  index: number;
+  mimeType: string;
+  imageBase64: string;
+}
+
+export interface FeedbackAttachment {
+  dataUrl: string;
+  mimeType: string;
+}
+
+export interface SendFeedbackInput {
+  name: string;
+  type: FeedbackType;
+  content: string;
+  images?: FeedbackAttachment[];
+}
+
+export interface SubmitFeedbackPayload {
+  id?: string;
+  name: string;
+  type: FeedbackType;
+  content: string;
+  images?: string[];
 }
 
 export interface ReplyFeedbackPayload {
@@ -35,6 +69,16 @@ export interface ReplyFeedbackResult {
   success: boolean;
   reply?: string;
   replyAt?: string;
+  error?: string;
+}
+
+export interface DeleteFeedbackPayload {
+  id?: string;
+  adminKey: string;
+}
+
+export interface DeleteFeedbackResult {
+  success: boolean;
   error?: string;
 }
 
@@ -64,6 +108,19 @@ function toOptionalPositiveInt(value: unknown): number | undefined {
   return undefined;
 }
 
+function toImageIds(value: unknown): string[] {
+  const parts = Array.isArray(value) ? value : toTrimmedString(value).split(",");
+  return Array.from(new Set(parts.map(toTrimmedString).filter(Boolean)));
+}
+
+export function driveImageUrl(fileId: string, width = 1200): string {
+  return `https://lh3.googleusercontent.com/d/${encodeURIComponent(fileId)}=w${width}`;
+}
+
+export function createFeedbackId(): string {
+  return `fb_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+}
+
 export function normalizeFeedbackItem(raw: Record<string, unknown>): Feedback {
   const rawType = toTrimmedString(raw.type) as FeedbackType;
   const type: FeedbackType = VALID_TYPES.includes(rawType) ? rawType : "other";
@@ -71,6 +128,7 @@ export function normalizeFeedbackItem(raw: Record<string, unknown>): Feedback {
   const rowIndex = toOptionalPositiveInt(raw.rowIndex ?? raw.row_index);
   const reply = toTrimmedString(raw.reply);
   const replyAt = toTrimmedString(raw.replyAt ?? raw.reply_at);
+  const images = toImageIds(raw.images ?? raw.image_ids);
 
   return {
     ...(id ? { id } : {}),
@@ -81,6 +139,7 @@ export function normalizeFeedbackItem(raw: Record<string, unknown>): Feedback {
     timestamp: toTrimmedString(raw.timestamp),
     ...(reply ? { reply } : {}),
     ...(replyAt ? { replyAt } : {}),
+    ...(images.length ? { images } : {}),
   };
 }
 
@@ -103,18 +162,60 @@ export async function fetchFeedbacks(): Promise<Feedback[]> {
   }
 }
 
-export async function submitFeedback(
-  feedback: Pick<Feedback, "name" | "type" | "content">
-): Promise<boolean> {
+export async function uploadFeedbackImage(
+  payload: UploadFeedbackImagePayload
+): Promise<UploadImageResult> {
+  try {
+    const response = await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain",
+      },
+      body: JSON.stringify({
+        sheet: FEEDBACK_SHEET,
+        action: "upload_feedback_image",
+        id: payload.feedbackId,
+        index: payload.index,
+        mimeType: payload.mimeType,
+        imageBase64: payload.imageBase64,
+      }),
+    });
+
+    const data = (await response.json().catch(() => null)) as
+      | { success?: boolean; fileId?: string; error?: string }
+      | null;
+
+    if (!response.ok || !data?.success || !data.fileId) {
+      const raw = data?.error || "";
+      console.warn("Feedback image upload rejected:", raw);
+      return {
+        success: false,
+        error: /invalid action|not found|missing /i.test(raw)
+          ? "Apps Script chưa hỗ trợ tải ảnh, cần Deploy phiên bản mới cho Code.gs."
+          : raw || "Apps Script không nhận ảnh.",
+      };
+    }
+
+    return { success: true, fileId: data.fileId };
+  } catch (error) {
+    console.error("Error uploading feedback image:", error);
+    return { success: false, error: "Lỗi kết nối khi tải ảnh lên." };
+  }
+}
+
+export async function submitFeedback(feedback: SubmitFeedbackPayload): Promise<boolean> {
+  const images = feedback.images ?? [];
   const payload = {
     sheet: FEEDBACK_SHEET,
     action: "create",
-    id: `fb_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-    ...feedback,
+    id: feedback.id || createFeedbackId(),
     name: feedback.name || "Ẩn danh",
+    type: feedback.type,
+    content: feedback.content,
     timestamp: new Date().toLocaleString("vi-VN"),
     reply: "",
     reply_at: "",
+    images: images.join(","),
   };
 
   try {
@@ -132,6 +233,9 @@ export async function submitFeedback(
   } catch (error) {
     console.warn("CORS/network error on feedback POST. Falling back to opaque request:", error);
   }
+
+  // Ảnh đã nằm trên Drive nên không được gửi mù: phải đọc được response để chắc chắn ghi dòng.
+  if (images.length > 0) return false;
 
   try {
     await fetch(GOOGLE_SCRIPT_URL, {
@@ -254,6 +358,60 @@ export async function replyToFeedback(
     return {
       success: false,
       error: "Lỗi kết nối server khi gửi phản hồi.",
+    };
+  }
+}
+
+export async function deleteFeedback(
+  payload: DeleteFeedbackPayload
+): Promise<DeleteFeedbackResult> {
+  const trimmedKey = payload.adminKey.trim();
+  if (!trimmedKey) {
+    return { success: false, error: "Bạn cần đăng nhập Admin để xóa góp ý." };
+  }
+
+  if (!payload.id) {
+    return {
+      success: false,
+      error: "Góp ý này chưa có ID trên Google Sheet nên không thể xóa.",
+    };
+  }
+
+  try {
+    const response = await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain",
+      },
+      body: JSON.stringify({
+        sheet: FEEDBACK_SHEET,
+        action: "delete",
+        id: payload.id,
+        adminKey: trimmedKey,
+      }),
+    });
+
+    if (!response.ok) {
+      return {
+        success: false,
+        error: "Không thể xóa góp ý trên Google Sheet.",
+      };
+    }
+
+    const data = (await response.json()) as { success?: boolean; error?: string };
+    if (!data?.success) {
+      return {
+        success: false,
+        error: data?.error || "Xóa góp ý thất bại.",
+      };
+    }
+
+    return { success: true };
+  } catch (error) {
+    console.error("Error deleting feedback:", error);
+    return {
+      success: false,
+      error: "Lỗi kết nối server khi xóa góp ý.",
     };
   }
 }

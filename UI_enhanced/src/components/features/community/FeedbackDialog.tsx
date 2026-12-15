@@ -22,6 +22,7 @@ export const FeedbackDialog = memo(({ isOpen, onClose }: FeedbackDialogProps) =>
     feedbacks,
     isLoading,
     isSubmitting,
+    submitHint,
     isAdminMode,
     isVerifyingAdmin,
     sendFeedback,
@@ -29,6 +30,7 @@ export const FeedbackDialog = memo(({ isOpen, onClose }: FeedbackDialogProps) =>
     loginAdmin,
     logoutAdmin,
     replyFeedback,
+    removeFeedback,
   } = useFeedback();
 
   const [showAdminPrompt, setShowAdminPrompt] = useState(false);
@@ -86,7 +88,11 @@ export const FeedbackDialog = memo(({ isOpen, onClose }: FeedbackDialogProps) =>
                 Gửi góp ý mới
               </h3>
             </div>
-            <FeedbackForm onSend={sendFeedback} isSubmitting={isSubmitting} />
+            <FeedbackForm
+              onSend={sendFeedback}
+              isSubmitting={isSubmitting}
+              submitHint={submitHint}
+            />
           </section>
 
           <section className="relative min-h-0 min-w-0 lg:overflow-hidden">
@@ -96,6 +102,7 @@ export const FeedbackDialog = memo(({ isOpen, onClose }: FeedbackDialogProps) =>
               onRefresh={refreshFeedbacks}
               isAdminMode={isAdminMode}
               onReply={replyFeedback}
+              onDelete={removeFeedback}
             />
           </section>
         </div>
