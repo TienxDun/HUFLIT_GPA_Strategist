@@ -1,3 +1,5 @@
+import type { PreparedImage } from "../image-attach";
+
 export type FeedbackType =
   | "feature_request"
   | "bug_report"
@@ -16,6 +18,7 @@ export interface Feedback {
   reply?: string;
   replyAt?: string;
   images?: string[];
+  replyImages?: string[];
 }
 
 export interface VerifyAdminResult {
@@ -34,6 +37,15 @@ export interface UploadFeedbackImagePayload {
   index: number;
   mimeType: string;
   imageBase64: string;
+}
+
+export interface UploadReplyImagePayload extends UploadFeedbackImagePayload {
+  adminKey: string;
+}
+
+export interface ReplyFeedbackAttachments {
+  keptImageIds?: string[];
+  newImages?: PreparedImage[];
 }
 
 export interface FeedbackAttachment {
@@ -62,6 +74,7 @@ export interface ReplyFeedbackPayload {
   timestamp?: string;
   content?: string;
   reply: string;
+  replyImages?: string[];
   adminKey: string;
 }
 
@@ -69,6 +82,7 @@ export interface ReplyFeedbackResult {
   success: boolean;
   reply?: string;
   replyAt?: string;
+  replyImages?: string[];
   error?: string;
 }
 
@@ -129,6 +143,7 @@ export function normalizeFeedbackItem(raw: Record<string, unknown>): Feedback {
   const reply = toTrimmedString(raw.reply);
   const replyAt = toTrimmedString(raw.replyAt ?? raw.reply_at);
   const images = toImageIds(raw.images ?? raw.image_ids);
+  const replyImages = toImageIds(raw.replyImages ?? raw.reply_images);
 
   return {
     ...(id ? { id } : {}),
@@ -140,6 +155,7 @@ export function normalizeFeedbackItem(raw: Record<string, unknown>): Feedback {
     ...(reply ? { reply } : {}),
     ...(replyAt ? { replyAt } : {}),
     ...(images.length ? { images } : {}),
+    ...(replyImages.length ? { replyImages } : {}),
   };
 }
 
@@ -162,23 +178,28 @@ export async function fetchFeedbacks(): Promise<Feedback[]> {
   }
 }
 
-export async function uploadFeedbackImage(
-  payload: UploadFeedbackImagePayload
+async function uploadImage(
+  action: string,
+  payload: UploadFeedbackImagePayload,
+  adminKey?: string
 ): Promise<UploadImageResult> {
   try {
+    const body: Record<string, unknown> = {
+      sheet: FEEDBACK_SHEET,
+      action,
+      id: payload.feedbackId,
+      index: payload.index,
+      mimeType: payload.mimeType,
+      imageBase64: payload.imageBase64,
+    };
+    if (adminKey) body.adminKey = adminKey;
+
     const response = await fetch(GOOGLE_SCRIPT_URL, {
       method: "POST",
       headers: {
         "Content-Type": "text/plain",
       },
-      body: JSON.stringify({
-        sheet: FEEDBACK_SHEET,
-        action: "upload_feedback_image",
-        id: payload.feedbackId,
-        index: payload.index,
-        mimeType: payload.mimeType,
-        imageBase64: payload.imageBase64,
-      }),
+      body: JSON.stringify(body),
     });
 
     const data = (await response.json().catch(() => null)) as
@@ -201,6 +222,22 @@ export async function uploadFeedbackImage(
     console.error("Error uploading feedback image:", error);
     return { success: false, error: "Lỗi kết nối khi tải ảnh lên." };
   }
+}
+
+export async function uploadFeedbackImage(
+  payload: UploadFeedbackImagePayload
+): Promise<UploadImageResult> {
+  return uploadImage("upload_feedback_image", payload);
+}
+
+export async function uploadReplyImage(
+  payload: UploadReplyImagePayload
+): Promise<UploadImageResult> {
+  const trimmedKey = payload.adminKey.trim();
+  if (!trimmedKey) {
+    return { success: false, error: "Bạn cần đăng nhập Admin để đính kèm ảnh phản hồi." };
+  }
+  return uploadImage("upload_reply_image", payload, trimmedKey);
 }
 
 export async function submitFeedback(feedback: SubmitFeedbackPayload): Promise<boolean> {
@@ -322,6 +359,7 @@ export async function replyToFeedback(
         action: "reply",
         id: payload.id,
         reply: payload.reply.trim(),
+        reply_images: (payload.replyImages ?? []).join(","),
         adminKey: trimmedKey,
       }),
     });
@@ -338,6 +376,8 @@ export async function replyToFeedback(
       reply?: string;
       replyAt?: string;
       reply_at?: string;
+      replyImages?: unknown;
+      reply_images?: unknown;
       error?: string;
     };
 
@@ -348,10 +388,12 @@ export async function replyToFeedback(
       };
     }
 
+    const replyImages = toImageIds(data.replyImages ?? data.reply_images);
     return {
       success: true,
       reply: typeof data.reply === "string" ? data.reply : payload.reply.trim(),
       replyAt: data.replyAt ?? data.reply_at ?? "",
+      ...(replyImages.length ? { replyImages } : {}),
     };
   } catch (error) {
     console.error("Error replying to feedback:", error);

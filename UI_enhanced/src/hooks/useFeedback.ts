@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import {
   Feedback,
+  ReplyFeedbackAttachments,
   SendFeedbackInput,
   createFeedbackId,
   deleteFeedback,
@@ -10,6 +11,7 @@ import {
   replyToFeedback,
   submitFeedback,
   uploadFeedbackImage,
+  uploadReplyImage,
 } from "@/lib/api/feedback";
 import { MAX_FEEDBACK_IMAGES, imageBase64Payload } from "@/lib/image-attach";
 import { useAdminSession } from "@/hooks/useAdminSession";
@@ -110,24 +112,55 @@ export function useFeedback() {
   );
 
   const replyFeedback = useCallback(
-    async (target: Feedback, replyText: string) => {
+    async (target: Feedback, replyText: string, attachments?: ReplyFeedbackAttachments) => {
       if (!adminKey) {
         toast.error("Bạn cần bật chế độ Admin trước khi phản hồi");
         return false;
       }
+      if (!target.id) {
+        toast.error("Góp ý này chưa có ID trên Google Sheet nên không thể phản hồi.");
+        return false;
+      }
 
+      const trimmedReply = replyText.trim();
+      const keptImageIds = trimmedReply ? (attachments?.keptImageIds ?? []) : [];
+      const newImages = trimmedReply ? (attachments?.newImages ?? []) : [];
+      if (keptImageIds.length + newImages.length > MAX_FEEDBACK_IMAGES) {
+        toast.error(`Chỉ đính kèm tối đa ${MAX_FEEDBACK_IMAGES} ảnh`);
+        return false;
+      }
+
+      const uploadedIds: string[] = [];
+      for (let i = 0; i < newImages.length; i++) {
+        const uploaded = await uploadReplyImage({
+          feedbackId: target.id,
+          index: keptImageIds.length + i,
+          mimeType: newImages[i].mimeType,
+          imageBase64: imageBase64Payload(newImages[i].dataUrl),
+          adminKey,
+        });
+        if (!uploaded.fileId) {
+          toast.error(uploaded.error || `Không tải được ảnh ${i + 1}. Vui lòng thử lại.`);
+          return false;
+        }
+        uploadedIds.push(uploaded.fileId);
+      }
+
+      const replyImages = trimmedReply ? [...keptImageIds, ...uploadedIds] : [];
       const res = await replyToFeedback({
         id: target.id,
         rowIndex: target.rowIndex,
         timestamp: target.timestamp,
         content: target.content,
         reply: replyText,
+        replyImages,
         adminKey,
       });
 
       if (res.success) {
-        const nextReply = res.reply ?? replyText.trim();
+        const nextReply = res.reply ?? trimmedReply;
         const nextReplyAt = res.replyAt ?? "";
+        const nextReplyImages = nextReply ? (res.replyImages ?? replyImages) : [];
         setFeedbacks((prev) =>
           prev.map((item) =>
             isSameFeedback(item, target)
@@ -135,6 +168,7 @@ export function useFeedback() {
                   ...item,
                   reply: nextReply || undefined,
                   replyAt: nextReply ? nextReplyAt || item.replyAt : undefined,
+                  replyImages: nextReply && nextReplyImages.length ? nextReplyImages : undefined,
                 }
               : item
           )

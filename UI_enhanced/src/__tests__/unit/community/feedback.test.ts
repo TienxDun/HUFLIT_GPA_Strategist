@@ -6,6 +6,7 @@ import {
   replyToFeedback,
   submitFeedback,
   uploadFeedbackImage,
+  uploadReplyImage,
   verifyAdminKey,
 } from "../../../lib/api/feedback";
 import { imageBase64Payload } from "../../../lib/image-attach";
@@ -153,6 +154,43 @@ describe("replyToFeedback", () => {
       action: "reply",
       id: "fb_123",
       reply: "Cảm ơn bạn, đã hỗ trợ tính năng này!",
+      reply_images: "",
+      adminKey: "secret-admin",
+    });
+  });
+
+  it("sends reply_images and returns normalized reply image file ids", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        success: true,
+        reply: "Ảnh minh họa đây nhé",
+        reply_at: "20:00 15/12/2026",
+        reply_images: " drv_reply_a , drv_reply_b ",
+      }),
+    });
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
+
+    const result = await replyToFeedback({
+      id: "fb_123",
+      reply: "Ảnh minh họa đây nhé",
+      replyImages: ["drv_reply_a", "drv_reply_b"],
+      adminKey: "secret-admin",
+    });
+
+    expect(result).toEqual({
+      success: true,
+      reply: "Ảnh minh họa đây nhé",
+      replyAt: "20:00 15/12/2026",
+      replyImages: ["drv_reply_a", "drv_reply_b"],
+    });
+    const [, init] = fetchMock.mock.calls[0];
+    expect(JSON.parse(init.body)).toEqual({
+      sheet: "feedback",
+      action: "reply",
+      id: "fb_123",
+      reply: "Ảnh minh họa đây nhé",
+      reply_images: "drv_reply_a,drv_reply_b",
       adminKey: "secret-admin",
     });
   });
@@ -271,6 +309,23 @@ describe("normalizeFeedbackItem images", () => {
 
     expect(item.images).toBeUndefined();
   });
+
+  it("parses reply_images separately from user images", () => {
+    const item = normalizeFeedbackItem({
+      id: "fb_3",
+      name: "Minh Anh",
+      type: "bug_report",
+      content: "Góp ý có ảnh phản hồi",
+      timestamp: "10:00 15/12/2026",
+      images: "drv_user_a",
+      reply: "Đã sửa xong",
+      reply_at: "11:00 15/12/2026",
+      reply_images: " drv_reply_a , drv_reply_b ,drv_reply_a",
+    });
+
+    expect(item.images).toEqual(["drv_user_a"]);
+    expect(item.replyImages).toEqual(["drv_reply_a", "drv_reply_b"]);
+  });
 });
 
 describe("uploadFeedbackImage", () => {
@@ -330,6 +385,51 @@ describe("uploadFeedbackImage", () => {
 
     expect(result.success).toBe(false);
     expect(result.error).toContain("Deploy phiên bản mới");
+  });
+});
+
+describe("uploadReplyImage", () => {
+  it("blocks the request when the admin key is missing", async () => {
+    const fetchMock = vi.fn();
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
+
+    const result = await uploadReplyImage({
+      feedbackId: "fb_1",
+      index: 0,
+      mimeType: "image/jpeg",
+      imageBase64: "AAAA",
+      adminKey: "   ",
+    });
+
+    expect(result.success).toBe(false);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("posts upload_reply_image with the trimmed admin key", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ success: true, fileId: "drv_reply_a" }),
+    });
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
+
+    const result = await uploadReplyImage({
+      feedbackId: "fb_1",
+      index: 0,
+      mimeType: "image/png",
+      imageBase64: "BBBB",
+      adminKey: "  secret-admin  ",
+    });
+
+    expect(result).toEqual({ success: true, fileId: "drv_reply_a" });
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
+      sheet: "feedback",
+      action: "upload_reply_image",
+      id: "fb_1",
+      index: 0,
+      mimeType: "image/png",
+      imageBase64: "BBBB",
+      adminKey: "secret-admin",
+    });
   });
 });
 

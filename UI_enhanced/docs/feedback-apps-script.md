@@ -9,19 +9,20 @@ Bản này thay đổi **mô hình quyền**: web app vẫn mở công khai (`An
 | `GET sheet=news / fanpages / feedback / all` | ✅ | — |
 | Gửi góp ý (`create` vào tab `feedback`) | ✅ | — |
 | Tải ảnh đính kèm (`upload_feedback_image`) | ✅ | — |
+| Tải ảnh phản hồi (`upload_reply_image`) | ❌ | ✅ |
 | Đăng / sửa / xóa **Tin tức** | ❌ | ✅ |
 | Đăng / sửa / xóa **Fanpage** | ❌ | ✅ |
-| Phản hồi / xóa phản hồi góp ý (`reply`) | ❌ | ✅ |
+| Phản hồi / xóa phản hồi góp ý (`reply`, kèm `reply_images`) | ❌ | ✅ |
 | Xóa góp ý (`delete` tab `feedback`, kèm dọn ảnh Drive) | ❌ | ✅ |
 | Ghi vào sheet lạ / cột lạ | ❌ | ❌ (chặn hẳn) |
 
 Giới hạn cứng phía server:
 
 - `content` 10–2000 ký tự, `name` ≤ 60 ký tự, `type` thuộc allowlist, `timestamp` server tự sinh.
-- Tối đa **3 ảnh** mỗi góp ý, **ảnh phải là JPEG/PNG/WebP thật** (kiểm tra magic bytes), mỗi file ≤ 1.5MB.
+- Tối đa **3 ảnh** mỗi góp ý và **3 ảnh** mỗi phản hồi, **ảnh phải là JPEG/PNG/WebP thật** (kiểm tra magic bytes), mỗi file ≤ 1.5MB.
 - Chỉ đúng các cột đã khai báo trong `SHEETS` được ghi → không ai bơm cột rác vào header nữa.
 - Chống spam: quá 5 dòng góp ý trong 60 giây thì từ chối.
-- Xóa dòng góp ý sẽ **chuyển ảnh sang Thùng rác Drive** (không còn ảnh mồ côi).
+- Xóa dòng góp ý sẽ **chuyển ảnh góp ý + ảnh phản hồi sang Thùng rác Drive**; khi sửa/xóa phản hồi, ảnh phản hồi bỏ ra cũng được dọn.
 
 ---
 
@@ -33,7 +34,7 @@ Giới hạn cứng phía server:
 
 > **Thứ tự publish:** deploy Apps Script **trước**, rồi mới publish web. Nếu làm ngược lại, nút sửa/xóa Tin tức & Fanpage trên site đang chạy sẽ báo lỗi "Thiếu mã Admin" cho tới khi bạn deploy script.
 
-**Đã cấu hình sẵn từ trước thì giữ nguyên:** tab `feedback` (kèm cột `images`), quyền Drive, thư mục **GPA Feedback Images**.
+**Đã cấu hình sẵn từ trước thì giữ nguyên:** tab `feedback` (cột `images`, `reply_images` sẽ tự thêm khi cần), quyền Drive, thư mục **GPA Feedback Images**.
 
 ---
 
@@ -42,7 +43,7 @@ Giới hạn cứng phía server:
 ```javascript
 // Google Apps Script API v3 cho HUFLIT GPA Strategist
 // - Ẩn danh: đọc dữ liệu, gửi góp ý và tải ảnh đính kèm.
-// - Cần ADMIN_KEY: đăng/sửa/xóa tin tức, kênh thông tin, phản hồi và xóa góp ý.
+// - Cần ADMIN_KEY: đăng/sửa/xóa tin tức, kênh thông tin, tải ảnh phản hồi, phản hồi và xóa góp ý.
 
 const TIMEZONE = "Asia/Ho_Chi_Minh";
 const FEEDBACK_SHEET = "feedback";
@@ -59,7 +60,7 @@ const SPAM_MAX_IN_WINDOW = 5;
 const SHEETS = {
   news: ["id", "title", "description", "facebook_url", "thumbnail_url", "category", "status", "created_at"],
   fanpages: ["id", "name", "url", "category", "description", "status", "created_at"],
-  feedback: ["id", "name", "type", "content", "timestamp", "reply", "reply_at", "images"]
+  feedback: ["id", "name", "type", "content", "timestamp", "reply", "reply_at", "images", "reply_images"]
 };
 
 // --- READ --------------------------------------------------------------------
@@ -119,8 +120,14 @@ function doPost(e) {
       return auth.ok ? ok({ success: true }) : fail(auth.error);
     }
 
-    // Tải ảnh là luồng ẩn danh duy nhất được ghi vào Drive.
-    if (action === "upload_feedback_image") return toResponse(handleUpload(params));
+    // Tải ảnh góp ý là luồng ẩn danh duy nhất được ghi vào Drive.
+    if (action === "upload_feedback_image") return toResponse(handleUpload(params, "feedback"));
+
+    if (action === "upload_reply_image") {
+      const admin = isValidAdminKey(params.adminKey);
+      if (!admin.ok) return fail(admin.error);
+      return toResponse(handleUpload(params, "reply"));
+    }
 
     const sheetName = toText(params.sheet);
     if (!isAllowedSheet(sheetName)) return fail(`Sheet not allowed: ${toText(sheetName)}`);
@@ -241,7 +248,7 @@ function normalizeImageIds(value) {
 
 // --- ẢNH ĐÍNH KÈM ------------------------------------------------------------
 
-function handleUpload(params) {
+function handleUpload(params, kind) {
   const safeId = sanitizeFeedbackId(params.id);
   if (!safeId) return { success: false, error: "Missing id for image upload" };
 
@@ -271,7 +278,11 @@ function handleUpload(params) {
   if (!detectedMime) return { success: false, error: "Tệp không phải ảnh JPG, PNG hoặc WebP." };
 
   const folder = getFeedbackImageFolder();
-  const fileName = `feedback_${safeId}_${index}`;
+  // Ảnh phản hồi có tên riêng theo thời điểm để Admin thay ảnh nhiều lần không bị trùng.
+  const fileName =
+    kind === "reply"
+      ? `reply_${safeId}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}_${index}`
+      : `feedback_${safeId}_${index}`;
 
   // Mỗi cặp (id, index) chỉ được tải lên một lần.
   if (folder.getFilesByName(fileName).hasNext()) {
@@ -337,14 +348,27 @@ function trashFeedbackImages(feedbackId) {
     return 0;
   }
 
-  const prefix = `feedback_${safeId}_`;
+  const prefixes = [`feedback_${safeId}_`, `reply_${safeId}_`];
   let removed = 0;
   const files = folder.getFiles();
   while (files.hasNext()) {
     const file = files.next();
-    if (file.getName().startsWith(prefix)) {
+    if (prefixes.some((prefix) => file.getName().startsWith(prefix))) {
       file.setTrashed(true);
       removed++;
+    }
+  }
+  return removed;
+}
+
+function trashFilesById(fileIds) {
+  let removed = 0;
+  for (const fileId of fileIds) {
+    try {
+      DriveApp.getFileById(fileId).setTrashed(true);
+      removed++;
+    } catch (err) {
+      // Ảnh đã bị xóa tay hoặc không còn tồn tại.
     }
   }
   return removed;
@@ -421,14 +445,25 @@ function handleReply(sheetName, params) {
     return { success: false, error: `Record with ID ${id} not found` };
   }
 
-  const headers = ensureColumns(sheet, ["reply", "reply_at"]);
+  const headers = ensureColumns(sheet, ["reply", "reply_at", "reply_images"]);
   const replyText = clamp(params.reply, 2000);
+  const replyImages = replyText ? normalizeImageIds(params.reply_images) : [];
   const replyAt = replyText ? nowLabel() : "";
+
+  const rowValues = sheet.getRange(rowIndex, 1, 1, headers.length).getValues()[0];
+  const oldReplyImages = normalizeImageIds(rowValues[headers.indexOf("reply_images")]);
 
   sheet.getRange(rowIndex, headers.indexOf("reply") + 1).setValue(replyText);
   sheet.getRange(rowIndex, headers.indexOf("reply_at") + 1).setValue(replyAt);
+  sheet.getRange(rowIndex, headers.indexOf("reply_images") + 1).setValue(replyImages.join(","));
+  trashFilesById(oldReplyImages.filter((fileId) => !replyImages.includes(fileId)));
 
-  return { success: true, reply: replyText, reply_at: replyAt };
+  return {
+    success: true,
+    reply: replyText,
+    reply_at: replyAt,
+    reply_images: replyImages.join(",")
+  };
 }
 
 function handleDelete(sheetName, params) {
@@ -566,11 +601,14 @@ Bản v3 vẫn dùng `DriveApp`, nên cần quyền Drive. Trên máy bạn đã
 | `verify_admin` | `action`, `adminKey` |
 | `create` (feedback) | `sheet`, `action`, `id`, `name`, `type`, `content`, `images` — **không** cần `timestamp` (server tự sinh), **không** gửi `adminKey` |
 | `upload_feedback_image` | `sheet`, `action`, `id`, `index` (0–2), `mimeType`, `imageBase64` |
-| `reply` | `sheet`, `action`, `id`, `reply`, `adminKey` |
+| `upload_reply_image` | `sheet`, `action`, `id`, `index` (0–2), `mimeType`, `imageBase64`, **`adminKey`** |
+| `reply` | `sheet`, `action`, `id`, `reply`, `reply_images` (`"id1,id2"`), `adminKey` |
 | `delete` (feedback) | `sheet`, `action`, `id`, **`adminKey`** — xóa dòng và chuyển ảnh Drive vào Thùng rác |
 | `create` / `update` / `delete` (news, fanpages) | `sheet`, `action`, `id`, các cột allowlist, **`adminKey`** |
 
-Luồng ảnh: client nén bằng canvas (≤1280px, JPEG, mục tiêu ≤300KB) → upload **lần lượt từng ảnh** → nhận `fileId` → gửi `create` với `images = "id1,id2,id3"`. Một ảnh lỗi thì dừng và báo, không ghi dòng nửa vời.
+Luồng ảnh: client nén bằng canvas (≤1280px, JPEG, mục tiêu ≤300KB) → upload **lần lượt từng ảnh** → nhận `fileId` → gửi `create` với `images = "id1,id2,id3"` (hoặc `reply` với `reply_images`). Một ảnh lỗi thì dừng và báo, không ghi dòng nửa vời.
+
+Phản hồi Admin cũng đính kèm được tối đa 3 ảnh (chọn file hoặc Ctrl+V trong khung phản hồi); xem ảnh dưới nội dung phản hồi trên card.
 
 Phiên bản client hiện tại (từ API v3):
 
