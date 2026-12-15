@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { memo } from "react";
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Trophy, HelpCircle } from "lucide-react";
@@ -14,7 +14,7 @@ import { GradeRequirementCard } from "./subject/GradeRequirementCard";
  * Manages the "Tính môn lẻ" (Individual Subject Calculation) view.
  * Uses useSubjectCalculator for business logic and focused sub-components for UI.
  */
-export function SubjectTab() {
+function SubjectTabInner() {
   const {
     ratio,
     setRatio,
@@ -133,3 +133,5 @@ export function SubjectTab() {
     </div>
   );
 }
+
+export const SubjectTab = memo(SubjectTabInner);

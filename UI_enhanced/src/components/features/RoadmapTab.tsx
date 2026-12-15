@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { memo, useState, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRoadmapState, type InitialRoadmapData } from "@/hooks/useRoadmapState";
 import { GoalSetupCard } from "./roadmap/GoalSetupCard";
@@ -17,7 +17,7 @@ interface RoadmapTabProps {
   onSwitchTab?: (tab: string) => void;
 }
 
-export function RoadmapTab({ initialData, onSwitchTab }: RoadmapTabProps) {
+function RoadmapTabInner({ initialData, onSwitchTab }: RoadmapTabProps) {
   const { state, actions, computed } = useRoadmapState(initialData);
   const { result, status, maxPossibleGPA, combinations, scenarioText, retakeSuggestions } = computed;
 
@@ -189,4 +189,6 @@ export function RoadmapTab({ initialData, onSwitchTab }: RoadmapTabProps) {
     </div>
   );
 }
+
+export const RoadmapTab = memo(RoadmapTabInner);
 

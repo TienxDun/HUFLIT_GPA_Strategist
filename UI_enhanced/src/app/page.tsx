@@ -68,12 +68,23 @@ const CurriculumTab = dynamic(() => import("@/components/features/CurriculumTab"
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<TabValue>(DEFAULT_TAB);
+  const [visitedTabs, setVisitedTabs] = useState<Set<TabValue>>(() => new Set<TabValue>([DEFAULT_TAB]));
   const [roadmapInitialData, setRoadmapInitialData] = useState<InitialRoadmapData | null>(null);
+
+  const markTabVisited = useCallback((tab: TabValue) => {
+    setVisitedTabs((prev) => {
+      if (prev.has(tab)) return prev;
+      const next = new Set(prev);
+      next.add(tab);
+      return next;
+    });
+  }, []);
 
   const handleTabChange = useCallback((tab: string) => {
     if (!isValidTab(tab)) return;
 
     setActiveTab(tab);
+    markTabVisited(tab);
     
     const nextUrl = getTabUrl(tab);
     const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
@@ -81,9 +92,9 @@ export default function Home() {
       window.history.pushState({ tab }, "", nextUrl);
     }
 
-    // Smooth scroll to top when changing tabs
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, []);
+    // Jump instantly so the scroll animation never competes with the mounting tab
+    window.scrollTo(0, 0);
+  }, [markTabVisited]);
 
   // Preload dynamic components and check for shared data
   useEffect(() => {
@@ -104,6 +115,7 @@ export default function Home() {
           pendingRetakes: decoded.retakes
         });
         setActiveTab("roadmap");
+        markTabVisited("roadmap");
         
         // Dọn dẹp URL để trông chuyên nghiệp hơn
         window.history.replaceState({ tab: "roadmap" }, "", getTabUrl("roadmap"));
@@ -121,6 +133,7 @@ export default function Home() {
     if (!loadedSharedRoadmap) {
       const initialTab = getTabFromUrl();
       setActiveTab(initialTab);
+      markTabVisited(initialTab);
       window.history.replaceState({ tab: initialTab }, "", getTabUrl(initialTab));
     }
 
@@ -140,11 +153,13 @@ export default function Home() {
 
     const timerId = window.setTimeout(runPreload, 2000);
     return () => window.clearTimeout(timerId);
-  }, []);
+  }, [markTabVisited]);
 
   useEffect(() => {
     const handlePopState = () => {
-      setActiveTab(getTabFromUrl());
+      const tab = getTabFromUrl();
+      setActiveTab(tab);
+      markTabVisited(tab);
     };
 
     window.addEventListener("popstate", handlePopState);
@@ -152,12 +167,12 @@ export default function Home() {
     return () => {
       window.removeEventListener("popstate", handlePopState);
     };
-  }, []);
+  }, [markTabVisited]);
 
-  const handleSwitchToRoadmap = (data: InitialRoadmapData) => {
+  const handleSwitchToRoadmap = useCallback((data: InitialRoadmapData) => {
     setRoadmapInitialData(data);
     handleTabChange("roadmap");
-  };
+  }, [handleTabChange]);
 
   return (
     <main className="relative min-h-dvh bg-slate-50/50 dark:bg-background text-slate-900 dark:text-foreground pt-safe flex flex-col transition-colors duration-300">
@@ -181,29 +196,41 @@ export default function Home() {
 
         {/* Main Content Area */}
         <div className="max-w-[1074px] mx-auto px-3 sm:px-6 mt-4 w-full mobile-content-safe flex-1 flex flex-col">
-          <TabsContent value="roadmap" className="focus-visible:outline-none focus-visible:ring-0 m-0 w-full">
-            <RoadmapTab initialData={roadmapInitialData} onSwitchTab={handleTabChange} />
-          </TabsContent>
+          {visitedTabs.has("roadmap") && (
+            <TabsContent value="roadmap" keepMounted className="focus-visible:outline-none focus-visible:ring-0 m-0 w-full">
+              <RoadmapTab initialData={roadmapInitialData} onSwitchTab={handleTabChange} />
+            </TabsContent>
+          )}
 
-          <TabsContent value="manual" className="focus-visible:outline-none focus-visible:ring-0 m-0 w-full">
-            <ManualTab onSwitchToRoadmap={handleSwitchToRoadmap} />
-          </TabsContent>
+          {visitedTabs.has("manual") && (
+            <TabsContent value="manual" keepMounted className="focus-visible:outline-none focus-visible:ring-0 m-0 w-full">
+              <ManualTab onSwitchToRoadmap={handleSwitchToRoadmap} />
+            </TabsContent>
+          )}
 
-          <TabsContent value="subject" className="focus-visible:outline-none focus-visible:ring-0 m-0 w-full">
-            <SubjectTab />
-          </TabsContent>
+          {visitedTabs.has("subject") && (
+            <TabsContent value="subject" keepMounted className="focus-visible:outline-none focus-visible:ring-0 m-0 w-full">
+              <SubjectTab />
+            </TabsContent>
+          )}
 
-          <TabsContent value="scale" className="focus-visible:outline-none focus-visible:ring-0 m-0 w-full">
-            <ScaleTab />
-          </TabsContent>
+          {visitedTabs.has("scale") && (
+            <TabsContent value="scale" keepMounted className="focus-visible:outline-none focus-visible:ring-0 m-0 w-full">
+              <ScaleTab />
+            </TabsContent>
+          )}
 
-          <TabsContent value="news" className="focus-visible:outline-none focus-visible:ring-0 m-0 w-full">
-            <NewsTab />
-          </TabsContent>
+          {visitedTabs.has("news") && (
+            <TabsContent value="news" keepMounted className="focus-visible:outline-none focus-visible:ring-0 m-0 w-full">
+              <NewsTab />
+            </TabsContent>
+          )}
 
-          <TabsContent value="curriculum" className="focus-visible:outline-none focus-visible:ring-0 m-0 w-full">
-            <CurriculumTab />
-          </TabsContent>
+          {visitedTabs.has("curriculum") && (
+            <TabsContent value="curriculum" keepMounted className="focus-visible:outline-none focus-visible:ring-0 m-0 w-full">
+              <CurriculumTab />
+            </TabsContent>
+          )}
 
           {/* Footer chân trang */}
           <AppFooter />

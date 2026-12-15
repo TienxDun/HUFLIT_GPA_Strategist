@@ -36,10 +36,10 @@ export const BottomNav = memo(({ activeTab, onTabChange }: BottomNavProps) => {
 
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-40 block sm:hidden bg-white/80 dark:bg-slate-900/85 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800/80 shadow-[0_-10px_30px_rgba(0,0,0,0.08)] dark:shadow-[0_-10px_30px_rgba(0,0,0,0.45)] bottom-nav-safe"
+      className="fixed bottom-0 left-0 right-0 z-40 block sm:hidden bottom-nav-safe"
       aria-label="Điều hướng chính"
     >
-      <div className="bottom-nav-content flex items-stretch justify-around w-full px-1 pt-1.5 pb-1">
+      <div className="bottom-nav-content relative mx-auto flex items-stretch justify-around w-full max-w-[420px] px-1.5 py-1 rounded-full bg-white/90 dark:bg-slate-900/85 backdrop-blur-xl border border-slate-200/60 dark:border-slate-800/80 shadow-[0_12px_40px_rgba(0,0,0,0.12),0_1px_2px_rgba(0,0,0,0.05)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.45)] ring-1 ring-white/50 dark:ring-white/5">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.value;
           const Icon = tab.icon;
@@ -56,41 +56,46 @@ export const BottomNav = memo(({ activeTab, onTabChange }: BottomNavProps) => {
               }}
               aria-current={isActive ? "page" : undefined}
               aria-label={`Chuyển sang tab ${tab.label}${showNew ? " (tính năng mới)" : ""}`}
-              className="relative flex flex-col items-center justify-center gap-0.5 flex-1 min-h-[52px] rounded-xl transition-colors active:scale-90 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              className="relative flex flex-col items-center justify-center gap-0.5 flex-1 min-h-[52px] rounded-full transition-colors active:scale-90 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             >
-              {/* Active background pill */}
+              {/* Spotlight indicator (lamp bar + beam) */}
               {isActive && (
                 <motion.div
-                  layoutId="bottom-nav-active"
-                  className="absolute inset-x-1 inset-y-0.5 bg-blue-50 dark:bg-blue-500/15 rounded-xl -z-10"
-                  transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
-                />
+                  layoutId="bottom-nav-spotlight"
+                  className="pointer-events-none absolute inset-0 -z-10"
+                  transition={{ type: "spring", bounce: 0.16, duration: 0.55 }}
+                >
+                  <div
+                    className="absolute inset-x-1 top-px bottom-0 bg-gradient-to-b from-blue-500/30 via-blue-500/10 to-transparent dark:from-blue-400/35 dark:via-blue-400/10"
+                    style={{ clipPath: "polygon(34% 0, 66% 0, 100% 100%, 0 100%)" }}
+                  />
+                  <div className="absolute left-1/2 top-0 h-[3px] w-6 -translate-x-1/2 rounded-full bg-blue-600 shadow-[0_0_10px_2px_rgba(37,99,235,0.45)] dark:bg-blue-300 dark:shadow-[0_0_10px_2px_rgba(96,165,250,0.55)]" />
+                </motion.div>
               )}
 
               {/* Icon */}
-              <div className="relative">
+              <div
+                className={`relative z-10 transition-transform duration-200 ease-out ${
+                  isActive ? "-translate-y-[5px]" : "translate-y-0"
+                }`}
+              >
                 <Icon
                   className={`h-5 w-5 transition-colors ${
-                    isActive ? "text-blue-600 dark:text-blue-400" : "text-slate-400 dark:text-slate-500"
+                    isActive ? "text-blue-600 dark:text-blue-300" : "text-slate-400 dark:text-slate-500"
                   }`}
                   strokeWidth={isActive ? 2.5 : 1.8}
                 />
                 {/* New feature dot */}
                 {showNew && <NewDot className="-top-1 -right-1" />}
-                {/* Active dot indicator */}
-                {isActive && (
-                  <motion.div
-                    layoutId="bottom-nav-dot"
-                    className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 bg-blue-600 dark:bg-blue-400 rounded-full"
-                    transition={{ type: "spring", bounce: 0.3, duration: 0.5 }}
-                  />
-                )}
               </div>
 
               {/* Label */}
               <span
-                className={`text-[10px] font-bold leading-none tracking-tight transition-colors ${
-                  isActive ? "text-blue-700 dark:text-blue-300" : "text-slate-400 dark:text-slate-500"
+                aria-hidden={!isActive}
+                className={`pointer-events-none absolute bottom-[7px] left-1/2 z-10 -translate-x-1/2 whitespace-nowrap text-[10px] font-bold leading-none tracking-tight transition-[color,opacity] duration-200 ${
+                  isActive
+                    ? "text-blue-700 opacity-100 dark:text-blue-300"
+                    : "text-slate-400 opacity-0 dark:text-slate-500"
                 }`}
               >
                 {tab.label}

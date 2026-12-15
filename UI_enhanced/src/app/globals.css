@@ -78,7 +78,7 @@
   --app-safe-bottom: 0px;
   --app-safe-left: 0px;
   --app-safe-right: 0px;
-  --mobile-nav-height: 72px;
+  --mobile-nav-height: 60px;
   --mobile-nav-safe-gap: 12px;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
@@ -236,8 +236,8 @@ html.theme-transitioning *::after {
 
 .bottom-nav-safe {
   padding-bottom: calc(var(--app-safe-bottom) + var(--mobile-nav-safe-gap));
-  padding-left: max(0.25rem, var(--app-safe-left));
-  padding-right: max(0.25rem, var(--app-safe-right));
+  padding-left: max(0.75rem, var(--app-safe-left));
+  padding-right: max(0.75rem, var(--app-safe-right));
 }
 
 .bottom-nav-content {

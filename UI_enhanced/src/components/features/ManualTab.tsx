@@ -81,9 +81,9 @@ const ManualTab = memo(({ onSwitchToRoadmap }: ManualTabProps) => {
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-4 pb-10 items-start">
       {/* SIDEBAR */}
       <motion.div 
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.5, delay: 0.1 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.25 }}
         className={`lg:col-span-4 z-20 flex flex-col ${
           isFirstTime
             ? "order-2 lg:order-1"
@@ -129,9 +129,9 @@ const ManualTab = memo(({ onSwitchToRoadmap }: ManualTabProps) => {
 
       {/* MAIN CONTENT */}
       <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.2 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.25 }}
         className={`lg:col-span-8 ${
           isFirstTime ? "order-1 lg:order-2" : "order-2"
         }`}
@@ -150,22 +150,13 @@ const ManualTab = memo(({ onSwitchToRoadmap }: ManualTabProps) => {
           ) : (
             <motion.div
               key={`semesters-view-${importBatchKey}`}
-              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: shouldReduceMotion ? 0.12 : 0.28, ease: REVEAL_EASE }}
+              transition={{ duration: shouldReduceMotion ? 0.12 : 0.2 }}
               className="space-y-6"
             >
-              <motion.div
-                initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: shouldReduceMotion ? 0.12 : 0.34,
-                  delay: shouldReduceMotion ? 0 : 0.06,
-                  ease: REVEAL_EASE,
-                }}
-                className="flex items-center justify-between px-2 mb-2 gap-2"
-              >
+              <div className="flex items-center justify-between px-2 mb-2 gap-2">
                 <h2 className="text-[12px] font-black text-slate-800 dark:text-slate-200 uppercase tracking-wider flex items-center gap-2 whitespace-nowrap">
                   <span className="h-2 w-2 rounded-full bg-blue-600 dark:bg-blue-400 shrink-0"></span>
                   Chi tiết các học kỳ
@@ -180,7 +171,7 @@ const ManualTab = memo(({ onSwitchToRoadmap }: ManualTabProps) => {
                   <span className="hidden sm:inline">Thêm học kỳ mới</span>
                   <span className="sm:hidden">Thêm HK</span>
                 </Button>
-              </motion.div>
+              </div>
 
               {semesters.map((sem, sIdx) => {
                 const currentYearLabel = getYear(sem.name) || `Năm ${Math.floor(sIdx / 3) + 1}`;
@@ -189,20 +180,9 @@ const ManualTab = memo(({ onSwitchToRoadmap }: ManualTabProps) => {
                   : null;
 
                 const showSummary = currentYearLabel !== nextYearLabel || sIdx === semesters.length - 1;
-                const itemDelay = shouldReduceMotion ? 0 : Math.min(0.1 + sIdx * 0.065, 0.45);
 
                 return (
-                  <motion.div
-                    key={`${importBatchKey}-${sIdx}`}
-                    initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.985 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    transition={{
-                      duration: shouldReduceMotion ? 0.12 : 0.4,
-                      delay: itemDelay,
-                      ease: REVEAL_EASE,
-                    }}
-                    className="space-y-6"
-                  >
+                  <div key={`${importBatchKey}-${sIdx}`} className="space-y-6">
                     <SemesterCard
                       sem={sem}
                       sIdx={sIdx}
@@ -216,35 +196,16 @@ const ManualTab = memo(({ onSwitchToRoadmap }: ManualTabProps) => {
                     />
                     
                     {showSummary && yearlyStats[currentYearLabel] && (
-                      <motion.div
-                        initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{
-                          duration: shouldReduceMotion ? 0.12 : 0.35,
-                          delay: shouldReduceMotion ? 0 : itemDelay + 0.05,
-                          ease: REVEAL_EASE,
-                        }}
-                      >
-                        <YearSummaryCard 
-                          year={currentYearLabel} 
-                          data={yearlyStats[currentYearLabel]} 
-                        />
-                      </motion.div>
+                      <YearSummaryCard 
+                        year={currentYearLabel} 
+                        data={yearlyStats[currentYearLabel]} 
+                      />
                     )}
-                  </motion.div>
+                  </div>
                 );
               })}
 
-              <motion.div
-                initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: shouldReduceMotion ? 0.12 : 0.35,
-                  delay: shouldReduceMotion ? 0 : Math.min(0.16 + semesters.length * 0.05, 0.5),
-                  ease: REVEAL_EASE,
-                }}
-                className="pt-4 flex justify-center"
-              >
+              <div className="pt-4 flex justify-center">
                 <Button
                   variant="outline"
                   onClick={addSemester}
@@ -255,7 +216,7 @@ const ManualTab = memo(({ onSwitchToRoadmap }: ManualTabProps) => {
                   </div>
                   <span>Thêm học kỳ mới</span>
                 </Button>
-              </motion.div>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>

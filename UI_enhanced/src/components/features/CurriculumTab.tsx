@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { memo, useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { ExternalLink, GraduationCap, Info, LibraryBig } from "lucide-react";
 
@@ -62,7 +62,7 @@ function MajorRow({ major }: { major: MajorDoc }) {
   );
 }
 
-export function CurriculumTab() {
+function CurriculumTabInner() {
   const [cohortId, setCohortId] = useState(DEFAULT_COHORT_ID);
   const [query, setQuery] = useState("");
 
@@ -289,3 +289,5 @@ export function CurriculumTab() {
     </div>
   );
 }
+
+export const CurriculumTab = memo(CurriculumTabInner);
