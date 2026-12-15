@@ -105,27 +105,21 @@ export function HandbookAccordionItem({
           isGrouped && isOpen && "hover:bg-blue-50/35 dark:hover:bg-blue-500/15"
         )}
       >
-        <button
-          type="button"
-          aria-expanded={isOpen}
-          aria-controls={`handbook-panel-${entry.id}`}
-          onClick={onToggle}
-          className="flex min-w-0 flex-1 items-start gap-2.5 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 cursor-pointer"
-        >
-          {!isGrouped && (
-            <div
-              className={cn(
-                "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ring-1",
-                categoryUi.iconClass
-              )}
-            >
-              <CategoryIcon className="h-4 w-4" strokeWidth={2.2} />
-            </div>
-          )}
+        {!isGrouped && (
+          <div
+            className={cn(
+              "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ring-1",
+              categoryUi.iconClass
+            )}
+          >
+            <CategoryIcon className="h-4 w-4" strokeWidth={2.2} />
+          </div>
+        )}
 
-          <div className="min-w-0 flex-1 space-y-0.5">
-            {!isGrouped && showCategoryBadge && (
-              <div className="mb-1 flex flex-wrap items-center gap-1.5">
+        <div className="min-w-0 flex-1">
+          {((!isGrouped && showCategoryBadge) || bodyMatchCount > 0) && (
+            <div className="mb-1 flex flex-wrap items-center gap-1.5">
+              {!isGrouped && showCategoryBadge && (
                 <span
                   className={cn(
                     "inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-bold",
@@ -134,9 +128,34 @@ export function HandbookAccordionItem({
                 >
                   {category.label}
                 </span>
-              </div>
-            )}
+              )}
 
+              {bodyMatchCount > 0 && (
+                <button
+                  type="button"
+                  onClick={handleJumpToFirstMatch}
+                  title={
+                    isOpen
+                      ? "Cuộn tới từ khóa khớp đầu tiên trong nội dung"
+                      : "Mở và cuộn tới từ khóa khớp trong nội dung"
+                  }
+                  aria-label={`${bodyMatchCount} kết quả khớp trong nội dung ${entry.title}`}
+                  className="inline-flex h-6 shrink-0 items-center gap-1 rounded-full border border-amber-200/80 dark:border-amber-500/35 bg-amber-100/90 dark:bg-amber-500/20 px-1.5 text-[10px] font-bold text-amber-800 dark:text-amber-300 hover:bg-amber-200/80 dark:hover:bg-amber-500/30 transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <Search className="h-3 w-3 shrink-0" />
+                  <span>{bodyMatchCount} khớp</span>
+                </button>
+              )}
+            </div>
+          )}
+
+          <button
+            type="button"
+            aria-expanded={isOpen}
+            aria-controls={`handbook-panel-${entry.id}`}
+            onClick={onToggle}
+            className="block w-full min-w-0 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 cursor-pointer"
+          >
             <h4 className="text-[13.5px] font-bold leading-snug text-slate-900 dark:text-slate-100 sm:text-[14px]">
               <HighlightedText text={entry.title} query={highlightQuery} markDataAttr={false} />
               {entry.badge && (
@@ -146,36 +165,19 @@ export function HandbookAccordionItem({
               )}
             </h4>
 
-            <p className="line-clamp-1 text-[11px] font-medium leading-relaxed text-slate-500 dark:text-slate-400">
+            <p className="mt-0.5 line-clamp-1 text-[11px] font-medium leading-relaxed text-slate-500 dark:text-slate-400">
               <HighlightedText text={entry.summary} query={highlightQuery} markDataAttr={false} />
             </p>
 
             {matchSnippet && (
-              <div className="mt-1.5 rounded-lg border border-amber-200/70 dark:border-amber-500/25 bg-amber-50/50 dark:bg-amber-500/10 px-2.5 py-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-2">
+              <div className="mt-1.5 border-l-2 border-amber-300/80 pl-2 text-[11px] leading-relaxed text-slate-600 dark:border-amber-500/40 dark:text-slate-300 line-clamp-2">
                 <HighlightedText text={matchSnippet} query={highlightQuery} markDataAttr={false} />
               </div>
             )}
-          </div>
-        </button>
+          </button>
+        </div>
 
-        <div className="mt-0.5 flex shrink-0 items-center gap-1">
-          {bodyMatchCount > 0 && (
-            <button
-              type="button"
-              onClick={handleJumpToFirstMatch}
-              title={
-                isOpen
-                  ? "Cuộn tới từ khóa khớp đầu tiên trong nội dung"
-                  : "Mở và cuộn tới từ khóa khớp trong nội dung"
-              }
-              aria-label={`${bodyMatchCount} kết quả khớp trong nội dung ${entry.title}`}
-              className="inline-flex h-7 items-center gap-1 rounded-full border border-amber-200/80 dark:border-amber-500/35 bg-amber-100/90 dark:bg-amber-500/20 px-2 text-[10px] font-bold text-amber-800 dark:text-amber-300 hover:bg-amber-200/80 dark:hover:bg-amber-500/30 transition-colors cursor-pointer whitespace-nowrap"
-            >
-              <Search className="h-2.5 w-2.5 shrink-0" />
-              <span>{bodyMatchCount} khớp</span>
-            </button>
-          )}
-
+        <div className="mt-0.5 flex w-[60px] shrink-0 items-center justify-end gap-1">
           <button
             type="button"
             onClick={onToggleBookmark}
