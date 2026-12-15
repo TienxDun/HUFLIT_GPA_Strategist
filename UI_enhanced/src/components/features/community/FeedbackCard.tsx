@@ -280,26 +280,48 @@ export const FeedbackCard = memo(({ feedback, isAdminMode = false, onReply, onDe
               </p>
 
               {replyImageIds.length > 0 && (
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {replyImageIds.map((fileId, idx) => (
-                    <button
-                      key={fileId}
-                      type="button"
-                      onClick={() => setReplyViewerIndex(idx)}
-                      aria-label={`Mở ảnh phản hồi ${(idx + 1).toString()}`}
-                      className="h-16 w-16 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-slate-200/70 dark:border-slate-700 transition-all duration-150 hover:border-blue-400 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30 sm:h-[72px] sm:w-[72px]"
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={driveImageUrl(fileId, 400)}
-                        alt={`Ảnh phản hồi ${(idx + 1).toString()}`}
-                        loading="lazy"
-                        onError={() => setBrokenReplyImageIds((prev) => [...prev, fileId])}
-                        className="h-full w-full object-cover"
-                      />
-                    </button>
-                  ))}
-                </div>
+                replyImageIds.length === 1 ? (
+                  <button
+                    type="button"
+                    onClick={() => setReplyViewerIndex(0)}
+                    aria-label="Mở ảnh phản hồi 1"
+                    className="mt-2 block max-w-full cursor-pointer overflow-hidden rounded-xl border border-slate-200/70 bg-slate-100/70 transition-all duration-150 hover:border-blue-400 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30 dark:border-slate-700 dark:bg-slate-800/60"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={driveImageUrl(replyImageIds[0], 800)}
+                      alt="Ảnh phản hồi 1"
+                      loading="lazy"
+                      onError={() => setBrokenReplyImageIds((prev) => [...prev, replyImageIds[0]])}
+                      className="block max-h-[220px] w-auto max-w-full object-contain"
+                    />
+                  </button>
+                ) : (
+                  <div
+                    className={`mt-2 grid gap-1.5 ${
+                      replyImageIds.length === 2 ? "max-w-[300px] grid-cols-2" : "max-w-[300px] grid-cols-3"
+                    }`}
+                  >
+                    {replyImageIds.map((fileId, idx) => (
+                      <button
+                        key={fileId}
+                        type="button"
+                        onClick={() => setReplyViewerIndex(idx)}
+                        aria-label={`Mở ảnh phản hồi ${(idx + 1).toString()}`}
+                        className="aspect-square w-full cursor-pointer overflow-hidden rounded-xl border border-slate-200/70 bg-slate-100/70 transition-all duration-150 hover:border-blue-400 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30 dark:border-slate-700 dark:bg-slate-800/60"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={driveImageUrl(fileId, 400)}
+                          alt={`Ảnh phản hồi ${(idx + 1).toString()}`}
+                          loading="lazy"
+                          onError={() => setBrokenReplyImageIds((prev) => [...prev, fileId])}
+                          className="h-full w-full object-cover"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )
               )}
             </div>
           </div>
