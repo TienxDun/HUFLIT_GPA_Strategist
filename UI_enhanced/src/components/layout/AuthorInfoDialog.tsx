@@ -2,7 +2,9 @@
 
 import {
   Dialog,
+  DialogClose,
   DialogContent,
+  DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
 import {
@@ -16,6 +18,7 @@ import {
   Moon,
   Sun,
   Snowflake,
+  X,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -29,6 +32,128 @@ import { useFeedbackDialog } from "@/components/providers/FeedbackProvider";
 import { useThemeTransition } from "@/hooks/useThemeTransition";
 import { consumeNewFeature, useIsFeatureNew } from "@/hooks/useWhatsNew";
 import { cn } from "@/lib/utils";
+
+const mobileRowClass =
+  "group relative flex min-h-[52px] w-full items-center gap-3 px-3.5 py-3 text-left transition-colors hover:bg-slate-50/70 active:bg-slate-100/70 dark:hover:bg-slate-800/50 dark:active:bg-slate-800/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500";
+
+const mobileIconSlotClass =
+  "grid h-8 w-8 shrink-0 place-items-center text-slate-400 dark:text-slate-500 transition-colors";
+
+function ThemeSwitch({ checked }: { checked: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "relative inline-flex h-7 w-[52px] shrink-0 items-center overflow-hidden rounded-full border transition-colors duration-500 motion-reduce:transition-none",
+        checked
+          ? "border-slate-700/80 bg-gradient-to-r from-[#0c1834] via-[#172a55] to-[#0d1b3a] dark:border-slate-600/80"
+          : "border-sky-300/80 bg-gradient-to-r from-sky-300 via-sky-200 to-amber-100"
+      )}
+    >
+      {/* Night sky: stars */}
+      <span
+        className={cn(
+          "pointer-events-none absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none",
+          checked ? "opacity-100" : "opacity-0"
+        )}
+      >
+        <span className="absolute left-[7px] top-[6px] h-[2px] w-[2px] rounded-full bg-white/95" />
+        <span className="absolute left-[13px] top-[16px] h-[1.5px] w-[1.5px] rounded-full bg-white/70" />
+        <span className="absolute left-[20px] top-[8px] h-[2px] w-[2px] rounded-full bg-white/80" />
+        <span className="absolute left-[26px] top-[17px] h-[1.5px] w-[1.5px] rounded-full bg-white/60" />
+        <span className="absolute left-[4px] top-[19px] h-px w-px rounded-full bg-white/60" />
+      </span>
+
+      {/* Day sky: cloud */}
+      <span
+        className={cn(
+          "pointer-events-none absolute right-[4px] top-1/2 h-3 w-5 -translate-y-1/2 transition-opacity duration-500 motion-reduce:transition-none",
+          checked ? "opacity-0" : "opacity-100"
+        )}
+      >
+        <svg viewBox="0 0 24 12" className="h-full w-full fill-white/85" aria-hidden="true">
+          <path d="M4 12a4 4 0 0 1 .6-7.96A5.5 5.5 0 0 1 15 3.5 3.5 3.5 0 0 1 19.5 7 3 3 0 0 1 19 12H4z" />
+        </svg>
+      </span>
+
+      {/* Knob: sun or moon */}
+      <span
+        className={cn(
+          "relative z-10 ml-0.5 flex h-6 w-6 items-center justify-center rounded-full transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none",
+          checked
+            ? "translate-x-[24px] bg-gradient-to-br from-white via-slate-100 to-slate-300 shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
+            : "translate-x-0 bg-gradient-to-br from-amber-200 via-amber-300 to-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.65)]"
+        )}
+      >
+        {/* Moon craters */}
+        <span
+          className={cn(
+            "absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none",
+            checked ? "opacity-100" : "opacity-0"
+          )}
+        >
+          <span className="absolute left-[5px] top-[5px] h-1.5 w-1.5 rounded-full bg-slate-300/80" />
+          <span className="absolute right-[5px] bottom-[4px] h-2 w-2 rounded-full bg-slate-300/70" />
+          <span className="absolute right-[6px] top-[6px] h-1 w-1 rounded-full bg-slate-300/70" />
+        </span>
+        {/* Sun core highlight */}
+        <span
+          className={cn(
+            "h-2.5 w-2.5 rounded-full bg-orange-200/70 transition-opacity duration-300 motion-reduce:transition-none",
+            checked ? "opacity-0" : "opacity-100"
+          )}
+        />
+      </span>
+    </span>
+  );
+}
+
+function SnowSwitch({ checked }: { checked: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "relative inline-flex h-7 w-[52px] shrink-0 items-center overflow-hidden rounded-full border transition-colors duration-500 motion-reduce:transition-none",
+        checked
+          ? "border-sky-400/70 bg-gradient-to-r from-sky-700 via-sky-600 to-blue-500 shadow-[0_0_10px_rgba(56,189,248,0.35)]"
+          : "border-slate-300/80 bg-gradient-to-r from-slate-100 to-slate-200 dark:border-slate-700 dark:from-slate-800 dark:to-slate-700"
+      )}
+    >
+      {/* Falling snow + snowbank */}
+      <span
+        className={cn(
+          "pointer-events-none absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none",
+          checked ? "opacity-100" : "opacity-0"
+        )}
+      >
+        <span className="absolute left-[6px] top-[5px] h-[2px] w-[2px] rounded-full bg-white/95" />
+        <span className="absolute left-[14px] top-[14px] h-[2px] w-[2px] rounded-full bg-white/80" />
+        <span className="absolute left-[20px] top-[6px] h-[2px] w-[2px] rounded-full bg-white/85" />
+        <span className="absolute left-[9px] top-[19px] h-[2px] w-[2px] rounded-full bg-white/75" />
+        <span className="absolute left-[24px] top-[17px] h-[2px] w-[2px] rounded-full bg-white/80" />
+        <span className="absolute -bottom-[3px] left-0 right-5 h-[9px] rounded-full bg-white/35" />
+      </span>
+
+      {/* Knob: snowball with snowflake */}
+      <span
+        className={cn(
+          "relative z-10 ml-0.5 flex h-6 w-6 items-center justify-center rounded-full transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none",
+          checked
+            ? "translate-x-[24px] bg-gradient-to-br from-white via-sky-50 to-sky-200 shadow-[0_2px_6px_rgba(2,132,199,0.4)]"
+            : "translate-x-0 bg-gradient-to-br from-white to-slate-200 shadow-[0_2px_4px_rgba(15,23,42,0.18)] dark:from-slate-300 dark:to-slate-400"
+        )}
+      >
+        <Snowflake
+          className={cn(
+            "h-3.5 w-3.5 transition-colors duration-300 motion-reduce:transition-none",
+            checked ? "text-sky-600" : "text-slate-500"
+          )}
+          strokeWidth={2.25}
+        />
+      </span>
+    </span>
+  );
+}
 
 export const AuthorInfoDialog = memo(({ children }: { children: React.ReactElement }) => {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -70,7 +195,189 @@ export const AuthorInfoDialog = memo(({ children }: { children: React.ReactEleme
     <>
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogTrigger render={children} />
-        <DialogContent className="w-[92vw] sm:w-[95vw] max-w-[400px] p-0 overflow-hidden border-none dark:border dark:border-slate-800 bg-white dark:bg-card rounded-[32px] shadow-2xl">
+        <DialogContent
+          showCloseButton={false}
+          className="profile-sheet fixed left-0 right-0 bottom-0 top-auto z-50 flex max-h-[88dvh] w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-[28px_28px_0_0] border-none bg-white p-0 ring-0 shadow-[0_-12px_40px_rgba(15,23,42,0.18)] dark:border dark:border-slate-800 dark:bg-card sm:left-1/2 sm:right-auto sm:bottom-auto sm:top-1/2 sm:max-h-none sm:w-[95vw] sm:max-w-[400px] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-[32px] sm:ring-1 sm:shadow-2xl"
+        >
+          <DialogTitle className="sr-only">Thông tin tác giả</DialogTitle>
+          <DialogClose
+            render={
+              <button
+                type="button"
+                aria-label="Đóng"
+                className="absolute right-4 top-4 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-500 shadow-sm ring-1 ring-slate-200/80 transition-colors hover:bg-white hover:text-slate-800 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:bg-slate-800/90 dark:text-slate-300 dark:ring-slate-700 sm:right-5 sm:top-5"
+              >
+                <X className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />
+              </button>
+            }
+          />
+
+          {/* Mobile bottom sheet */}
+          <div className="flex min-h-0 flex-1 flex-col sm:hidden">
+            <div className="flex shrink-0 items-center gap-3 px-4 pb-3 pr-14 pt-4">
+              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-slate-100 shadow-sm ring-2 ring-slate-100 dark:bg-slate-800 dark:ring-slate-800">
+                <Image
+                  src={avatarSrc}
+                  alt="Tiến Dũng"
+                  fill
+                  sizes="56px"
+                  className="object-cover"
+                  priority
+                />
+              </div>
+              <div className="min-w-0">
+                <h3 className="truncate text-[17px] font-bold leading-tight tracking-tight text-slate-900 dark:text-slate-100">
+                  Tiến Dũng
+                </h3>
+                <p className="mt-1 truncate text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                  K29 IT · HUFLIT
+                </p>
+              </div>
+            </div>
+
+            <div className="scrollbar-none min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-4">
+              <p className="px-2 pb-4 text-center text-[12px] font-medium leading-relaxed text-slate-500 dark:text-slate-400">
+                &ldquo;Mình hy vọng công cụ này sẽ giúp ích được cho mọi người trong hành trình chinh phục tấm bằng đại học tại HUFLIT.&rdquo;
+              </p>
+
+              <p className="px-1 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                Tùy chọn
+              </p>
+              <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs divide-y divide-slate-100 dark:border-slate-800 dark:bg-slate-900/40 dark:divide-slate-800">
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={isDark}
+                  aria-label="Chuyển giao diện sáng/tối"
+                  onClick={handleToggleTheme}
+                  className={mobileRowClass}
+                >
+                  <span className={mobileIconSlotClass}>
+                    {isDark ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center gap-1.5 text-[13px] font-semibold text-slate-800 dark:text-slate-200">
+                      Giao diện tối
+                      {isThemeNew && <NewPill />}
+                    </span>
+                    <span className="block truncate text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                      {themeStatus}
+                    </span>
+                  </span>
+                  <ThemeSwitch checked={isDark} />
+                </button>
+
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={isSnowOn}
+                  aria-label="Bật hoặc tắt hiệu ứng tuyết rơi"
+                  onClick={toggleSnow}
+                  className={mobileRowClass}
+                >
+                  <span className={mobileIconSlotClass}>
+                    <Snowflake className="h-[18px] w-[18px]" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="text-[13px] font-semibold text-slate-800 dark:text-slate-200">
+                      Hiệu ứng tuyết rơi
+                    </span>
+                    <span className="block truncate text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                      {snowStatus}
+                    </span>
+                  </span>
+                  <SnowSwitch checked={isSnowOn} />
+                </button>
+              </div>
+
+              <p className="mt-4 px-1 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                Hỗ trợ &amp; thông tin
+              </p>
+              <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs divide-y divide-slate-100 dark:border-slate-800 dark:bg-slate-900/40 dark:divide-slate-800">
+                <button
+                  type="button"
+                  onClick={openFeedback}
+                  className={cn(mobileRowClass, "focus-visible:ring-emerald-500")}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_90%_at_0%_0%,rgba(16,185,129,0.10),transparent_65%)] dark:bg-[radial-gradient(ellipse_80%_90%_at_0%_0%,rgba(16,185,129,0.16),transparent_65%)]"
+                  />
+                  <span className="relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-emerald-600 text-white shadow-[0_4px_12px_rgba(16,185,129,0.28)] dark:bg-emerald-500">
+                    <Lightbulb className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />
+                  </span>
+                  <span className="relative z-10 min-w-0 flex-1">
+                    <span className="block truncate text-[13px] font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+                      Góp ý tính năng
+                    </span>
+                    <span className="block truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                      Đề xuất ý tưởng &amp; báo lỗi
+                    </span>
+                  </span>
+                  <ChevronRight className="relative z-10 h-4 w-4 shrink-0 text-emerald-600/80 dark:text-emerald-400" aria-hidden="true" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setIsChangelogOpen(true)}
+                  className={mobileRowClass}
+                >
+                  <span className={mobileIconSlotClass}>
+                    <Sparkles className="h-[18px] w-[18px]" />
+                  </span>
+                  <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-slate-800 dark:text-slate-200">
+                    Nhật ký cập nhật
+                  </span>
+                  <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold tabular-nums text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                    {latest.version}
+                  </span>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-slate-300 dark:text-slate-600" aria-hidden="true" />
+                </button>
+
+                <a
+                  href={`${basePath}/legacy/index.html`}
+                  className={mobileRowClass}
+                >
+                  <span className={mobileIconSlotClass}>
+                    <History className="h-[18px] w-[18px]" />
+                  </span>
+                  <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-slate-800 dark:text-slate-200">
+                    Mở trang tính điểm GPA cũ
+                  </span>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-slate-300 dark:text-slate-600" aria-hidden="true" />
+                </a>
+
+                <Link
+                  href="/privacy"
+                  onClick={() => setIsOpen(false)}
+                  className={mobileRowClass}
+                >
+                  <span className={mobileIconSlotClass}>
+                    <ShieldCheck className="h-[18px] w-[18px]" />
+                  </span>
+                  <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-slate-800 dark:text-slate-200">
+                    Chính sách bảo mật
+                  </span>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-slate-300 dark:text-slate-600" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="shrink-0 border-t border-slate-100 bg-white px-4 pt-3 pb-[calc(var(--app-safe-bottom)+0.75rem)] dark:border-slate-800 dark:bg-card">
+              <a
+                href="https://www.facebook.com/tienxdun/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-12 w-full items-center justify-center gap-2.5 rounded-2xl bg-blue-600 text-[13px] font-bold text-white shadow-md shadow-blue-500/20 transition-colors hover:bg-blue-700 active:scale-[0.99]"
+              >
+                <MessageCircle className="h-4 w-4 fill-white/20" aria-hidden="true" />
+                <span>Nhắn tin qua Facebook</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Desktop dialog */}
+          <div className="hidden sm:block">
           {/* Header Background */}
           <div className="relative h-32 bg-gradient-to-b from-blue-100 to-white dark:from-blue-950/60 dark:to-card flex items-start justify-between p-4">
           </div>
@@ -174,20 +481,7 @@ export const AuthorInfoDialog = memo(({ children }: { children: React.ReactEleme
                     {themeStatus}
                   </p>
                 </div>
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "relative inline-flex h-5 w-10 shrink-0 items-center rounded-full transition-colors",
-                    isDark ? "bg-blue-600" : "bg-slate-200 dark:bg-slate-700"
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "block h-4 w-4 rounded-full bg-white dark:bg-slate-100 shadow-lg transition-transform",
-                      isDark ? "translate-x-5" : "translate-x-0.5"
-                    )}
-                  />
-                </span>
+                <ThemeSwitch checked={isDark} />
               </button>
 
               {/* Item 2b: Hiệu ứng tuyết rơi */}
@@ -210,20 +504,7 @@ export const AuthorInfoDialog = memo(({ children }: { children: React.ReactEleme
                     {snowStatus}
                   </p>
                 </div>
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "relative inline-flex h-5 w-10 shrink-0 items-center rounded-full transition-colors",
-                    isSnowOn ? "bg-sky-500" : "bg-slate-200 dark:bg-slate-700"
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "block h-4 w-4 rounded-full bg-white dark:bg-slate-100 shadow-lg transition-transform",
-                      isSnowOn ? "translate-x-5" : "translate-x-0.5"
-                    )}
-                  />
-                </span>
+                <SnowSwitch checked={isSnowOn} />
               </button>
 
               {/* Item 4: Mở trang tính điểm GPA cũ (Công cụ cũ) */}
@@ -270,6 +551,7 @@ export const AuthorInfoDialog = memo(({ children }: { children: React.ReactEleme
               <MessageCircle className="h-4 w-4 fill-white/20" />
               <span>Nhắn tin qua Facebook</span>
             </a>
+          </div>
           </div>
         </DialogContent>
       </Dialog>
