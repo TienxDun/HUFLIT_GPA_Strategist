@@ -139,6 +139,14 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        {process.env.NODE_ENV === "production" && (
+          <script
+            dangerouslySetInnerHTML={{
+              __html:
+                "window.goatcounter = { path: '/HUFLIT_GPA_Strategist/', no_events: true };",
+            }}
+          />
+        )}
       </head>
       <body className="min-h-full flex flex-col font-sans overflow-x-hidden">
         <ThemeProvider>
@@ -155,8 +163,8 @@ export default function RootLayout({
             <Script
               data-goatcounter="https://tienxdun.goatcounter.com/count"
               async
-              src="https://gc.zgo.at/count.js"
-              strategy="lazyOnload"
+              src="//gc.zgo.at/count.js"
+              strategy="afterInteractive"
             />
             {cfBeaconToken && <CloudflareAnalytics token={cfBeaconToken} />}
           </>
